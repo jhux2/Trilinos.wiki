@@ -6,3 +6,4 @@
 [Removal of DynamicProfile construction for CrsGraph and CrsMatrix](Deprecation2)  
 
 ## Documentation
+[Using the Tpetra multi-platform test script](Tpetra-test-script)
