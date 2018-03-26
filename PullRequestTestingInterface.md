@@ -9,6 +9,8 @@ Once the inspection is met, the autotester schedules Jenkins jobs to confirm the
 
 Note that these are meant to assure that the basic work of other developers can continue, not to replace the fuller SQA cycle represented by the nightly dashboard and release process.
 
+When those builds pass, the autotester will check to see if a review was requested and approved and if GitHub indicates that the merge can be done without conflict.  If so it will turn the merge button green as an indicator the PR is ready.  Note that having the AT:WIP label set will stop the autotester from proceeding to this check.
+
 ## Controlling What the autotester does.
 
 * Turn off testing - Add the AT:WIP (Work In Progress) label to the PR. No testing will occur until it is removed.
