@@ -25,6 +25,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[Mac OS X](Building-on-Mac-OS-X)  
 [Testing](Testing)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Test Harness](Policies--%7C-Testing)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Pull-Request Testing](PullRequestTesting)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Pre-push (Checkin) Testing](Policies-%7C-Safe-Checkin-Testing)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Remote pull/test/push](Local-development-with-remote-pull,-test,-and-push)  
 [Tpetra](Tpetra-Information-Page) 
