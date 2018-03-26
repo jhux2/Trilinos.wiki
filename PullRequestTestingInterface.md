@@ -1,6 +1,8 @@
 # Pull Request Testing
 
-Any new pull request to trilinos/develop on GitHub will be accumulated by the autotester tool within 20 minutes. This tool then schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations.  A working group is currently discussing the nature of these builds, but they are currently
+Any new pull request to trilinos/develop on GitHub will be accumulated by the autotester tool within 20 minutes. The tool then looks to see if the PR has been inspected. The PR is deemed to be inspected if the requestor is in it's whitelist and the PR came from that developers fork or if the PR has been reviewed as "approved" by someone in it's whitelist.
+
+Once the inspection is met, the autotester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations.  A working group is currently discussing the nature of these builds, but they are currently:
 
 * GCC 4.8.4 with openmpi-1.6.5 and pthreads
 * GCC 4.9.3 with openmpi-1.6.5 and pthreads
