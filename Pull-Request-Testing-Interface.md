@@ -1,21 +1,31 @@
 # Pull Request Testing
 
-Any new pull request to trilinos/develop on GitHub will be accumulated by the autotester tool within 20 minutes. The tool then looks to see if the PR has been inspected. The PR is deemed to be inspected if the requestor is in it's whitelist and the PR came from that developers fork or if the PR has been reviewed as "approved" by someone in it's whitelist.
+Prior to applying changes to the develop branch, the Trilinos Project supports a pull request testing feature. Pull request testing checks a small number of builds to support basic stability and provide developers with confidence that their changes are not breaking key configurations. Pull request testing is not comprehensive, and is not meant to guarantee broad portability.
 
-Once the inspection is met, the autotester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations.  A working group is currently discussing the nature of these builds, but they are currently:
+The Autotester tool that drives pull request testing for Trilinos is scheduled to run every 20 minutes, and does so unless another pull request being tested blocks it from doing so, in which case, the tester will run again after the current test run has completed. The tool has limited ability to run in parallel. Prior to being tested, a pull request must pass pre-test inspection. This inspection can be satisfied by either 
+
+* the pull request submitter being a member of the Trilinos GitHub organization
+
+or
+
+* a member of the Trilinos GitHub organization approving the pull request
+
+There is also a pre-push inspection. This inspection can only be satisfied through a member of the Trilinos GitHub organization approving the pull request (with no other members requesting changes), or through special exception.
+
+The Autotester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations.  A working group is currently discussing the nature of these builds, but they are currently:
 
 * GCC 4.8.4 with openmpi-1.6.5 and pthreads
 * GCC 4.9.3 with openmpi-1.6.5 and pthreads
 
 Note that these are meant to assure that the basic work of other developers can continue, not to replace the fuller SQA cycle represented by the nightly dashboard and release process.
 
-When those builds pass, the autotester will check to see if a review was requested and approved and if GitHub indicates that the merge can be done without conflict.  If so it will turn the merge button green as an indicator the PR is ready.  Note that having the AT:WIP label set will stop the autotester from proceeding to this check.
+When the three status tests listed above (pre-test inspection, testing, and pre-merge inspection) all pass, and GitHub indicates that the merge can be done without conflict, the merge button will turn green as an indicator the PR is ready.  Note that having the AT:WIP label set will stop the autotester from proceeding to this check.
 
 ## Controlling What the autotester does.
 
 * Turn off testing - Add the AT:WIP (Work In Progress) label to the PR. No testing will occur until it is removed.
-* Retest - Add the AT:RETEST label to the PR. The autotester will remove this when it schedules the next build and test.
-* Automerge when testing completes - Not yet active.
+* Retest - Add the AT:RETEST label to the PR. The autotester will remove this label when it schedules the next build and test.
+* Automerge when testing completes - Not yet supported.
 
 ## Finding the errors from an autotest build
 
