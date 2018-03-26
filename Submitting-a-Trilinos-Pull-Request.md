@@ -1,0 +1,5 @@
+Changes to the Trilinos develop branch are only accepted via GitHub pull requests. Pull requests from a [GitHub Fork](https://help.github.com/articles/working-with-forks/) of Trilinos are recommended, but pull requests from a branch on the primary Trilinos repository are also accepted.
+
+Pull requests submitted against the Trilinos develop branch will be processed by the [Trilinos Pull Request Autotester tool](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface).
+
+The standard [GitHub pull request process](https://help.github.com/articles/creating-a-pull-request-from-a-fork/) can be used to submit a Trilinos pull request. The [Trilinos Pull Request Testing page](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface) describes what a developer can expect when submitting a pull request and a few special labels that can be applied to pull requests to achieve desired behavior.  
