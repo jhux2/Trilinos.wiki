@@ -10,7 +10,7 @@ Note that these are meant to assure that the basic work of other developers can 
 ## Controlling What the autotester does.
 
 * Turn off testing - Add the AT:WIP (Work In Progress) label to the PR. No testing will occur until it is removed.
-* Retest - Add the AT:RETEST label to the PR. The attester will remove this when it schedules the next build and test.
+* Retest - Add the AT:RETEST label to the PR. The autotester will remove this when it schedules the next build and test.
 * Automerge when testing completes - Not yet active.
 
 ## Finding the errors from an autotest build
