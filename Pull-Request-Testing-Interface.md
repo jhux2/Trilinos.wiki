@@ -19,12 +19,12 @@ The Autotester schedules Jenkins jobs to confirm the submitted code will configu
 
 Note that these are meant to assure that the basic work of other developers can continue, not to replace the fuller SQA cycle represented by the nightly dashboard and release process.
 
-When the three status tests listed above (pre-test inspection, testing, and pre-merge inspection) all pass, and GitHub indicates that the merge can be done without conflict, the merge button will turn green as an indicator the PR is ready.  Note that having the AT:WIP label set will stop the autotester from proceeding to this check.
+When the three status tests listed above (pre-test inspection, testing, and pre-merge inspection) all pass, and GitHub indicates that the merge can be done without conflict, the merge button will turn green as an indicator the PR is ready.  Note that having the `AT:WIP` label set will stop the autotester from proceeding to this check.
 
 ## Controlling What the autotester does.
 
-* Turn off testing - Add the AT:WIP (Work In Progress) label to the PR. No testing will occur until it is removed.
-* Retest - Add the AT:RETEST label to the PR. The autotester will remove this label when it schedules the next build and test.
+* Turn off testing - Add the `AT:WIP` (Work In Progress) label to the PR. No testing will occur until it is removed.
+* Retest - Add the `AT:RETEST` label to the PR. The autotester will remove this label when it schedules the next build and test.
 * Automerge when testing completes - Not yet supported.
 
 ## Finding the errors from an autotest build
