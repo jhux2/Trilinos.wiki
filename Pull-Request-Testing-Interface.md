@@ -2,7 +2,7 @@
 
 Changes to the Trilinos develop branch must be made through [Pull Requests](https://github.com/trilinos/Trilinos/wiki/Submitting-a-Trilinos-Pull-Request). Prior to applying changes to the develop branch, the Trilinos Project supports a pull request testing feature. Pull request testing checks a small number of builds to support basic stability and provide developers with confidence that their changes are not breaking key configurations. Pull request testing is not comprehensive, and is not meant to guarantee broad portability.
 
-The Autotester tool that drives pull request testing for Trilinos is scheduled to run every 20 minutes, and does so unless another pull request being tested blocks it from doing so, in which case, the tester will run again after the current test run has completed. The tool has limited ability to run in parallel. Prior to being tested, a pull request must pass pre-test inspection. This inspection can be satisfied by either 
+The Autotester tool that drives pull request testing for Trilinos is scheduled to run every 20 minutes, and does so unless another pull request being tested blocks it from doing so, in which case, the tester will run again after the current test run has completed. The tool has limited ability to run in parallel. Prior to being tested, a pull request must pass ***pre-test inspection***. This inspection can be satisfied by either 
 
 * the pull request submitter being a member of the Trilinos GitHub organization
 
@@ -10,23 +10,25 @@ or
 
 * a member of the Trilinos GitHub organization approving the pull request
 
-There is also a pre-push inspection. This inspection can only be satisfied through a member of the Trilinos GitHub organization approving the pull request (with no other members requesting changes), or through special exception.
+There is also a ***pre-merge inspection***. This inspection can only be satisfied through a member of the Trilinos GitHub organization approving the pull request (with no other members requesting changes), or through special exception.
 
-The Autotester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations.  A working group is currently discussing the nature of these builds, but they are currently:
+The Autotester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations and implements the ***Pull Request Autotester*** inspection.  A working group is currently discussing the nature of these builds, but they are currently:
 
 * GCC 4.8.4 with openmpi-1.6.5 and pthreads
 * GCC 4.9.3 with openmpi-1.6.5 and pthreads
 
 Note that these are meant to assure that the basic work of other developers can continue, not to replace the fuller SQA cycle represented by the nightly dashboard and release process.
 
-When the three status tests listed above (pre-test inspection, testing, and pre-merge inspection) all pass, and GitHub indicates that the merge can be done without conflict, the merge button will turn green as an indicator the PR is ready.  Note that having the `AT:WIP` label set will stop the autotester from proceeding to this check.
+When the three status tests listed above (pre-test inspection, autotester inspection, and pre-merge inspection) all pass, and GitHub indicates that the merge can be done without conflict, the merge button will turn green as an indicator the PR is ready to be merged.  Note that having the `AT:WIP` label set will stop the autotester from proceeding to this check.
 
 ## Controlling What the autotester does.
 
-* Turn off testing - Add the `AT:WIP` (Work In Progress) label to the PR. No testing will occur until it is removed.
-* Retest - Add the `AT:RETEST` label to the PR. The autotester will remove this label when it schedules the next build and test.
-* Automerge when testing completes - Not yet supported.
+* **Turn off testing** - Add the `AT:WIP` (Work In Progress) label to the PR. No testing will occur until it is removed.
+* **Retest** - Add the `AT:RETEST` label to the PR. The autotester will remove this label when it schedules the next build and test.
+* **Automerge when testing completes** - Not yet supported.
 
 ## Finding the errors from an autotest build
 
-The Jenkins builds from the autotester report to the CDash page at https://testing-vm.sandia.gov/cdash/index.php?project=Trilinos. The simplest query I have found is to look at the build name which contains [PR-](https://testing-vm.sandia.gov/cdash/index.php?project=Trilinos&filtercount=1&showfilters=1&field1=buildname&compare1=63&value1=PR-). Note that the PR- will be followed by the PR number from GitHub, but that the report you are looking for may not be on the current date. A full query can be constructed using the PR number and all dates before today similar to "https://testing-vm.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercount=2&showfilters=1&filtercombine=and&field1=buildname&compare1=63&value1=PR-99999&field2=buildstarttime&compare2=84&value2=NOW" - just replace the 99999 with your PR number.
+The Jenkins builds from the autotester report to the CDash page under the [Pull Request Group](https://testing-vm.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercount=2&showfilters=1&filtercombine=and&field1=groupname&compare1=61&value1=Pull%20Request&field2=buildstarttime&compare2=84&value2=now).  These builds have names of the form `PR-<pr-id>-test-Trilinos_pullrequest_<build-name>-<build-num>`, where `<pr-id>` and `<build-num>` are shown in the PR comments created by the autotester when testing is started and when testing is completed.
+
+Note that the CDash entry you are looking in the [Pull Request Group](https://testing-vm.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercount=2&showfilters=1&filtercombine=and&field1=groupname&compare1=61&value1=Pull%20Request) for may not be on the current date. A full query can be constructed using the PR number and all dates before today similar to [this query](https://testing-vm.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercount=2&showfilters=1&filtercombine=and&field1=buildname&compare1=63&value1=PR-99999&field2=buildstarttime&compare2=84&value2=NOW) - just replace the 99999 (the `<pr-id>`) with your PR number.
