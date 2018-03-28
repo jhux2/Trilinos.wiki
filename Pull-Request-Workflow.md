@@ -1,6 +1,6 @@
-The standard [GitHub pull request process](https://help.github.com/articles/creating-a-pull-request-from-a-fork/) can be used to submit a Trilinos pull request. The [Trilinos Pull Request Testing page](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface) describes what a developer can expect when submitting a pull request and a few special labels that can be applied to pull requests to achieve desired behavior. 
+The [Trilinos Pull Request Testing page](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface) describes what a developer can expect when submitting a pull request and a few special labels that can be applied to pull requests to achieve desired behavior. 
 
-There are multiple effective workflows that can be used to submit Pull Requests. The workflow described below assumes that a developer simply wants to make some changes to the Trilinos/develop branch and is not already working on a topic or other branch.
+There are multiple effective workflows that can be used to submit Pull Requests. The workflow described below assumes that a developer simply wants to make some changes to the Trilinos/develop branch and is not already working on a topic or other branch. Click on the arrow to see additional details about many of the below steps.
 
 <details><summary>1. Fork Setup (one time only)</summary>
 
@@ -80,7 +80,7 @@ or
 
 <p>
 
-The standard [GitHub pull request process](https://help.github.com/articles/creating-a-pull-request-from-a-fork/) can be used to submit a Trilinos pull request. Note that the pull request must be submitted against the <b>develop</b> branch of the trilinos/Trilinos GitHub repository, or the Trilinos Autotester will not process the pull request.
+The process for submitting a [Trilinos pull request](https://github.com/trilinos/Trilinos/wiki/Submitting-a-Trilinos-Pull-Request) is the same as for other GitHub pull requests, except there are a few extra details to note. Most importantly, the pull request must be submitted against the <b>develop</b> branch of the trilinos/Trilinos GitHub repository, or the Trilinos Autotester will not process the pull request.
 
 See the [Trilinos Pull Request Testing page](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface) for information about a few special labels that can be applied to pull requests to achieve desired behavior and for a general overview of the Trilinos pull request testing capability. 
 </p>
