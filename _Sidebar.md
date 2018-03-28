@@ -3,6 +3,7 @@
 [Trilinos Developer Home](https://github.com/trilinos/Trilinos/wiki)  
 [Policies](POLICIES)  
 &nbsp;&nbsp;&nbsp;&nbsp;[New Developers](New-Trilinos-Developers)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Trilinos PR/CR](Committing-Changes-to-the-Trilinos-Repository)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Productivity++](Productivity---Initiative)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Support Policy](Trilinos-Support-Policy)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Test Dashboard Policy](Policies-%7C-Test-Dashboard-Policy)  
