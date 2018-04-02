@@ -2,13 +2,23 @@ Currently all of the Pull Request testing builds are Linux GCC builds that can b
 
 Below are the necessary steps:
 
-1. Load the necessary set of modules
+1. Load the SEMS modules
 
-`source PullRequestGCC4.X.YTestingEnv.sh`
+`source <Trilinos_home_dir>/cmake/std/PullRequestGCC4.X.YTestingEnv.sh`
+
+Replace <Trilinos_home_dir> with the path to the top level directory of your Trilinos clone.
+
+Replace X.Y with the appropriate values to indicate the version of GCC that you want to use, considering the versions that have corresponding shell scripts.
 
 2. Run CMake in the top-level of your build directory
 
-`cmake -C <path>/PullRequestLinuxGCCTestingSettings.cmake –Dtrilinos_ENABLE_<all packages changed in pull request>`
+`cd <your_build_dir>`
+
+`cmake -C <path>/PullRequestLinuxGCCTestingSettings.cmake –Dtrilinos_ENABLE_<all packages changed in pull request>=ON`
+
+Replace <your_build_dir> with the path to and name of your Trilinos build directory.
+
+Create an option in the style of `-DTrilinos_ENABLE_<package_name>=ON` for every package modified by your commits (dependencies and upstream packages will be dealt with automatically).
 
 3. Unload the modules used (optional)
 
