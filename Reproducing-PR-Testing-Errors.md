@@ -14,7 +14,7 @@ Replace X.Y with the appropriate values to indicate the version of GCC that you 
 
 `cd <your_build_dir>`
 
-`cmake -C <Trilinos_home_dir>/cmake/std/PullRequestLinuxGCCTestingSettings.cmake <Trilinos_home_dir> –DTrilinos_ENABLE_<all packages changed in pull request>=ON`
+`cmake -C <Trilinos_home_dir>/cmake/std/PullRequestLinuxGCCTestingSettings.cmake –DTrilinos_ENABLE_<all packages changed in pull request>=ON <Trilinos_home_dir>`
 
 Replace <your_build_dir> with the path to and name of your Trilinos build directory.
 
