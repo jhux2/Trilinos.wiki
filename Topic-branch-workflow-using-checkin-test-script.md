@@ -87,7 +87,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
   * Please create commit messages that reference the associated GitHub ID (e.g. `#1234`, see [git-issue-before-topic-branch](#git-issue-before-topic-branch))
   * Please create logically separate commits (see "SEPARATE CHANGES" in [gitworkflows(7)](https://mirrors.edge.kernel.org/pub/software/scm/git/docs/gitworkflows.html) man page)
   * The checkin-test-sems.sh script can be used for local testing as well, see [checkin-test-local](#checkin-test-local).
- * You can push the updated topic branch to your GitHub fork at any time using `git push` in order to back it up or share it with others.  Just remember that if a PR has already been created for this topic branch (see [Create Pull Request](#create-pull-request) and [early-pr-creation](#early-pr-creation)) then one should add the `AT: WIP` label to avoid excessive or unwanted testing of the branch until the branch is ready to be tested.
+  * You can push the updated topic branch to your GitHub fork at any time using `git push` in order to back it up or share it with others.  Just remember that if a PR has already been created for this topic branch (see [Create Pull Request](#create-pull-request) and [early-pr-creation](#early-pr-creation)) then one should add the `AT: WIP` label to avoid excessive or unwanted testing of the branch until the branch is ready to be tested.
 
 </details>
 
@@ -129,7 +129,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 
 <details>
 <summary>
-<b>5) Test and force-push cleaned-up topic branch</b> (one time per topic branch)
+<b>5) Test and push cleaned-up topic branch</b> (one time per topic branch)
 </summary>
 
 ```
@@ -141,7 +141,7 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
   * If not wanting to test downstream (forward) packages, add option `-n` (`--no-enable-fwd-packages`).
   * If wanting to test all packages, change `-a off -p <pkg0>,<pkg1>,...` to `-a on`.
   * Usage of `./checkin-test-sems.sh` (or even any local testing) is optional.  Instead, one can just run `git push -f`.
-  * If a rebase was not used, the checkin-test.py argument `-F` can be left out or a basic `git push` can be performed if not using the checkin-test script.
+  * If a rebase was not used, the checkin-test.py forced-push argument `-F` can be left out or a basic `git push` can be performed if not using the checkin-test script.
 
 </details>
 
@@ -160,6 +160,7 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
   * Add labels for the packages impacted and other relevant labels, milestones, etc.
 * NOTES:
   * If the PR is to be created before the branch is ready to be tested, then set the `AT: WIP` label.
+  * If the PR was created early (see [early-pr-creation](#early-pr-creation)), then make sure and remove `AT: WIP` label to make sure the PR will be tested.
 
 </details>
 
@@ -171,7 +172,9 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
 * Watch for emails about the auto PR tests starting and completing.
 * When the "PASSED" or "FAILED" auto PR test email comes in, look at results in [Pull Request CDash Group](https://github.com/trilinos/Trilinos/wiki/Policies--%7C-Testing#pull_request_testing) details about what got tested and the details of any failures.
 * Auto PR builds can be reproduced in local machines as described at [Reproducing PR Errors](https://github.com/trilinos/Trilinos/wiki/Reproducing-PR-Testing-Errors).
-* NOTE: The PR must be reviewed by a Trilinos developer before it will be allowed to be merged.
+* NOTES:
+  * The PR must be reviewed by a Trilinos developer before it will be allowed to be merged.
+  * If the PR branch is not getting tested by the auto PR tester, make sure that the label `AT: WIP` is removed and make sure that a Trilinos developer has approved the PR (or the PR was created by a Trilinos developer).  See [Pull Request Testing](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface).
 
 </details>
 
