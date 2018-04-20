@@ -26,13 +26,17 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 </summary>
 
 * [Set up minimal Git settings for your account](https://github.com/trilinos/Trilinos/wiki/VC-%7C-Initial-Git-Setup#minimal_git_settings) and [Install Git helper scripts](https://github.com/trilinos/Trilinos/wiki/VC-%7C-Initial-Git-Setup#minimal_git_settings#install_git_helper_scripts) on this machine if not already done (one time per user home directory)
-* Load public SSH key to you GitHub account
+* Load your public SSH key to your GitHub account (see [Connecting to GitHub with SSH](https://help.github.com/articles/connecting-to-github-with-ssh/)) (one time per user home directory)
 * `$ cd <some-base-dir>/`
 * `$ git clone -o github -b develop git@github.com:trilinos/Trilinos.git`
 * `$ cd Trilinos/`
 * `[(develop)]$ git remote add my-github git@github.com:<github-username>/Trilinos.git`
 * `[(develop)]$ git fetch my-github`  (Make sure remote set up correctly)
-* **NOTE:** When using multiple git repos and more sophisticated workflows, best not to call any git repo remotes `origin`.  Be explicit with remote names like `github` and `my-github` (or whatever you want to call these repos so that this is clear to you what they represent).
+* NOTES:
+  * When using multiple git repos and more sophisticated workflows, best not to call any git repo remotes `origin`.  Be explicit with remote names like `github` and `my-github` (or whatever you want to call these repos so that this is clear to you what they represent).
+  * If your local repo is already cloned from the main Trilinos git repo, the repo can be set up using:
+    * `$ cd Trilinos/`
+    * `$ git remote rename origin github`
 
 </details>
 
