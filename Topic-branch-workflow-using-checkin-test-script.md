@@ -57,7 +57,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 
 </details>
 
-### Topic branch workflow
+### Topic-branch workflow
 
 <details>
 <summary>
