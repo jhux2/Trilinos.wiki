@@ -165,7 +165,7 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
 </summary>
 
 * Watch for emails about the auto PR tests starting and completing.
-* When the "PASSED" or "FAILED" auto PR test email comes in, look at results in [Pull Request CDash Group](???) details about what got tested and the details of any failures.
+* When the "PASSED" or "FAILED" auto PR test email comes in, look at results in [Pull Request CDash Group](https://github.com/trilinos/Trilinos/wiki/Policies--%7C-Testing#pull_request_testing) details about what got tested and the details of any failures.
 * Auto PR builds can be reproduced in local machines as described at [Reproducing PR Errors](https://github.com/trilinos/Trilinos/wiki/Reproducing-PR-Testing-Errors).
 * NOTE: The PR must be reviewed by a Trilinos developer before it will be allowed to be merged.
 
@@ -177,7 +177,7 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
 </summary>
 
 * Use the "Merge" or the "Squash" option if there is more than one commit on the topic branch.  (It is okay to use the "rebase and merge" option if there is only one commit on the topic branch.)
-* **WARNING:** If it has been a long time since the last auto PR builds were done, then merging could break the `develop` branch.  In this case, add the label `AT: Retest` and let another round of auto PR testing run and complete before merging.  (This is needed to avoid violations of the [additive test assumption of branches](https://docs.google.com/document/d/1uVQYI2cmNx09fDkHDA136yqDTqayhxqfvjFiuUue7wo/edit#bookmark=id.d1jneh8ubsyn) as occurred, for example, in PR [#2264](https://github.com/trilinos/Trilinos/issues/2264).)
+* **WARNING:** If it has been a long time since the last auto PR builds were done, then merging could break the `develop` branch.  In this case, add the label `AT: Retest` and let another round of auto PR testing run and complete before merging.  (This is needed to avoid violations of the [additive test assumption of branches](https://docs.google.com/document/d/1uVQYI2cmNx09fDkHDA136yqDTqayhxqfvjFiuUue7wo/edit#bookmark=id.d1jneh8ubsyn) as occurred, for example, in [#2264](https://github.com/trilinos/Trilinos/issues/2264).)
 
 </details>
 
@@ -218,7 +218,7 @@ $ cd <some-base-dir>/CHECKIN/
 $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -L
 ```
 
-Also, other custom checkin-test.py wrapper scripts can be used for local testing as well such as the [checkin-test-atmd.sh](???) script for helping to test with ATDM builds of Trilinos.
+Also, other custom checkin-test.py wrapper scripts can be used for local testing as well such as the [checkin-test-atdm.sh](https://github.com/trilinos/Trilinos/blob/develop/cmake/std/atdm/README.md#checkin-test-atdmsh) script for helping to test with ATDM builds of Trilinos.
 
 <a name="early-pr-creation"/>
 
