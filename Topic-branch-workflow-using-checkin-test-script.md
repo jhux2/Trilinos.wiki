@@ -81,7 +81,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
   * Please create commit messages that reference the associated GitHub ID (e.g. `#1234`, see [github-issue-before-topic-branch](#github-issue-before-topic-branch))
   * Please create logically separate commits (see "SEPARATE CHANGES" in [gitworkflows(7)](https://mirrors.edge.kernel.org/pub/software/scm/git/docs/gitworkflows.html) man page)
   * The checkin-test-sems.sh script can be used for local testing as well, see [checkin-test-local](#checkin-test-local).
-  * You can push the updated topic branch to your GitHub fork at any time using `git push` in order to back it up or share it with others.  Just remember that if a PR has already been created for this topic branch (see [Create Pull Request](#create-pull-request) and [early-pr-creation](#early-pr-creation)) then one should add the `AT: WIP` label to avoid excessive or unwanted testing of the branch until the branch is ready to be tested.
+  * You can push the updated topic branch to your GitHub fork at any time using `git push` in order to back it up or share it with others.  Just remember that if a PR has already been created for this topic branch (see [Submit Pull Request](#submit-pull-request) and [early-pr-creation](#early-pr-creation)) then one should add the `AT: WIP` label to avoid excessive or unwanted testing of the branch until the branch is ready to be tested.
 
 </details>
 
@@ -139,22 +139,20 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
 
 </details>
 
-<a name="create-pull-request"/>
+<a name="submit-pull-request"/>
 
 <details>
 <summary>
-<b>6) Create Pull Request</b> (one time per topic branch)
+<b>6) Submit a Pull Request</b> (one time per topic branch)
 </summary>
 
-* Create pull request for `https://github.com/<github-username>/Trilinos/branches/<topic-branch>` against `develop` branch in https://github.com/trilinos/Trilinos:
+* [Submit a pull request](https://github.com/trilinos/Trilinos/wiki/Submitting-a-Trilinos-Pull-Request) for the branch `https://github.com/<github-username>/Trilinos/branches/<topic-branch>` against the `develop` branch in https://github.com/trilinos/Trilinos:
   * Just after you push an updated `<topic-branch>`, your branch will appear at the top of the page https://github.com/trilinos/Trilinos.  Just click on the provided link.
-  * Change the target branch to `develop`, **not** the default `master` branch
+  * Change the target branch to `develop` (**not** the default `master` branch)
   * Add `@trilinos/<package>` and other `@<github-user>` mentions to the comment field for the teams and people who should be aware of this PR.
   * Set the reviewers for the PR
   * Add labels for the packages impacted and other relevant labels, milestones, etc.
-* NOTES:
-  * If the PR is to be created before the branch is ready to be tested, then set the `AT: WIP` label.
-  * If the PR was created early (see [early-pr-creation](#early-pr-creation)), then make sure and remove `AT: WIP` label to make sure the PR will be tested.
+* NOTE: If the PR is to be created before the branch is ready to be tested, then set the `AT: WIP` label.
 
 </details>
 
@@ -168,7 +166,7 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
 * Auto PR builds can be reproduced in local machines as described at [Reproducing PR Errors](https://github.com/trilinos/Trilinos/wiki/Reproducing-PR-Testing-Errors).
 * NOTES:
   * The PR must be reviewed by a Trilinos developer before it will be allowed to be merged.
-  * If the PR branch is not getting tested by the auto PR tester, make sure that the label `AT: WIP` is removed and make sure that a Trilinos developer has approved the PR (or the PR was created by a Trilinos developer).  See [Pull Request Testing](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface).
+  * If the PR branch is not getting tested by the auto PR tester, make sure that the label `AT: WIP` is removed and make sure that a Trilinos developer has approved the PR (or the PR was created by a Trilinos developer).  See [Pull Request Testing](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface) for details.
 
 </details>
 
