@@ -91,7 +91,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 
 <details>
 <summary>
-<b>3) Update local topic branch from 'upstream/develop' [optional]</b> (one or more times per topic branch)
+<b>3) Update local topic branch from 'develop' [optional]</b> (one or more times per topic branch)
 </summary>
 
 ```
