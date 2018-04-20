@@ -3,14 +3,16 @@
 **Outline:**
 
 * [Overview](#overview)
-* [Topic-branch workflow](#topic-branch-workflow)
+* [Topic-branch setup and workflow](#topic-branch-setup-and-workflow)
 * [Summary, Notes and Comments](#summary-notes-and-comments)
 
 ## Overview
 
 The process summarized below describes how one can use the [checkin-test-sems.sh](https://github.com/trilinos/Trilinos/wiki/Policies-%7C-Safe-Checkin-Testing) script (and/or any other checkin-test.py wrapper scripts) as part of the Trilinos topic-branch workflow.  Using the checkin-test-sems.sh script can help to avoid initial auto PR testing failures that overburden the auto PR system and slow down the final merge of everyone's PRs.  Also, using the checkin-test-sems.sh script locally will provide faster feedback and make it easy to reproduce failures if they should occur locally.  And the checkin-test.py script can be used to drive extra builds that the [auto PR tester](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface) does not run like full complex builds (using `./checkin-test-sems.sh` and various ATDM builds on different platforms like with using [checkin-test-atdm.sh](https://github.com/trilinos/Trilinos/blob/develop/cmake/std/atdm/README.md#checkin-test-atdmsh)).  However, this workflow can be run without the usage of the checkin-test.py script as well and can use any type of local testing desired.
 
-## Topic-branch workflow
+## Topic-branch setup and workflow
+
+### Initial setup
 
 <details>
 <summary>
@@ -57,9 +59,11 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 
 </details>
 
+### Topic branch workflow
+
 <details>
 <summary>
-<b>4) Create a new topic branch</b> (one time per each new topic branch)
+<b>1) Create a new topic branch</b> (one time per each new topic branch)
 </summary>
 
 ```
@@ -74,7 +78,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 
 <details>
 <summary>
-<b>5) Add commits to local topic branch</b> (one or more times per topic branch)
+<b>2) Add commits to local topic branch</b> (one or more times per topic branch)
 </summary>
 
 * `$ git checkout <topic-branch>`
@@ -89,7 +93,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 
 <details>
 <summary>
-<b>6) Update local topic branch from 'develop'</b> (one or more times per topic branch)
+<b>3) Update local topic branch from 'develop' [optional]</b> (one or more times per topic branch)
 </summary>
 
 ```
@@ -108,7 +112,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 
 <details>
 <summary>
-<b>7) Clean-up and rebase of local topic branch [optional]</b> (one time per topic branch)
+<b>4) Clean-up and rebase of local topic branch [optional]</b> (one time per topic branch)
 </summary>
 
 ```
@@ -125,7 +129,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 
 <details>
 <summary>
-<b>8) Test and force-push cleaned-up topic branch</b> (one time per topic branch)
+<b>5) Test and force-push cleaned-up topic branch</b> (one time per topic branch)
 </summary>
 
 ```
@@ -145,7 +149,7 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
 
 <details>
 <summary>
-<b>9) Create Pull Request</b> (one time per topic branch)
+<b>6) Create Pull Request</b> (one time per topic branch)
 </summary>
 
 * Create pull request for `https://github.com/<github-username>/Trilinos/branches/<topic-branch>` against `develop` branch in https://github.com/trilinos/Trilinos:
@@ -161,7 +165,7 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
 
 <details>
 <summary>
-<b>10) Watch for auto PR testing results</b>
+<b>7) Watch for auto PR testing results</b>
 </summary>
 
 * Watch for emails about the auto PR tests starting and completing.
@@ -173,7 +177,7 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
 
 <details>
 <summary>
-<b>11) Merge the topic branch in the PR</b>
+<b>8) Merge the topic branch in the PR</b>
 </summary>
 
 * Use the "Merge" or the "Squash" option if there is more than one commit on the topic branch.  (It is okay to use the "rebase and merge" option if there is only one commit on the topic branch.)
@@ -183,7 +187,7 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
 
 <details>
 <summary>
-<b>12) Delete topic branch after final merge</b>
+<b>9) Delete topic branch after final merge [optional]</b>
 </summary>
 
 ```
