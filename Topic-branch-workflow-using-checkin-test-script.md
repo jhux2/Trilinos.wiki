@@ -4,7 +4,7 @@
 
 The process summarized below describes how one can use the [checkin-test-sems.sh](https://github.com/trilinos/Trilinos/wiki/Policies-%7C-Safe-Checkin-Testing) script (and/or any other checkin-test.py wrapper scripts) as part of the Trilinos topic-branch workflow.  Using the checkin-test-sems.sh script can help to avoid initial auto PR testing failures that overburden the auto PR system and slow down the final merge of everyone's PRs.  Also, using the checkin-test-sems.sh script locally will provide faster feedback and make it easy to reproduce failures if they should occur locally.  And the checkin-test.py script can be used to drive extra builds that the [auto PR tester](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface) does not run like full complex builds (using `./checkin-test-sems.sh` and various ATDM builds on different platforms like with using [checkin-test-atdm.sh](https://github.com/trilinos/Trilinos/blob/develop/cmake/std/atdm/README.md#checkin-test-atdmsh)).  However, this workflow can be run without the usage of the checkin-test.py script as well and can use any type of local testing desired.
 
-## Topic-branch setup and workflow
+## Setup and Topic-branch workflow
 
 ### Initial setup
 
