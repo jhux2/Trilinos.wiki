@@ -20,11 +20,9 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 
 * Create Trilinos fork in your GitHub account `<github-username>`:
   * Click on "Fork" on upper right on the page github.com/trilinos/Trilinos then select your `<github-username>` as the destination
-* Make the default branch 'develop' in your fork:
-  * ???
-* Delete all of the existing Trilinos branches in your fork (e.g. 'master', 'trilinos-release-xxx', etc.)
-  * ???
-* NOTE: One can also delete the 'develop' branch by using a dummy 'dont-use-this-branch' (see [below](???)).
+* Make the default branch 'develop' in your fork
+* Delete all other existing Trilinos branches in your fork (e.g. 'master', 'trilinos-release-xxx', etc.)
+* **NOTE:** One can also delete the 'develop' branch by using a dummy 'dont-use-this-branch' (see [delete-all-branches-in-fork](#delete-all-branches-in-fork) below).
 
 </details>
 
@@ -38,8 +36,8 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 * `$ git clone -o github -b develop git@github.com:trilinos/Trilinos.git`
 * `$ cd Trilinos/`
 * `[(develop)]$ git remote add my-github git@github.com:<github-username>/Trilinos.git`
-* `[(develop)]$ git fetch my-github`  # Make sure remote set up correctly
-* NOTE: When using multiple git repos and more sophisticated workflows, best not to call any git repo remotes `origin` or `upstreram`.  Be explicit with `github`, `my-github` (or whatever you want to call these repos so that this is clear to you).
+* `[(develop)]$ git fetch my-github`  (Make sure remote set up correctly)
+* **NOTE:** When using multiple git repos and more sophisticated workflows, best not to call any git repo remotes `origin`.  Be explicit with `github` and `my-github` (or whatever you want to call these repos so that this is clear to you what they represent).
 
 </details>
 
@@ -52,7 +50,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 * `$ mkdir CHECKIN/`
 * `$ cd CHECKIN/`
 * `$ ln -s ../Trilinos/cmake/std/sems/checkin-test-sems.sh .`
-* `$ ./checkin-test-sems.sh`  # Generate the `local-checkin-test-defaults.py` file
+* `$ ./checkin-test-sems.sh`  (Generate the `local-checkin-test-defaults.py` file)
 * Edit the `local-checkin-test-defaults.py` file for your machine:
   * Set `-j<N>` for your machine
   * Only increase `--ctest-timeout=<seconds>` if you have timeouts on your machine
@@ -61,12 +59,16 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 
 <details>
 <summary>
-<b>4) Set up new topic branch</b> (one time for each new topic branch)
+<b>4) Create a new topic branch</b> (one time for each new topic branch)
 </summary>
 
-* `[       (<brnch>)]$ git fetch guthub`
-* `[       (<brnch>)]$ git checkout -b <topic-branch> github/develop`
-* `[(<topic-branch>)]$ git push -u my-github <topic-branch>`
+```
+[       (<brnch>)]$ git fetch github
+[       (<brnch>)]$ git checkout -b <topic-branch> github/develop
+[(<topic-branch>)]$ git push -u my-github <topic-branch>
+```
+
+* **NOTE:** A good name for `<topic-branch>` is `<gitub-issue-id>-<some-descriptive-name>` like `1234-tpetra-fix-global-reduction`.
 
 </details>
 
@@ -76,10 +78,10 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 </summary>
 
 * `$ git checkout <topic-branch>`
-* Edit files, build and run tests locally, create local commits, iterate
+* Edit files, build and run tests locally (e.g. using `checkin-test-sems.sh`), create local commits, iterate ...
 * Please create commits that reference the GitHub ID (e.g. `#1234`)
-* Please create locally separate commits (see ???)
-* NOTE:  You can push the updated topic branch to your GitHub fork at any time using `git push` in order to back it up or share it with others.  Just remember that if a PR has already been created that one should add the `AT: WIP` label to avoid excessive or unwanted testing of the branch until later (see below).
+* Please create logically separate commits (see "SEPARATE CHANGES" in [gitworkflows(7)](https://mirrors.edge.kernel.org/pub/software/scm/git/docs/gitworkflows.html) man page)
+* **NOTE:**  You can push the updated topic branch to your GitHub fork at any time using `git push` in order to back it up or share it with others.  Just remember that if a PR has already been created for this topic branch then one should add the `AT: WIP` label to avoid excessive or unwanted testing of the branch until later (see below).
 
 </details>
 
@@ -88,10 +90,12 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 <b>6) Update local topic branch from 'develop'</b> (one or more times per topic branch)
 </summary>
 
-* `[       (<brnch>)]$ git checkout <topic-branch>`
-* `[(<topic-branch>)]$ git fetch guthub`
-* `[(<topic-branch>)]$ git merge github/develop`   # Using a merge, or
-* `[(<topic-branch>)]$ git rebase github/develop`  # Using a rebase (See `git rerere`)
+```
+[       (<brnch>)]$ git checkout <topic-branch>
+[(<topic-branch>)]$ git fetch github
+[(<topic-branch>)]$ git merge github/develop     # Using a merge, or
+[(<topic-branch>)]$ git rebase github/develop    # Using a rebase (See 'git rerere')
+```
 * NOTE: **Don't** uses `git rebase` if you are sharing this topic branch with other developers.
 
 </details>
@@ -157,9 +161,13 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 
 ## Summary, Notes and Comments
 
-Note that the setup of the local git repo described here is slightly different from what is described in [Pull Request Workflow](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Workflow).  The setup above, arguably, avoids some common confusion and involves less boiler plate commands than are required by that process.  Otherwise, the workflow described here and the one described in that description are interchangeable.  All that matters in the end is that a topic branch (of any name) gets pushed to your GitHub fork repo and a Pull Request (PR) is created against the 'develop' branch on the main github.com/trilnos/Trilinos gir repo.
+<a name="repo-setup"/>
 
-When setting you your fork of Trilinos, deleting all of existing branches that come in from the main Trilinos git repo  will avoid people cloning your fork repo and then accessing stale branches and will avoid you having to update existing branches in that fork for no good reason.  Also note that one can delete the 'develop' branch in the fork repo as well by creating a dummy branch like `dont-use-this-branch` and making that the default branch for the fork.  (You can see an example of this in the GitHub fork https://github.com/bartlettroscoe/Trilinos).
+**[repo-setup]** Note that the setup of the local git repo described here is slightly different from what is described in [Pull Request Workflow](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Workflow).  The setup above, arguably, avoids some common confusion and involves less boiler plate commands than are required by that process.  Otherwise, the workflow described here and the one described in that description are interchangeable.  All that matters in the end is that a topic branch (of any name) gets pushed to your GitHub fork repo and a Pull Request (PR) is created against the 'develop' branch on the main github.com/trilnos/Trilinos gir repo.
+
+<a name="delete-all-branches-in-fork"/>
+
+**[delete-all-branches-in-fork]** When setting your fork of Trilinos, deleting all of existing branches that come in from the main Trilinos git repo will avoid people cloning your fork repo and then accessing stale branches and will avoid you having to update existing branches in that fork for no good reason.  Also note that one can delete the 'develop' branch in the fork repo as well by creating a dummy branch like `dont-use-this-branch` and making that the default branch for the fork.  (You can see an example of this in the GitHub fork https://github.com/bartlettroscoe/Trilinos).
 
 One should not start work on a topic branch until a GitHub issue has been created describing the need for this topic branch.  Note that more than one topic branch can be associated with a single GitHub Issue.  And this GitHub Issue ID (e.g. `#1234`) should be embedded in the topic-branch name and in all of the git commit messages on that topic branch.
 
