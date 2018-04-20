@@ -22,7 +22,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 
 <details>
 <summary>
-<b>2) Set up local Trilinos git repo</b> (one time per local machine)
+<b>2) Set up local Trilinos git repo</b> (one time per local repo)
 </summary>
 
 * [Set up minimal Git settings for your account](https://github.com/trilinos/Trilinos/wiki/VC-%7C-Initial-Git-Setup#minimal_git_settings) and [Install Git helper scripts](https://github.com/trilinos/Trilinos/wiki/VC-%7C-Initial-Git-Setup#minimal_git_settings#install_git_helper_scripts) on this machine if not already done (one time per user home directory)
