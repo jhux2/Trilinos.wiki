@@ -66,7 +66,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 [(<topic-branch>)]$ git push -u my-github <topic-branch>
 ```
 
-* **NOTE:** A good name for `<topic-branch>` is `<gitub-issue-id>-<some-descriptive-name>` like `1234-tpetra-fix-global-reduction`.  (See [git-issue-before-topic-branch](#git-issue-before-topic-branch) so that you have a `<github-issue-id>` to use in the topic-branch name.)
+* **NOTE:** A good name for `<topic-branch>` is `<gitub-issue-id>-<some-descriptive-name>` like `1234-tpetra-fix-global-reduction`.  (See [github-issue-before-topic-branch](#github-issue-before-topic-branch) so that you have a `<github-issue-id>` to use in the topic-branch name.)
 
 </details>
 
@@ -78,7 +78,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 * `$ git checkout <topic-branch>`
 * Edit files, build and run tests locally, create local commits, iterate
 * NOTES:
-  * Please create commit messages that reference the associated GitHub ID (e.g. `#1234`, see [git-issue-before-topic-branch](#git-issue-before-topic-branch))
+  * Please create commit messages that reference the associated GitHub ID (e.g. `#1234`, see [github-issue-before-topic-branch](#github-issue-before-topic-branch))
   * Please create logically separate commits (see "SEPARATE CHANGES" in [gitworkflows(7)](https://mirrors.edge.kernel.org/pub/software/scm/git/docs/gitworkflows.html) man page)
   * The checkin-test-sems.sh script can be used for local testing as well, see [checkin-test-local](#checkin-test-local).
   * You can push the updated topic branch to your GitHub fork at any time using `git push` in order to back it up or share it with others.  Just remember that if a PR has already been created for this topic branch (see [Create Pull Request](#create-pull-request) and [early-pr-creation](#early-pr-creation)) then one should add the `AT: WIP` label to avoid excessive or unwanted testing of the branch until the branch is ready to be tested.
@@ -206,9 +206,9 @@ $ git -d <topic-branch>                         # Delete the branch in your loca
 
 **[delete-all-branches-in-new-fork]** When setting your fork of Trilinos, deleting all of existing branches that come in from the main Trilinos git repo will avoid people cloning your fork repo and then accessing stale branches and will avoid you having to update existing branches in that fork for no good reason.  Also note that one can delete the 'develop' branch in the fork repo as well by creating a dummy branch like `dont-use-this-branch` and making that the default branch for the fork.  (You can see an example of this in the GitHub fork https://github.com/bartlettroscoe/Trilinos).
 
-<a name="git-issue-before-topic-branch"/>
+<a name="github-issue-before-topic-branch"/>
 
-**[git-issue-before-topic-branch]** One should not start work on a topic branch until a GitHub issue has been created describing the need for this topic branch.  Note that more than one topic branch can be associated with a single GitHub Issue.  And this GitHub Issue ID (e.g. `#1234`) should be embedded in the topic-branch name and in all of the git commit messages on that topic branch.
+**[github-issue-before-topic-branch]** One should not start work on a topic branch until a GitHub issue has been created describing the need for this topic branch.  Note that more than one topic branch can be associated with a single GitHub Issue.  And this GitHub Issue ID (e.g. `#1234`) should be embedded in the topic-branch name and in all of the git commit messages on that topic branch.
 
 <a name="checkin-test-local"/>
 
