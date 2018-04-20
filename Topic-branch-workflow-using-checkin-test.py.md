@@ -13,7 +13,10 @@ Note that the below description really describes a uniquely owned topic branch t
 
 ## Summary of topic-branch workflow
 
-### 1) Create a GitHub fork of the main Trilinos repository (one time only)
+<details>
+<summary>
+<b>1) Create a GitHub fork of the main Trilinos repository</b> (one time only)
+</summary>
 
 * Create Trilinos fork in your GitHub account `<github-username>`:
   * Click on "Fork" on upper right on the page github.com/trilinos/Trilinos then select your `<github-username>` as the destination
@@ -23,17 +26,27 @@ Note that the below description really describes a uniquely owned topic branch t
   * ???
 * NOTE: One can also delete the 'develop' branch by using a dummy 'dont-use-this-branch' (see [below](???)).
 
-### 2) Set up local Trilinos git repo (usually one time per local machine):
+</details>
+
+<details>
+<summary>
+<b>2) Set up local Trilinos git repo</b> (usually one time per local machine)
+</summary>
 
 * Load public SSH key to you GitHub account
 * `$ cd <some-base-dir>/`
 * `$ git clone -o github -b develop git@github.com:trilinos/Trilinos.git`
 * `$ cd Trilinos/`
-* `[(develop)]$ git remove add my-github git@github.com:<github-username>/Trilinos.git`
+* `[(develop)]$ git remote add my-github git@github.com:<github-username>/Trilinos.git`
 * `[(develop)]$ git fetch my-github`  # Make sure remote set up correctly
 * NOTE: When using multiple git repos and more sophisticated workflows, best not to call any git repo remotes `origin` or `upstreram`.  Be explicit with `github`, `my-github` (or whatever you want to call these repos so that this is clear to you).
 
-### 3) Set up to use `checkin-test-sems.sh` (one time per local Trilinos git repo):
+</details>
+
+<details>
+<summary>
+<b>3) Set up to use checkin-test-sems.sh</b> (one time per local Trilinos git repo)
+</summary>
 
 * `$ cd <some-base-dir>/`
 * `$ mkdir CHECKIN/`
@@ -44,13 +57,23 @@ Note that the below description really describes a uniquely owned topic branch t
   * Set `-j<N>` for your machine
   * Only increase `--ctest-timeout=<seconds>` if you have timeouts on your machine
 
-### 4) Set up new topic branch (one time for each new topic branch)
+</details>
+
+<details>
+<summary>
+<b>4) Set up new topic branch</b> (one time for each new topic branch)
+</summary>
 
 * `[       (<brnch>)]$ git fetch guthub`
 * `[       (<brnch>)]$ git checkout -b <topic-branch> github/develop`
 * `[(<topic-branch>)]$ git push -u my-github <topic-branch>`
 
-### 5) Add commits to local topic branch (one or more times per topic branch)
+</details>
+
+<details>
+<summary>
+<b>5) Add commits to local topic branch</b> (one or more times per topic branch)
+</summary>
 
 * `$ git checkout <topic-branch>`
 * Edit files, build and run tests locally, create local commits, iterate
@@ -58,7 +81,12 @@ Note that the below description really describes a uniquely owned topic branch t
 * Please create locally separate commits (see ???)
 * NOTE:  You can push the updated topic branch to your GitHub fork at any time using `git push` in order to back it up or share it with others.  Just remember that if a PR has already been created that one should add the `AT: WIP` label to avoid excessive or unwanted testing of the branch until later (see below).
 
-### 6) Update local topic branch with 'github/develop' (one or more times per topic branch)
+</details>
+
+<details>
+<summary>
+<b>6) Update local topic branch from 'develop'</b> (one or more times per topic branch)
+</summary>
 
 * `[       (<brnch>)]$ git checkout <topic-branch>`
 * `[(<topic-branch>)]$ git fetch guthub`
@@ -66,13 +94,23 @@ Note that the below description really describes a uniquely owned topic branch t
 * `[(<topic-branch>)]$ git rebase github/develop`  # Using a rebase (See `git rerere`)
 * NOTE: **Don't** uses `git rebase` if you are sharing this topic branch with other developers.
 
-### 7) Cleanup and rebase of local topic branch (usually once per topic branch)
+</details>
+
+<details>
+<summary>
+<b>7) Cleanup and rebase of local topic branch</b> (usually once per topic branch)
+</summary>
 
 * `[       (<brnch>)]$ git checkout <topic-branch>`
 * `[(<topic-branch>)]$ git fetch guthub`
 * `[(<topic-branch>)]$ git rebase -i github/develop`  (see ???)
 
-### 8) Test and force-push cleaned up local topic branch (usually once per topic branch)
+</details>
+
+<details>
+<summary>
+<b>8) Test and force-push cleaned up local topic branch</b> (usually once per topic branch)
+</summary>
 
 * `$ cd <some-base-dir>/CHECKIN/`
 * `$ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
@@ -80,7 +118,12 @@ Note that the below description really describes a uniquely owned topic branch t
   * If not wanting to test downstream (forward) packges, add option `-n` (`--no-enable-fwd-packages`)
   * If wanting to test all packages, change `-a off -p <pkg0>,<pkg1>,...` to `-a on`.
 
-### 9) Create Pull Request
+</details>
+
+<details>
+<summary>
+<b>9) Create Pull Request</b> (only once per topic branch)
+</summary>
 
 * Create pull request for `github.com/<github-username>/Trilinos/branches/<topic-branch>` against `github.com/trilinos/Trilinos` branch `develop`:
   * Target the 'develop' branch **not** the default 'master' branch
@@ -88,17 +131,29 @@ Note that the below description really describes a uniquely owned topic branch t
   * Set the reviewers for the PR
   * Add labels for the packages impacted and other relevant labels, milestones, etc.
 
-### 10) Watch for auto PR testing results
+</details>
+
+<details>
+<summary>
+<b>10) Watch for auto PR testing results</b>
+</summary>
 
 * Watch for emails about the auto PR tests starting and completing.
 * When the "PASSED" or "FAILED" auto PR test email comes in, look at results in [Pull Request CDash Group](???) details about what got tested and the details of any failures.
 * Auto PR builds can be reproduced in local machines as described at ???.
 
-### 11) Merge the topic branch in the PR
+</details>
+
+<details>
+<summary>
+<b>11) Merge the topic branch in the PR</b>
+</summary>
+
 * Use the "Merge" or the "Squash" option if there is more than one commit on the topic branch.
 * One can use the "rebase and merge" option if there is only one commit on the topic branch.
 * Please reference the GitHub 
 
+</details>
 
 ## Summary, Notes and Comments
 
