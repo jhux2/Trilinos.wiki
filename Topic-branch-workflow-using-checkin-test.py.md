@@ -1,17 +1,17 @@
 **UNDER DEVELOPMENT**
 
 **Outline:**
-???
+
+* [Overview](#overview)
+* [Topic-branch workflow](#topic-branch-workflow)
+* [Summary, Notes and Comments](#summary-notes-and-comments)
 
 ## Overview
 
-The process summarized below describes how one can use the [checkin-test-sems.sh](???) script (and/or any other checkin-test.py wrapper scripts) as part of the Trilinos topic-branch workflow.  Using the checkin-test-sems.sh script can help to avoid initial auto PR testing failures that overburden the auto PR system and slow down the final merge of everyone's PRs.  Also, using the checkin-test-sems.sh script locally will provide faster feedback and make it easy to reproduce failures if they should occur locally.  And the checkin-test.py script can be used to drive extra builds that the auto PR tester does not run like full complex builds (using `./checkin-test-sems.sh` and various ATDM builds on different platforms like with using [checkin-test-atdm.sh](???)).
+The process summarized below describes how one can use the [checkin-test-sems.sh](https://github.com/trilinos/Trilinos/wiki/Policies-%7C-Safe-Checkin-Testing) script (and/or any other checkin-test.py wrapper scripts) as part of the Trilinos topic-branch workflow.  Using the checkin-test-sems.sh script can help to avoid initial auto PR testing failures that overburden the auto PR system and slow down the final merge of everyone's PRs.  Also, using the checkin-test-sems.sh script locally will provide faster feedback and make it easy to reproduce failures if they should occur locally.  And the checkin-test.py script can be used to drive extra builds that the [auto PR tester](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface) does not run like full complex builds (using `./checkin-test-sems.sh` and various ATDM builds on different platforms like with using [checkin-test-atdm.sh](https://github.com/trilinos/Trilinos/blob/develop/cmake/std/atdm/README.md#checkin-test-atdmsh)).
 
-Note that the setup of the local git repo described here is slightly different from what is described in ???page???.  The setup below, arguably, avoids some common confusion and involves less boiler plate commands than are required by that process.  Otherwise, the workflow described here and the one described in ??? are interchangeable.  All that matters in the end is that a topic branch (of any name) gets pushed to your GitHub fork repo and a Pull Request (PR) is created against the 'develop' branch on the main github.com/trilnos/Trilinos gir repo.
 
-Note that the below description really describes a uniquely owned topic branch that only one developer creates and pushes to.  But extending this to a shared topic branch with many developers is also possible as described in the section [add topic branches](???) in the document [Design Patterns for Git Workflows](???).  The only difference from what is described there is that one can use a `checkin-test.py` script to locally test changes and to test and push the updated topic branch.  But when sharing topic branches, one must be very careful not to use rebasing of the topic branch until the final cleanup, unless everyone knows what they are doing with these rebases and work very carefully.  (Only developers with advanced git knowledge and skills should attempt rebasing except for at the very end for the final cleanup and push.)
-
-## Summary of topic-branch workflow
+## Topic-branch workflow
 
 <details>
 <summary>
@@ -157,6 +157,8 @@ Note that the below description really describes a uniquely owned topic branch t
 
 ## Summary, Notes and Comments
 
+Note that the setup of the local git repo described here is slightly different from what is described in [Pull Request Workflow](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Workflow).  The setup above, arguably, avoids some common confusion and involves less boiler plate commands than are required by that process.  Otherwise, the workflow described here and the one described in that description are interchangeable.  All that matters in the end is that a topic branch (of any name) gets pushed to your GitHub fork repo and a Pull Request (PR) is created against the 'develop' branch on the main github.com/trilnos/Trilinos gir repo.
+
 When setting you your fork of Trilinos, deleting all of existing branches that come in from the main Trilinos git repo  will avoid people cloning your fork repo and then accessing stale branches and will avoid you having to update existing branches in that fork for no good reason.  Also note that one can delete the 'develop' branch in the fork repo as well by creating a dummy branch like `dont-use-this-branch` and making that the default branch for the fork.  (You can see an example of this in the GitHub fork https://github.com/bartlettroscoe/Trilinos).
 
 One should not start work on a topic branch until a GitHub issue has been created describing the need for this topic branch.  Note that more than one topic branch can be associated with a single GitHub Issue.  And this GitHub Issue ID (e.g. `#1234`) should be embedded in the topic-branch name and in all of the git commit messages on that topic branch.
@@ -177,3 +179,5 @@ Also, other custom checkin-test.py wrapper scripts can be used for local testing
 Note that you can create the PR for your topic branches at any time after the initial push of your topic branch.  You don't need complete your topic branch before you do this.  But if you create your PR early, you might want to set the label `AT: WIP` to avoid overburdening the auto PR testing system.  Then, once you are ready for a fuller set of tests, remove the `AT: WIP` label and let the auto PR system run these builds.
 
 Note that currently one must explicitly list the packages to be tested using `-a off -p <pkg0>,<pkg1>,...`.  In the future, an argument `--compare-to=github:develop` will be supported that will automatically determine what needs to be tested based on changes in your local topic branch compared to what is in the `github/develop` branch.
+
+Note that the above description really describes a uniquely owned topic branch that only one developer creates and pushes to.  But extending this to a shared topic branch with many developers is also possible as described in the section [add topic branches](???) in the document [Design Patterns for Git Workflows](???).  The only difference from what is described there is that one can use a `checkin-test.py` script to locally test changes and to test and push the updated topic branch.  But when sharing topic branches, one must be very careful not to rebase the topic branch until the final cleanup, unless everyone knows what they are doing with these rebases and work very carefully.  (Only developers with advanced git knowledge and skills should attempt rebasing except for at the very end for the final cleanup and push.)
