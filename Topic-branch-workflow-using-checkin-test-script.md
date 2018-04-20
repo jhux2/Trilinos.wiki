@@ -28,15 +28,15 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 * [Set up minimal Git settings for your account](https://github.com/trilinos/Trilinos/wiki/VC-%7C-Initial-Git-Setup#minimal_git_settings) and [Install Git helper scripts](https://github.com/trilinos/Trilinos/wiki/VC-%7C-Initial-Git-Setup#minimal_git_settings#install_git_helper_scripts) on this machine if not already done (one time per user home directory)
 * Load your public SSH key to your GitHub account (see [Connecting to GitHub with SSH](https://help.github.com/articles/connecting-to-github-with-ssh/)) (one time per user home directory)
 * `$ cd <some-base-dir>/`
-* `$ git clone -o github -b develop git@github.com:trilinos/Trilinos.git`
+* `$ git clone -o upstream -b develop git@github.com:trilinos/Trilinos.git`
 * `$ cd Trilinos/`
-* `[(develop)]$ git remote add my-github git@github.com:<github-username>/Trilinos.git`
-* `[(develop)]$ git fetch my-github`  (Make sure remote set up correctly)
+* `[(develop)]$ git remote add my-fork git@github.com:<github-username>/Trilinos.git`
+* `[(develop)]$ git fetch my-fork`  (Make sure remote set up correctly)
 * NOTES:
-  * When using multiple git repos and more sophisticated workflows, best not to call any git repo remotes `origin`.  Be explicit with remote names like `github` and `my-github` (or whatever you want to call these repos so that this is clear to you what they represent).
+  * When using multiple git repos and more sophisticated workflows, best not to call any git repo remotes `origin`.  Be explicit with remote names like `upstream` and `my-fork` (or whatever you want to call these repos so that this is clear to you what they represent).
   * If your local repo is already cloned from the main Trilinos git repo, the repo can be set up using:
     * `$ cd Trilinos/`
-    * `$ git remote rename origin github`
+    * `$ git remote rename origin upstream`
 
 </details>
 
@@ -65,9 +65,9 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 </summary>
 
 ```
-[       (<brnch>)]$ git fetch github
-[       (<brnch>)]$ git checkout -b <topic-branch> github/develop
-[(<topic-branch>)]$ git push -u my-github <topic-branch>
+[       (<brnch>)]$ git fetch upstream
+[       (<brnch>)]$ git checkout -b <topic-branch> upstream/develop
+[(<topic-branch>)]$ git push -u my-fork <topic-branch>
 ```
 
 * **NOTE:** A good name for `<topic-branch>` is `<gitub-issue-id>-<some-descriptive-name>` like `1234-tpetra-fix-global-reduction`.  See [github-issue-before-topic-branch](#github-issue-before-topic-branch).
@@ -91,14 +91,14 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 
 <details>
 <summary>
-<b>3) Update local topic branch from 'develop' [optional]</b> (one or more times per topic branch)
+<b>3) Update local topic branch from 'upstream/develop' [optional]</b> (one or more times per topic branch)
 </summary>
 
 ```
 [       (<brnch>)]$ git checkout <topic-branch>
-[(<topic-branch>)]$ git fetch github
-[(<topic-branch>)]$ git merge github/develop     # Using a merge, or
-[(<topic-branch>)]$ git rebase github/develop    # Using a rebase (See 'git rerere')
+[(<topic-branch>)]$ git fetch upstream
+[(<topic-branch>)]$ git merge upstream/develop     # Using a merge, or
+[(<topic-branch>)]$ git rebase upstream/develop    # Using a rebase (See 'git rerere')
 ```
 * NOTES
   * **Don't** uses `git rebase` if you are sharing this topic branch with other developers (see [shared-topic-branches](#shared-topic-branches))!
@@ -116,8 +116,8 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 ```
 [       (<brnch>)]$ git checkout <topic-branch>
 [(<topic-branch>)]$ git pull
-[(<topic-branch>)]$ git fetch github
-[(<topic-branch>)]$ git rebase -i github/develop
+[(<topic-branch>)]$ git fetch upstream
+[(<topic-branch>)]$ git rebase -i upstream/develop
 ```
 * NOTES:
   * Final cleanup with `git rebase -i` is optional but it creates a cleaner git graph and cleaner commits.
@@ -191,8 +191,8 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
 
 ```
 $ cd <some-base-dir>/Trilinos/
-$ git push --delete my-github  <topic-branch>   # Delete the branch in your GitHub fork
-$ git -d <topic-branch>                         # Delete the branch in your local git reppo
+$ git push --delete my-fork <topic-branch>   # Delete the branch in your GitHub fork
+$ git -d <topic-branch>                      # Delete the branch in your local git reppo
 ```
 
 </details>
@@ -227,7 +227,7 @@ Also, other custom checkin-test.py wrapper scripts can be used for local testing
 
 **[early-pr-creation]** Note that you can create the PR for your topic branches at any time after the initial push of your topic branch.  You don't need complete your topic branch before you do this.  But if you create your PR early, you might want to set the label `AT: WIP` to avoid overburdening the auto PR testing system.  Then, once you are ready for a fuller set of tests, remove the `AT: WIP` label and let the auto PR system run these builds.
 
-Note that currently one must explicitly list the packages to be tested using `-a off -p <pkg0>,<pkg1>,...`.  In the future, an argument `--compare-to=github:develop` will be supported that will automatically determine what needs to be tested based on changes in your local topic branch compared to what is in the `github/develop` branch.
+Note that currently one must explicitly list the packages to be tested using `-a off -p <pkg0>,<pkg1>,...`.  In the future, an argument `--compare-to=github:develop` will be supported that will automatically determine what needs to be tested based on changes in your local topic branch compared to what is in the `upstream/develop` branch.
 
 <a name="shared-topic-branches"/>
 
