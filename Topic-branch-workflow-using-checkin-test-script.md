@@ -70,7 +70,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 [(<topic-branch>)]$ git push -u my-github <topic-branch>
 ```
 
-* **NOTE:** A good name for `<topic-branch>` is `<gitub-issue-id>-<some-descriptive-name>` like `1234-tpetra-fix-global-reduction`.  (See [github-issue-before-topic-branch](#github-issue-before-topic-branch) so that you have a `<github-issue-id>` to use in the topic-branch name.)
+* **NOTE:** A good name for `<topic-branch>` is `<gitub-issue-id>-<some-descriptive-name>` like `1234-tpetra-fix-global-reduction`.  See [github-issue-before-topic-branch](#github-issue-before-topic-branch).
 
 </details>
 
