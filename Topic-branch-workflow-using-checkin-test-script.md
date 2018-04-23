@@ -151,7 +151,7 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
 </summary>
 
 * [Submit a pull request](https://github.com/trilinos/Trilinos/wiki/Submitting-a-Trilinos-Pull-Request) for the branch `https://github.com/<github-username>/Trilinos/branches/<topic-branch>` against the `develop` branch in https://github.com/trilinos/Trilinos:
-  * Just after you push an updated `<topic-branch>`, your branch will appear at the top of the page https://github.com/trilinos/Trilinos.  Just click on the provided link.
+  * Just after you push an updated `<topic-branch>`, your branch will appear at the top of the page https://github.com/trilinos/Trilinos.  Just click on the "Compare & Pull Request" button to the right of the branch name.
   * Change the target branch to `develop` (**not** the default `master` branch)
   * Add `@trilinos/<package>` and other `@<github-user>` mentions to the comment field for the teams and people who should be aware of this PR.
   * Set the reviewers for the PR
