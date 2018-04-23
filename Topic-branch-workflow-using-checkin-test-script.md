@@ -33,7 +33,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 * `[(develop)]$ git remote add my-fork git@github.com:<github-username>/Trilinos.git`
 * `[(develop)]$ git fetch my-fork`  (Make sure remote set up correctly)
 * NOTES:
-  * When using multiple git repos and more sophisticated workflows, best not to call any git repo remotes `origin`.  Be explicit with remote names like `upstream` and `my-fork` (or whatever you want to call these repos so that this is clear to you what they represent).
+  * When using multiple git repos and more sophisticated workflows, best not to call any git repo remotes `origin`.  Be explicit with remote names like `upstream` and `my-fork` (or whatever you want to call these remote repos so that this is clear to you what they represent).
   * If your local repo is already cloned from the main Trilinos git repo, the repo can be set up using:
     * `$ cd Trilinos/`
     * `$ git remote rename origin upstream`
