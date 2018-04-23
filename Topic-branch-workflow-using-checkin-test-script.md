@@ -25,7 +25,7 @@ The process summarized below describes how one can use the [checkin-test-sems.sh
 <b>2) Set up local Trilinos git repo</b> (one time per local repo)
 </summary>
 
-* [Set up minimal Git settings for your account](https://github.com/trilinos/Trilinos/wiki/VC-%7C-Initial-Git-Setup#minimal_git_settings) and [Install Git helper scripts](https://github.com/trilinos/Trilinos/wiki/VC-%7C-Initial-Git-Setup#minimal_git_settings#install_git_helper_scripts) on this machine if not already done (one time per user home directory)
+* [Set up minimal Git settings for your account](https://github.com/trilinos/Trilinos/wiki/VC-%7C-Initial-Git-Setup#minimal_git_settings) and [Install Git helper scripts](https://github.com/trilinos/Trilinos/wiki/VC-%7C-Initial-Git-Setup#minimal_git_settings#install_git_helper_scripts) on this machine (one time per user home directory)
 * Load your public SSH key to your GitHub account (see [Connecting to GitHub with SSH](https://help.github.com/articles/connecting-to-github-with-ssh/)) (one time per user home directory)
 * `$ cd <some-base-dir>/`
 * `$ git clone -o upstream -b develop git@github.com:trilinos/Trilinos.git`
