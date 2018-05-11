@@ -86,14 +86,16 @@ cmake \
                  Pascal61       = NVIDIA Pascal generation CC 6.1
                  Volta70        = NVIDIA Volta generation CC 7.0
                  Volta72        = NVIDIA Volta generation CC 7.2
-   for heterogeneous architectures, put each arch variables with comma e.g., "Power8,Pascal60"
+   for heterogeneous architectures, put each arch variables with comma 
+   e.g., "Power8,Pascal60"
 ```
 - specify LAPACK and BLAS libraries
 ```
-  -D TPL_LAPACK_LIBRARIES:FILEPATH="-llapack" or "-mkl" (if an Intel compiler is used)                                                                 
-  -D TPL_BLAS_LIBRARIES:FILEPATH="-lblas" or "-mkl" (if an Intel compiler is used)    
+  -D TPL_LAPACK_LIBRARIES:FILEPATH="-llapack" or "-mkl" (Intel compiler)
+  -D TPL_BLAS_LIBRARIES:FILEPATH="-lblas" or "-mkl" (Intel compiler)
 
-   if your BLAS and LAPACK is located in a non-standard path, please append the path to LD_LIBRARY_PATH.                                                                
+   if your BLAS and LAPACK is located in a non-standard path, please
+   append the path to LD_LIBRARY_PATH.                                                                
 ```
 - For CUDA, set CUDA specfiic environment varialbes as follows.
 ```
