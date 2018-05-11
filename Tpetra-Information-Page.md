@@ -8,7 +8,7 @@
 ## Benchmarks  
 [Finite Element Assembly](FEABenchmark)  
 [Block CRS Matrix](BlockCRSBenchmark)  
-[MueLu setup](MueLuBenchmark)  
+[MueLu Setup](MueLuBenchmark)  
 [ConjugateGradient](CGBenchmark)  
 [Import/Export](ImportBenchmark)  
 [Overlap](OverlapBenchmark) 
