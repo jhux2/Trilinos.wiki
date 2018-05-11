@@ -5,5 +5,13 @@
 [Changes to template parameters](Deprecation1)  
 [Removal of DynamicProfile construction for CrsGraph and CrsMatrix](Deprecation2)  
 
+## Benchmarks  
+[Finite Element Assembly](FEABenchmark)  
+[Block CRS Matrix](BlockCRSBenchmark)  
+[MueLu setup](MueLuBenchmark)  
+[ConjugateGradient](CGBenchmark)  
+[Import/Export](ImportBenchmark)  
+[Overlap](OverlapBenchmark) 
+
 ## Documentation
 [Using the Tpetra multi-platform test script](Tpetra-test-script)
