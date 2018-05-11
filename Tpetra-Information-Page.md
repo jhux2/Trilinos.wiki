@@ -6,12 +6,12 @@
 [Removal of DynamicProfile construction for CrsGraph and CrsMatrix](Deprecation2)  
 
 ## Benchmarks  
-[Finite Element Assembly](FEABenchmark)  
-[Block CRS Matrix](BlockCRSBenchmark)  
-[MueLu Setup](MueLuBenchmark)  
-[ConjugateGradient](CGBenchmark)  
-[Import/Export](ImportBenchmark)  
-[Overlap](OverlapBenchmark) 
+[Finite Element Assembly](Finite-Element-Assembly-Benchmark)  
+[Block CRS Matrix](BlockCRS-Benchmark)  
+[MueLu Setup](MueLu-Benchmark)  
+[ConjugateGradient](Conjugate-Gradient-Benchmark)  
+[Import/Export](Import-Benchmark)  
+[Overlap](Overlap-Benchmark) 
 
 ## Documentation
 [Using the Tpetra multi-platform test script](Tpetra-test-script)
