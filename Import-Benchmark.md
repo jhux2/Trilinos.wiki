@@ -25,11 +25,12 @@ If you enable Epetra as well as Tpetra, you may use this benchmark to compare Ep
 * runTpetra (default true): Whether to run the benchmark with Tpetra objects
 
 ### Command line for small test:
-*  mpirun -np 4 EXECUTABLENAME.exe --ADD_COMMAND_LINE_ARGS_HERE
+*  mpirun -np 4 TpetraCore_import.exe [optional command-line arguments]
 
-### Suggested scaling study:  DESCRIBE WEAK/STRONG
-*  mpirun -np 1 EXECUTABLENAME.exe --ADD_COMMAND_LINE_ARGS_HERE
-*  mpirun -np 4 ....
+### Suggested scaling study:  
+
+* Weak scaling: Fix numEltsPerProc (see above) and vary the number of MPI processes
+* Strong scaling: For a study from 1 to 2^k MPI processes, pick numEltsPerProc = (2^{m+k})/P, where m is a nonnegative integer, and P is the number of MPI processes (assume a power of 2)
 
 ### Preliminary results:
 *  Platform used:
