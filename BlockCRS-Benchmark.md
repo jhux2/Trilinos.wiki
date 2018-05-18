@@ -149,22 +149,30 @@ Usage: ./TpetraCore_BlockCrsPerfTest.exe [options]
 
 *  Single Node OpenMP Strong Scale
 ```
-OMP_NUM_THREADS=4 OMP_PROC_BIND=spread OMP_PLACES=threads ./TpetraCore_BlockCrsPerfTest.exe \
-  --num-elements-i=32 --num-elements-j=32 --num-elements-k=32 --blocksize=5 --nrhs=1 --repeat=20 
+OMP_NUM_THREADS=4 OMP_PROC_BIND=spread OMP_PLACES=threads \
+  ./TpetraCore_BlockCrsPerfTest.exe \
+  --num-elements-i=32 --num-elements-j=32 --num-elements-k=32 \
+  --blocksize=5 --nrhs=1 \
+  --repeat=20 
 ```
 
 * Single Node CUDA
 ```
-OMP_NUM_THREADS=1 ./TpetraCore_BlockCrsPerfTest.exe \
-  --num-elements-i=32 --num-elements-j=32 --num-elements-k=32 --blocksize=5 --nrhs=1 --repeat=20 
+OMP_NUM_THREADS=1 \
+  ./TpetraCore_BlockCrsPerfTest.exe \
+  --num-elements-i=32 --num-elements-j=32 --num-elements-k=32 \
+  --blocksize=5 --nrhs=1 \
+  --repeat=20 
 ```
 
 * Multi Node Weak Scale
 ```
-OMP_NUM_THREADS=2 OMP_PROC_BIND=spread OMP_PLACES=threads mpirun -np 32 ./TpetraCore_BlockCrsPerfTest.exe \
+OMP_NUM_THREADS=2 OMP_PROC_BIND=spread OMP_PLACES=threads mpirun -np 32 \
+  ./TpetraCore_BlockCrsPerfTest.exe \
   --num-elements-i=32 --num-elements-j=32 --num-elements-k=32 \
   --num-procs-i=4 --num-procs-j=8 --num-procs-k=1 \
-  --blocksize=5 --nrhs=1 --repeat=20
+  --blocksize=5 --nrhs=1 \
+  --repeat=20
 ```
 
 ### Preliminary results:
