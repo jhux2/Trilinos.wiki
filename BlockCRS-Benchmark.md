@@ -1,6 +1,13 @@
+This benchmark measures the performance of Tpetra::BlockCrsMatrix in a realistic application context. The code uses 7 point stencile operator to mimic finite volume CFD code. The problem domain is a 3D cube and is distributed over MPI processors. Internally, the code exploits node-level parallelism using Kokkos. This benchmark measures the following performance features.
+- logal/global graph construction
+- local/global block crs matrix and multivector fill
+- block crs matrix vector multiplication
+- equivalent flat scalar matrix vector multiplication
+This benchmarks provides a baseline performance of the current Tpetra::BlockCrsMatrix implementation.
+
 ## CMake setup
 
-We demonstrate how to configure the Trilinos code for Intel and NVIDIA GPU architectures. First we show the base configuration that is commonly used for our target architectures and we show the custom cmake variables and setup for each.
+In this section, we show how to configure the Trilinos code for Intel and NVIDIA GPU architectures. First we show the base configuration that is commonly used for our target architectures and we explain customized cmake variables and setup for each target architecture.
 
 ### CMake base configure
 ```
@@ -142,17 +149,23 @@ Usage: ./TpetraCore_BlockCrsPerfTest.exe [options]
 
 *  Single Node OpenMP Strong Scale
 ```
-export OMP_PROC_BIND=spread
-export OMP_PLACES=threads
-
-OMP_NUM_THREADS=1 ./TpetraCore_BlockCrsPerfTest.exe --num-elements-i=32 --num-elements-j=32 --num-elements-k=32 --blocksize=5 --nrhs=1 --repeat=20
-OMP_NUM_THREADS=4 ./TpetraCore_BlockCrsPerfTest.exe --num-elements-i=32 --num-elements-j=32 --num-elements-k=32 --blocksize=5 --nrhs=1 --repeat=20 
+OMP_NUM_THREADS=4 OMP_PROC_BIND=spread OMP_PLACES=threads ./TpetraCore_BlockCrsPerfTest.exe \
+  --num-elements-i=32 --num-elements-j=32 --num-elements-k=32 --blocksize=5 --nrhs=1 --repeat=20 
 ```
 
 * Single Node CUDA
+```
+OMP_NUM_THREADS=1 ./TpetraCore_BlockCrsPerfTest.exe \
+  --num-elements-i=32 --num-elements-j=32 --num-elements-k=32 --blocksize=5 --nrhs=1 --repeat=20 
+```
 
 * Multi Node Weak Scale
-
+```
+OMP_NUM_THREADS=2 OMP_PROC_BIND=spread OMP_PLACES=threads mpirun -np 32 ./TpetraCore_BlockCrsPerfTest.exe \
+  --num-elements-i=32 --num-elements-j=32 --num-elements-k=32 \
+  --num-procs-i=4 --num-procs-j=8 --num-procs-k=1 \
+  --blocksize=5 --nrhs=1 --repeat=20
+```
 
 ### Preliminary results:
 *  Platform used:
