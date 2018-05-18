@@ -194,7 +194,7 @@ $ ./checkin-test-sems.sh -a off -p <pkg0>,<pkg1>,... -A -P -F
 ```
 $ cd <some-base-dir>/Trilinos/
 $ git push --delete my-fork <topic-branch>   # Delete the branch in your GitHub fork
-$ git branch -d <topic-branch>                      # Delete the branch in your local git reppo
+$ git branch -d <topic-branch>               # Delete the branch in your local git reppo
 ```
 
 </details>
