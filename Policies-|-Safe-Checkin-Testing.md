@@ -70,7 +70,7 @@ If the configure, build or any tests fail, then one can easily reproduce them ju
 ```
 cd Trilinos/CHECKIN/
 source ../cmake/load_sems_dev_env.sh   # NOTE: Does 'module purge' then loads new env!
-cd MPI_RELEASE_DEBUG_SHARED_PT/
+cd MPI_RELEASE_DEBUG_SHARED_PT_OPENMP/
 less configure.out           # View cmake configure output/errors
 ./do-configure               # Reproduce configure failure
 less make.out                # View make build output/errors
@@ -93,7 +93,7 @@ Many other use cases are also supported.  Some detailed documentation on the che
 
 * **[local-checkin-test-defaults.py]** After the first time `checkin-test-sems.sh` is run (e.g. with just `--help`), optionally edit the file `local-checkin-test-defaults.py` to adjust defualt options like `-j<N>` to better match your machine (see comments inside of the script [`checkin-test-sems.sh`](https://github.com/trilinos/Trilinos/blob/develop/cmake/std/sems/checkin-test-sems.sh) itself for how to adjust these default options).
 
-* The `checkin-test-sems.sh` script, by default, runs a single build called `MPI_RELEASE_DEBUG_SHARED_PT` (see CMake options in `MPI_RELEASE_DEBUG_SHARED_PT/do-configure.base`) with the env defined by the source script [load_sems_dev_env.sh](https://github.com/trilinos/Trilinos/blob/develop/cmake/load_sems_dev_env.sh).  This is a build designed to best protect developers and users of Trilinos.  This build allows the enable of any Primary Tested (PT) packages and enables several TPLs provided by the SEMS env (see `Final set of enabled TPLs` in `MPI_RELEASE_DEBUG_SHARED_PT/configure.out`).
+* The `checkin-test-sems.sh` script, by default, runs a single build called `MPI_RELEASE_DEBUG_SHARED_PT_OPENMP` (see CMake options in `MPI_RELEASE_DEBUG_SHARED_PT_OPENMP/do-configure.base`) with the env defined by the source script [load_sems_dev_env.sh](https://github.com/trilinos/Trilinos/blob/develop/cmake/load_sems_dev_env.sh).  This is a build designed to best protect developers and users of Trilinos.  This build allows the enable of any Primary Tested (PT) packages and enables several TPLs provided by the SEMS env (see `Final set of enabled TPLs` in `MPI_RELEASE_DEBUG_SHARED_PT_OPENMP/configure.out`).
 
 * The standard pre-push CI build env is currently chosen to be the Sandia Linux RHEL 6 or 7 COE with the SEMS env.  It is recommended that Trilinos developers test and push from one of these machines, or ask someone else with access to one of these machines to push for you.  (Please contact trilinos-framework at software.sandia.gov if you do not have access and time on one of these systems.  Most Sandia staff can be given lab-support systems for this purpose.).
 
@@ -101,11 +101,11 @@ Many other use cases are also supported.  Some detailed documentation on the che
 
 <a name="raw_checkin_test_py"/>
 
-* **[raw_checkin_test_py]** The raw script `Trilinos/checkin-test.py` can still be used for doing local development work and testing or driving any workflow.  It can even be used for pushing (but please prefer to use the `checkin-test-sems.sh` script on a RHEL 6 or 7 machine with the SEMS env when pushing to the main Trilinos 'develop' branch).  However, unless you can define the `MPI_RELEASE_DEBUG_SHARED_PT.config` file to support the full set of PT packages and TPLs, then just disable that build by running with your own pre-defined builds (i.e. creating `<build0>.config`, `<build1>.config`) by passing in `--default-builds= --st-extra-builds=<build0>,<build1>,...`.  (See the checkin-test-sems.sh script for an example of how to do this.)
+* **[raw_checkin_test_py]** The raw script `Trilinos/checkin-test.py` can still be used for doing local development work and testing or driving any workflow.  It can even be used for pushing (but please prefer to use the `checkin-test-sems.sh` script on a RHEL 6 or 7 machine with the SEMS env when pushing to the main Trilinos 'develop' branch).  However, unless you can define the `MPI_RELEASE_DEBUG_SHARED_PT_OPENMP.config` file to support the full set of PT packages and TPLs, then just disable that build by running with your own pre-defined builds (i.e. creating `<build0>.config`, `<build1>.config`) by passing in `--default-builds= --st-extra-builds=<build0>,<build1>,...`.  (See the checkin-test-sems.sh script for an example of how to do this.)
 
 <a name="disable_already_failing"/>
 
-* **[disable_already_failing]** You can see if the CI build is currently clean by [looking at the CI build on CDash](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercount=3&showfilters=1&filtercombine=and&field1=buildname&compare1=66&value1=-MPI_RELEASE_DEBUG_SHARED_PT_CI&field2=groupname&compare2=61&value2=Continuous&field3=buildstarttime&compare3=84&value3=now).  If you see failing tests then you can disable those tests when invoking the checkin-test-sems.sh script by passing in `--extra-cmake-options="-D<failing_test_0>_DISABLE=ON -D<failing_test_1>_DISABLE=ON ..."`.  That will allow you to push by ignoring those failing tests.  If entire packages are failing to build or have catastrophic test failures, then you can disable those using `--disable-packages=<pkg0>,<pkg1>,...`. 
+* **[disable_already_failing]** You can see if the CI build is currently clean by [looking at the CI build on CDash](https://testing-vm.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercount=4&showfilters=1&filtercombine=and&field1=buildname&compare1=63&value1=-MPI_RELEASE_DEBUG_SHARED_PT&field2=groupname&compare2=61&value2=Continuous&field3=buildstarttime&compare3=84&value3=now&field4=buildstarttime&compare4=83&value4=4%20weeks%20ago).  If you see failing tests then you can disable those tests when invoking the checkin-test-sems.sh script by passing in `--extra-cmake-options="-D<failing_test_0>_DISABLE=ON -D<failing_test_1>_DISABLE=ON ..."`.  That will allow you to push by ignoring those failing tests.  If entire packages are failing to build or have catastrophic test failures, then you can disable those using `--disable-packages=<pkg0>,<pkg1>,...`. 
 
 * The checkin-test-sems.sh script is not supported on systems like Mac OSX or Windows.  It only works and has been tested on Linux machines (in particular on RHEL 6 and 7 with the SEMS env at present).
 
