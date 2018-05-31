@@ -4,11 +4,13 @@ Below are the necessary steps:
 
 1. Load the SEMS modules
 
-`source <Trilinos_home_dir>/cmake/std/sems/PullRequestGCC4.X.YTestingEnv.sh`
+`source <Trilinos_home_dir>/cmake/std/sems/PullRequestGCC4.X.YTestingEnv.sh`  
+or  
+`source <Trilinos_home_dir>/cmake/std/sems/PullRequestIntel17.0.1TestingEnv.sh`
 
 Replace <Trilinos_home_dir> with the path to the top level directory of your Trilinos clone.
 
-Replace X.Y with the appropriate values to indicate the version of GCC that you want to use, considering the versions that have corresponding shell scripts.
+Replace X.Y with the appropriate values to indicate the version of GCC that you want to use or load the Intel version, considering the test failures you are looking into.
 
 2. Run CMake in the top-level of your build directory
 
@@ -22,6 +24,10 @@ Replace <Trilinos_home_dir> with the path to the top level directory of your Tri
 
 Create an option in the style of `-DTrilinos_ENABLE_<package_name>=ON` for every package modified by your commits (dependencies and upstream packages will be dealt with automatically).
 
-3. Unload the modules used (optional)
+Note: you can optionally add `-G Ninja` to use the ninja make system which is considerably faster. The PR builds use this now for this reason. You can then call `ninja -j X` instead of `make -j X`
+
+3. Build/test/correct and re-push your code
+
+4. Unload the modules used (optional)
 
 `module purge`
