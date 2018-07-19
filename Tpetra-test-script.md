@@ -1,8 +1,10 @@
 ## Using the Tpetra test script on testbed platforms
 ### On all platforms  
 The test script is Trilinos/sampleScripts/Sandia-SEMS/test_tpetra_sandia.  
-You must run the script from a bash shell; otherwise, the module command is 
+
+**You must run the script from a bash shell**; otherwise, the module command is 
 not found.  
+
 Simplest usage:  
 * test_tpetra_sandia --trilinos-path=pathToYourTrilinosRoot  
 
@@ -33,7 +35,7 @@ Create a batch file nq with appropriate paths:
 > #BSUB -q rhel7G  
 > #BSUB -e err.white  
 > #BSUB -o out.white  
-> ../sampleScripts/Sandia-SEMS/test_tpetra_sandia --trilinos-path=..  
+> source ../sampleScripts/Sandia-SEMS/test_tpetra_sandia --trilinos-path=..  
 
 Submit the batch job:
 * bsub < nq
