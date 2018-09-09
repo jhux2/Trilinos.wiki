@@ -6,7 +6,7 @@
 
 ### Build System
 
-+ [CMake](CMake) **(3.5.1 preferred, 2.8.11 minimum)** - Configuration and building
++ [CMake](CMake) **(3.11 or most recent preferred, 2.8.11 minimum)** - Configuration and building
 
 ### Verification and Regression Testing
 
