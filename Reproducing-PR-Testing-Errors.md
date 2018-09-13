@@ -1,6 +1,6 @@
 Currently all of the Pull Request testing builds are Linux GCC builds that can be easily reproduced on any RHEL 6 machine that has access to the SEMS NFS.
 
-Below are the necessary steps:
+## Steps to Replicate A Pull Request Build
 
 ### 1. Load the SEMS modules
 
@@ -31,3 +31,24 @@ Note: you can optionally add `-G Ninja` to use the ninja make system which is co
 ### 4. Unload the modules used (optional)
 
 `module purge`
+
+## Additional Information
+
+### Identifying Which Packages Were Enabled
+
+In Section 2 above you're shown to add the `-DTrilinos_ENABLE_<all packages changed in pull request>=ON`, but where can you find out what packages were enabled by the pull request tester?
+
+This can be found via the link provided by the autotester in its message on GitHub.  The status message from the autotester will provide a link that looks something like `CDash Test Results for PR# NNNN.`, if you follow that link you will arrive on the CDash page containing the results from your pull request's tests.
+
+To find the enabled packages, you would click the values in the *Configure* column cells in the table, this should take you to a page that provides information about the build itself.  Towards the top of this page there should be a "Configure Output" section:
+
+```
+Configure Output:
+loading initial cache file /scratch/trilinos/workspace/trilinos-folder/Trilinos_pullrequest_intel_17.0.1/Trilinos/cmake/std/PullRequestLinuxIntelTestingSettings.cmake
+loading initial cache file /scratch/trilinos/workspace/trilinos-folder/Trilinos_pullrequest_intel_17.0.1/packageEnables.cmake
+-- Setting Trilinos_ENABLE_MueLu = ON
+
+Configuring Trilinos build directory
+```
+The lines `-- Setting Trilinos_ENABLE_* = ON` contain the enabled packages for the testing and provide you the list of what packages should be enabled in Section 2.
+
