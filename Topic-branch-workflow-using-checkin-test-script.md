@@ -204,7 +204,7 @@ $ git branch -d <topic-branch>               # Delete the branch in your local g
 
 <a name="repo-setup"/>
 
-**[repo-setup]** Note that the setup of the local git repo described here is slightly different from what is described in [Pull Request Workflow](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Workflow).  The setup above, arguably, avoids some common confusion and involves less boiler plate commands than are required by that process.  Otherwise, the workflow described here and the one described in that description are interchangeable.  All that matters in the end is that a topic branch (of any name) gets pushed to your GitHub fork repo and a Pull Request (PR) is created against the 'develop' branch on the main github.com/trilnos/Trilinos gir repo.
+**[repo-setup]** Note that the setup of the local git repo described here is slightly different from what is described in [Pull Request Workflow](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Workflow).  The setup above, arguably, avoids some common confusion and involves less boiler plate commands than are required by that process.  Otherwise, the workflow described here and the one described in that description are interchangeable.  All that matters in the end is that a topic branch (of any name) gets pushed to your GitHub fork repo and a Pull Request (PR) is created against the 'develop' branch on the main github.com/trilnos/Trilinos git repo.
 
 <a name="delete-all-branches-in-new-fork"/>
 
