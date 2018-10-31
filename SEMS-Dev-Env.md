@@ -38,7 +38,13 @@ $ make -j10
 $ ctest -j10
  ```
 
-(NOTE: the `SEMSDevEnv.cmake` file can alternatively be loaded using `-D Trilinos_CONFIGURE_OPTIONS_FILE:STRING=cmake/std/semsSEMSDevEnv.cmake`.  See [Trilinos_CONFIGURE_OPTIONS_FILE](https://trilinos.org/docs/files/TrilinosBuildReference.html#trilinos-configure-options-file) for details.)
+NOTE: The `SEMSDevEnv.cmake` file can alternatively be loaded by passing:
+
+```
+  -D Trilinos_CONFIGURE_OPTIONS_FILE:STRING=cmake/std/sems/SEMSDevEnv.cmake
+```
+
+into the `cmake` command-line instead of the `-C` argument.  This has the advantage of not needing to specify the base Trilinos source dir (again) and it will automatically cause a reconfigure if the file `SEMSDevEnv.cmake` or any of the files it includes change.  See [Trilinos_CONFIGURE_OPTIONS_FILE](https://trilinos.org/docs/files/TrilinosBuildReference.html#trilinos-configure-options-file) for more details.
 
 The search paths for all of the TPLs supported by the loaded SEMS Dev Env will automatically be set.  All that is needed is to enable the desired TPLs.  The same loaded SEMS Dev Env can be used for MPI or serial (non-MPI) builds and shared lib or static lib builds.  The SEMS Dev Env only needs to be changed when one wants a different compiler/version and/or MPI/version and/or CMake/version using, for example:
 
