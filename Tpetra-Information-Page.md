@@ -14,5 +14,5 @@
 * [Overlap](Overlap-Benchmark) 
 
 ## Documentation
-* [How do I add a feature to Tpetra that should not be enabled by default?](Tpetra-add-experimental-feature)
+* [How do I add a feature to Tpetra that should not be enabled by default?](https://github.com/trilinos/Trilinos/wiki/How-do-I-add-a-feature-to-Tpetra-that-should-not-be-enabled-by-default%3F)
 * [Using the Tpetra multi-platform test script](Tpetra-test-script)
