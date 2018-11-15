@@ -41,7 +41,22 @@ If you want to add an "experimental" code path in an existing Tpetra class or fu
 
 If you need to create a new `Behavior` run-time option, you may use an existing configure-time option to set the default value of this option.  For example, [(PR #3872)](https://github.com/trilinos/Trilinos/pull/3872) will define the `TPETRA_ENABLE_EXPERIMENTAL` macro.  You may use this macro to set the default value of a Behavior run-time option.
 
-Search `packages/tpetra/core/src` for `Tpetra::Details::Behavior` to see examples of how to use run-time options.
+Here is an example of how to use `Tpetra::Details::Behavior`.  In this case, we're using the existing option `TPETRA_DEBUG` to enable extra debug checking at run time.
+```
+#include "Tpetra_Details_Behavior.hpp"
+
+void whatever_existing_tpetra_function ()
+{
+  using Tpetra::Details::Behavior;
+  const bool debug = Behavior::debug ();
+  if (debug) {
+    // Always builds!  No more "this built in release
+    // mode, but not in debug mode" issues!
+    do_expensive_debug_mode_checks ();
+  }
+}
+```
+Now you can set the `TPETRA_DEBUG` environment variable to 0 or 1, to control whether or not to do debug checking.  See the documentation of `Tpetra::Details::Behavior` for more options.
 
 ## Put experimental classes in the Experimental namespace
 
