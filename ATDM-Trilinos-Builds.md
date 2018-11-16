@@ -6,7 +6,11 @@ The ATDM builds of Trilinos are shown on the open CDash site pages:
 
 * [ATDM Trilinos builds summary on CDash](https://testing-vm.sandia.gov/cdash/index.php?project=Trilinos&filtercount=1&showfilters=1&field1=buildname&compare1=63&value1=-atdm-)
 
-* [ATDM Triilnos builds failing tests on CDash](https://testing-vm.sandia.gov/cdash/queryTests.php?project=Trilinos&filtercount=2&showfilters=1&filtercombine=and&field1=buildname&compare1=65&value1=Trilinos-atdm-&field2=status&compare2=62&value2=Passed)
+* [ATDM Trilinos builds failing tests on CDash](https://testing-vm.sandia.gov/cdash/queryTests.php?project=Trilinos&filtercount=2&showfilters=1&filtercombine=and&field1=buildname&compare1=65&value1=Trilinos-atdm-&field2=status&compare2=62&value2=Passed)
+
+A summary of these ATDM Trilinos builds each testing day can be found in:
+
+* [atdm-trillinos-builds-status email list](https://groups.google.com/forum/#!forum/atdm-trilinos-builds-status)
 
 Information on reproducing ATDM Trilinos builds shown on CDash can be found at in the open page:
 
