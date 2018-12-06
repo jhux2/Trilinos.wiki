@@ -93,13 +93,13 @@ At this point, you are ready to call fillComplete on the graph.  This does a few
 
 For example, suppose I would like to interpret this graph as a non-square matrix with 5 rows (globally), and 12 columns (globally).  I’ll create domain and range Maps as follows:
 ```c++
-// rowMap works fine here as a domain Map, because it has the right number of rows, and because it’s one to one.
-RCP<const map_type> domainMap = rowMap;
+// rowMap works fine here as a range Map, because it has the right number of rows, and because it’s one to one.
+RCP<const map_type> rangeMap = rowMap;
 
 // I can’t use the column Map here, because it doesn’t have all the indices that actually would live in the range of the matrix.
 // This is the Map constructor that takes nothing but a global number of indices, and an index base (the starting / globally smallest index).
 const GO indexBase = 0; 
-RCP<const map_type> rangeMap (new map_type (12, indexBase, comm));
+RCP<const map_type> domainMap (new map_type (12, indexBase, comm));
 ```
 And now I’ll call fillComplete on the graph.  This is a collective, in the MPI sense. 
 ```c++
