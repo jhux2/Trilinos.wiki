@@ -1,6 +1,6 @@
 Software quality is certainly impacted by team-based processes, practices and tools.  Even so, each line of source is produced by a person.  The Productivity++ checklist is meant as a reminder to each person on the team to confirm that the work to be started right now is the **right thing to do** and is **being done right**.
 
-![Productivity++ Checklist](http://www.sandia.gov/~maherou/images/PPPMagnet.jpg)
+![Productivity++ Checklist](https://maherou.github.io/files/PPPMagnet1.3.jpg)
 
 ### Personal Productivity Checklist:
 When you start a work session, ask the question, Is my work [Traceable, In Progress, Sustainable, Improved]?
