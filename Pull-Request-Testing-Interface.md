@@ -12,20 +12,28 @@ or
 
 There is also a ***pre-merge inspection***. This inspection can only be satisfied through a member of the Trilinos GitHub organization approving the pull request (with no other members requesting changes), or through special exception.
 
-The Autotester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations and implements the ***Pull Request Autotester*** inspection.  A working group is currently discussing the nature of these builds, but they are currently:
+The Autotester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations and implements the ***Pull Request Autotester*** inspection.  The current set of builds performed on each pull request includes:
 
-* GCC 4.8.4 with openmpi-1.6.5 and pthreads
-* GCC 4.9.3 with openmpi-1.6.5 and pthreads
+* GCC 4.8.4 with openmpi-1.10.1 and pthreads
+* GCC 4.9.3 SERIAL (no MPI) and pthreads
+  * Coming soon: Fortran disabled
+* Intel 17.0.1 with MPICH 3.2 and pthreads
+* GCC 7.2 with openmpi-1.10.1 and pthreads
+  * Coming soon: Complex double support
+  * Coming soon: Warnings as errors flags
+* Coming soon: CUDA build
 
 Note that these are meant to assure that the basic work of other developers can continue, not to replace the fuller SQA cycle represented by the nightly dashboard and release process.
 
 When the three status tests listed above (pre-test inspection, autotester inspection, and pre-merge inspection) all pass, and GitHub indicates that the merge can be done without conflict, the merge button will turn green as an indicator the PR is ready to be merged.  Note that having the `AT:WIP` label set will stop the autotester from proceeding to this check.
 
-## Controlling What the autotester does.
+## Understanding and controlling what the autotester does
 
 * **Turn off testing** - Add the `AT:WIP` (Work In Progress) label to the PR. No testing will occur until it is removed.
 * **Retest** - Add the `AT:RETEST` label to the PR. The autotester will remove this label when it schedules the next build and test.
-* **Automerge when testing completes** - Not yet supported.
+* **Automerge when testing completes** - Add the `AT:AUTOMERGE` label to the PR. Once all required checks have passed, the autotester will merge the PR without further user intervention.
+
+* **Prevent stale PRs from being merged** - If testing passed, but it has been at least 6 days since the PR was tested, the autotester will apply the `AT:STALE` label to the PR. This will prevent the PR from being merged until the PR is tested again. Apply the `AT:RETEST` to request that a stale PR be retested.
 
 ## Finding the errors from an autotest build
 
