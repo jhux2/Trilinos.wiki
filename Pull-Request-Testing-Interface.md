@@ -15,6 +15,7 @@ There is also a ***pre-merge inspection***. This inspection can only be satisfie
 The Autotester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations and implements the ***Pull Request Autotester*** inspection.  The current set of builds performed on each pull request includes:
 
 * GCC 4.8.4 with openmpi-1.10.1 and pthreads
+  * OpenMP enabled
 * GCC 4.9.3 SERIAL (no MPI) and pthreads
   * Coming soon: Fortran disabled
 * Intel 17.0.1 with MPICH 3.2 and pthreads
