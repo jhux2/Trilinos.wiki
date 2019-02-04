@@ -22,7 +22,9 @@ The Autotester schedules Jenkins jobs to confirm the submitted code will configu
 * GCC 7.2 with openmpi-1.10.1 and pthreads
   * Coming soon: Complex double support
   * Coming soon: Warnings as errors flags
-* Coming soon: CUDA build
+* Coming soon: CUDA build 
+  * Currently available only for dev->master testing
+  * Some package and test disables
 
 Note that these are meant to assure that the basic work of other developers can continue, not to replace the fuller SQA cycle represented by the nightly dashboard and release process.
 
