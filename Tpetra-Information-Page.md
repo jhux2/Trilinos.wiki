@@ -16,3 +16,4 @@
 ## Documentation
 * [How do I add a feature to Tpetra that should not be enabled by default?](https://github.com/trilinos/Trilinos/wiki/How-do-I-add-a-feature-to-Tpetra-that-should-not-be-enabled-by-default%3F)
 * [Using the Tpetra multi-platform test script](Tpetra-test-script)
+* [Getting an upper bound on the number of entries per row of a CrsGraph or CrsMatrix resulting from an Export](Tpetra-row-count-post-Export)
