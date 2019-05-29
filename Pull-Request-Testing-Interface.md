@@ -16,6 +16,7 @@ The Autotester schedules Jenkins jobs to confirm the submitted code will configu
 
 * GCC 4.8.4 with openmpi-1.10.1 and pthreads
   * OpenMP enabled
+  * Static library builds
 * GCC 4.9.3 SERIAL (no MPI) and pthreads
   * Fortran disabled
 * Intel 17.0.1 with MPICH 3.2 and pthreads
