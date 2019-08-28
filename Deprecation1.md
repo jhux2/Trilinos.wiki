@@ -34,7 +34,7 @@ data types used by Tpetra classes.
 
 ### Impact:
 * Code changes in applications and other Trilinos packages will likely 
-  be simple and straightforward.  Most appplications already use the proposed
+  be simple and straightforward.  Most applications already use the proposed
   local and global ordinal types.  When applications have used typedefs to 
   represent Tpetra data types, only the typedefs will need to change.
 * Less commonly used combinations of LocalOrdinal and GlobalOrdinal will
