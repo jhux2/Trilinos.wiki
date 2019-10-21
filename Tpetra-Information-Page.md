@@ -5,9 +5,6 @@
 * [Changes to template parameters](Deprecation1)  
 * [Removal of DynamicProfile construction for CrsGraph and CrsMatrix](Deprecation2)  
 
-## Trilinos-wide deprecation document
-*  
-
 ## Benchmarks  
 * [Finite Element Assembly](Finite-Element-Assembly-Benchmark)  
 * [Block CRS Matrix](BlockCRS-Benchmark)  
