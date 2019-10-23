@@ -1,9 +1,12 @@
-## Tpetra Development Plans
-[FY18](Tpetra-FY18-Plan)
+
 
 ## Interface changes and Deprecation
 * [Changes to template parameters](Deprecation1)  
 * [Removal of DynamicProfile construction for CrsGraph and CrsMatrix](Deprecation2)  
+* [**Trilinos v12 Deprecated Code Document**](Trilinos_v12_code_deprecation.pdf)
+
+## Tpetra Development Plans
+[FY18](Tpetra-FY18-Plan)
 
 ## Benchmarks  
 * [Finite Element Assembly](Finite-Element-Assembly-Benchmark)  
