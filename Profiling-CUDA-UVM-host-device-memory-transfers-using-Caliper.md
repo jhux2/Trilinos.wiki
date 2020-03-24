@@ -41,7 +41,7 @@ export CALI_ALLOC_RESOLVE_ADDRESSES=TRUE
 Now, just run a program that uses Kokkos+CUDA+UVM. After Kokkos is finalized, Caliper will print out a report. Here is an example line from running the TpetraExt MatrixMatrix unit tests:
 
 ```
-KokkosSparse::StructureC::GPU_EXEC      BYTES_TRANSFER_HTOD               98304 Tpetra::CrsMatrix::val
+KokkosSparse::StructureC::GPU_EXEC   BYTES_TRANSFER_HTOD   98304   Tpetra::CrsMatrix::val
 ```
 
 This 4-column format (defined in ``$CALI_REPORT_CONFIG``) has the demangled kernel/functor name, the transfer direction (here, host to device), the total number of bytes transferred, and the ``Kokkos::View`` label.
