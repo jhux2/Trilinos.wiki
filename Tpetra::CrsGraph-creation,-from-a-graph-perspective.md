@@ -65,7 +65,7 @@ else if (myRank == 1) {
 }
 
 using crs_graph_type = Tpetra::CrsGraph<>;
-RCP<crs_graph_type> G (new crs_graph_type (rowMap, numEntPerRow, Tpetra::StaticProfile));
+RCP<crs_graph_type> G (new crs_graph_type (rowMap, numEntPerRow()));
 ```
 And here’s how you would insert the edges:
 ```c++
