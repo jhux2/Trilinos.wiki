@@ -20,6 +20,7 @@ The Autotester schedules Jenkins jobs to confirm the submitted code will configu
 * GCC 4.9.3 SERIAL (no MPI) and pthreads
   * Fortran disabled
 * Intel 17.0.1 with MPICH 3.2 and pthreads
+  * `Tpetra_INST_INT_INT=ON` set
 * GCC 7.2.0 with openmpi-1.10.1 and pthreads
   * Complex double support
   * Warnings as errors flag set
