@@ -21,3 +21,7 @@
 * [Using the Tpetra multi-platform test script](Tpetra-test-script)
 * [Getting an upper bound on the number of entries per row of a CrsGraph or CrsMatrix resulting from an Export](Tpetra-row-count-post-Export)
 * [CUDA UVM transfer profiling using Caliper](https://github.com/trilinos/Trilinos/wiki/Profiling-CUDA-UVM-host-device-memory-transfers-using-Caliper)
+
+## Performance
+* [Tpetra vs Epetra](https://github.com/trilinos/Trilinos/wiki/Tpetra-vs-Epetra)
+* [Tpetra matrix assembly]
