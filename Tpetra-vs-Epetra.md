@@ -1,11 +1,11 @@
 # Performance comparisons of Tpetra vs Epetra
 
 ## Environment
-Date / SHA:  5e80ff4
-Test code:  MueLu_Driver.cpp 
-Test inputs:  --matrixType=Brick3D --nx=300 --ny=300 --nz=300 --linAlgebra="Tpetra" --rebuild=200 --resolve=200  
-* scaling.xml, change "repartition: enable" from "false" to "true"
-Run: 36-216 MPI ranks on Eclipse in increments of 36
+* Date / SHA:  5e80ff4
+* Test code:  MueLu_Driver.cpp 
+* Test inputs:  --matrixType=Brick3D --nx=300 --ny=300 --nz=300 --linAlgebra="Tpetra" --rebuild=200 --resolve=200  
+* Run: 36-216 MPI ranks on Eclipse in increments of 36
+** scaling.xml, change "repartition: enable" from "false" to "true"
 
 
 ## CMake Flags common to these tests:
