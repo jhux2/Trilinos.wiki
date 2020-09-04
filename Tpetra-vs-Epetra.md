@@ -4,7 +4,9 @@
 Date / SHA:  5e80ff4
 Test code:  MueLu_Driver.cpp 
 Test inputs:  --matrixType=Brick3D --nx=300 --ny=300 --nz=300 --linAlgebra="Tpetra" --rebuild=200 --resolve=200  
+* scaling.xml, change "repartition: enable" from "false" to "true"
 Run: 36-216 MPI ranks on Eclipse in increments of 36
+
 
 ## CMake Flags common to these tests:
 * -D Trilinos_ENABLE_EXPLICIT_INSTANTIATION:BOOL=ON 
@@ -36,15 +38,16 @@ Run: 36-216 MPI ranks on Eclipse in increments of 36
 * -D MPI_EXEC:FILEPATH="/opt/openmpi/1.10/intel/bin/mpiexec" 
 
 ## Matrix assembly
+![Matrix Assembly times Tpetra vs. Epetra](https://user-images.githubusercontent.com/12186471/92287056-deabf200-eec5-11ea-9e52-88ab7bbff6ba.png)
 
 ## Matrix-Vector multiplication
+![Matrix-Vector multiplication Tpetra vs. Epetra](https://user-images.githubusercontent.com/12186471/92287115-09964600-eec6-11ea-9130-0e60964aa95b.png)
 
-## fillComplete -- non-contiguous maps
+## fillComplete
+![fillComplete tpetra vs epetra](https://user-images.githubusercontent.com/12186471/92287241-6b56b000-eec6-11ea-8491-7bee323ef7d0.png)
 
-## fillComplete -- contiguous maps
-
-## other benchmarks
-
+## Overall
+![Overall tpetra vs. epetra performance](https://user-images.githubusercontent.com/12186471/92287303-a78a1080-eec6-11ea-9faf-8360c0bfaab1.png)
 
 
 
