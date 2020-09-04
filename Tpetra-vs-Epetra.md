@@ -5,7 +5,7 @@
 * Test code:  MueLu_Driver.cpp 
 * Test inputs:  --matrixType=Brick3D --nx=300 --ny=300 --nz=300 --linAlgebra="Tpetra" --rebuild=200 --resolve=200  
 * Run: 36-216 MPI ranks on Eclipse in increments of 36
-** scaling.xml, change "repartition: enable" from "false" to "true"
+* scaling.xml, change "repartition: enable" from "false" to "true"
 
 
 ## CMake Flags common to these tests:
