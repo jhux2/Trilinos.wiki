@@ -1,4 +1,4 @@
-To propose adding a new package to the Trilinos repository, please complete the following questions and email the responses to the [Trilinos Developers mail list](mailto:trilinos-developers@trilinos.org), CC'ing the [Trilinos Framework mail list](mailto:trilinos-framework@software.sandia.gov). The Trilinos Community will then provide feedback on the request.
+To propose adding a new package to the Trilinos repository, please complete the following questions and email the responses to the [Trilinos Developers mail list](mailto:trilinos-developers@trilinos.org), CC'ing the [Trilinos Framework mail list](mailto:trilinos-framework@software.sandia.gov). The Trilinos Community will then provide feedback on the request.  The Trilinos Product Area Leaders will approve/deny approval of new package requests.
 
 1.  What is the proposed package's name? 
  
