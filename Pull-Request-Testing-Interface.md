@@ -29,7 +29,7 @@ The Autotester schedules Jenkins jobs to confirm the submitted code will configu
   * Warnings as errors flag set
 * CUDA 9.2 build 
   * Some packages and tests disabled
-* Clang 9.0.0
+* Clang 10.0.0
   * Some tests disabled
 
 Note that these are meant to assure that the basic work of other developers can continue, not to replace the fuller SQA cycle represented by the nightly dashboard and release process.
