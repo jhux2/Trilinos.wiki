@@ -14,20 +14,19 @@ There is also a ***pre-merge inspection***. This inspection can only be satisfie
 
 The Autotester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations and implements the ***Pull Request Autotester*** inspection.  The current set of builds performed on each pull request includes:
 
-* GCC 4.8.4 with openmpi-1.10.1 and pthreads
-  * OpenMP enabled
-  * Static library builds
-* GCC 4.9.3 SERIAL (no MPI) and pthreads
-  * Fortran disabled
-* Intel 17.0.1 with MPICH 3.2 and pthreads
-  * `Tpetra_INST_INT_INT=ON` set
-* GCC 7.2.0 with openmpi-1.10.1 and pthreads
-  * Complex double support
-  * Warnings as errors flag set
 * GCC 8.3.0 with openmpi-1.10.1 and pthreads
   * Complex double support
   * Warnings as errors flag set
-* CUDA 9.2 build 
+* GCC 7.2.0 Serial (no MPI) and pthreads
+  * Fortran disabled
+  * Complex double support
+  * Warnings as errors flag set
+* GCC 7.2.0 Debug with openmpi-1.10.1 and pthreads
+  * Complex double support
+  * Warnings as errors flag set
+* Intel 17.0.1 with MPICH 3.2 and pthreads
+  * `Tpetra_INST_INT_INT=ON` set
+* CUDA 9.2
   * Some packages and tests disabled
 * Clang 10.0.0
   * Some tests disabled
