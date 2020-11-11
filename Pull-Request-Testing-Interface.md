@@ -17,6 +17,9 @@ The Autotester schedules Jenkins jobs to confirm the submitted code will configu
 * GCC 8.3.0 with openmpi-1.10.1 and pthreads
   * Complex double support
   * Warnings as errors flag set
+  * OpenMP = ON
+  * Tpetra INTA Serial = ON
+  * Build Shared Libs = OFF
 * GCC 7.2.0 Serial (no MPI) and pthreads
   * Fortran disabled
   * Complex double support
