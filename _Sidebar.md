@@ -9,9 +9,9 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[Test Dashboard Policy](Policies-%7C-Test-Dashboard-Policy)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Testing Policy](Trilinos-Testing-Policy)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Managing Issues](Managing-Trilinos-Project-Issues)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[New Issue Quick Ref](New-Issue-Cheat-Sheet)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Handling Stale Issues and Pull Requests](Handling-Stale-Issues-and-Pull-Requests)
-&nbsp;&nbsp;&nbsp;&nbsp;[Software Quality Plan](Software-Quality-Plan)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[New Issue Quick Ref](New-Issue-Cheat-Sheet)<BR/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Handling Stale Issues and Pull Requests](Handling-Stale-Issues-and-Pull-Requests)<BR/>
+&nbsp;&nbsp;&nbsp;&nbsp;[Software Quality Plan](Software-Quality-Plan)<BR/>
 &nbsp;&nbsp;&nbsp;&nbsp;[Proposing a New Package](Adding-a-New-Package)
 [Tools](TOOLS)  
 &nbsp;&nbsp;&nbsp;&nbsp;[git](Tools--%7C-Git)  
