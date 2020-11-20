@@ -6,7 +6,7 @@ Trilinos uses a [Github Action][2] script to handle automatic closing of issues 
 
 1. Issues that have had _no activity_ for 1 year will be labeled `MARKED_FOR_CLOSURE`
 1. Pull Requests that have had _no activity_ for 1 year will be labeled `MARKED_FOR_CLOSURE` 
-1. Issues and Pull Requests will be automatically closed 30 days after being marked for closure and will receive the label `CLOSUED_DUE_TO_INACTIVITY`
+1. Issues and Pull Requests will be automatically closed 30 days after being marked for closure and will receive the label `CLOSED_DUE_TO_INACTIVITY`
 1. Issues may be exempted from automatic closure by applying the label `DO_NOT_AUTOCLOSE`
 1. Pull Requests are not exempted from the auto-closer. Pull Requests that have had no activity in 395 days would be automatically closed which is reasonable since Trilinos itself changes over time. Long term tasks and projects should be tracked in an Issue.
 
