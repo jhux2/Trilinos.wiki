@@ -15,7 +15,7 @@ This table describes the list of labels relevant to the auto-closer tool:
 |--------------------------|:------:|:---:|--------------------------------------------------------------------------|
 | MARKED_FOR_CLOSURE       |   X    |  X  | Issue or PR is marked for auto-closure due to inactivity.                |
 | CLOSED_DUE_TO_INACTIVITY |   X    |  X  | Issue or PR was automatically closed due to inactivity.                  |
-| DO_NOT_AUTOCLOSE         |   X    |     | This issue or PR should _not_ be automatically closed due to inactivity. |
+| DO_NOT_AUTOCLOSE         |   X    |     | This issue should _not_ be automatically closed due to inactivity. |
 
 
 Comments added to Issues and PR's
