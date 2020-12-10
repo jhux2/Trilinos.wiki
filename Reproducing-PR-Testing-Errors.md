@@ -1,10 +1,10 @@
-Currently all of the Pull Request testing builds are Linux GCC builds that can be easily reproduced on any RHEL 6 machine that has access to the SEMS NFS.
+Currently all of the Pull Request testing builds are Linux GCC builds that can be easily reproduced on any RHEL 7 machine that has access to the SEMS NFS.
 
 ## Steps to Replicate A Pull Request Build
 
 ### 1. Load the SEMS modules
 
-`source <Trilinos_home_dir>/cmake/std/sems/PullRequestGCC4.X.YTestingEnv.sh`  
+`source <Trilinos_home_dir>/cmake/std/sems/PullRequestGCC7.2.0TestingEnv.sh`  
 or  
 `source <Trilinos_home_dir>/cmake/std/sems/PullRequestIntel17.0.1TestingEnv.sh`
 
