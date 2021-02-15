@@ -12,7 +12,7 @@ or
 
 There is also a ***pre-merge inspection***. This inspection can only be satisfied through a member of the Trilinos GitHub organization approving the pull request (with no other members requesting changes), or through special exception.
 
-The Autotester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations and implements the ***Pull Request Autotester*** inspection.  The current set of builds performed on each pull request includes:
+The Autotester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations and implements the ***Pull Request Autotester*** inspection.  All builds set standard to C++14. The current set of builds performed on each pull request includes:
 
 * GCC 8.3.0 with openmpi-1.10.1 and pthreads
   * Complex double support
