@@ -8,7 +8,7 @@ If you're a user, a good place to start is the Trilinos [README](https://github.
 
 ## Recent Infrastructure Events:
 
-3/3/21 mid morning - Autotester is processing PRs. We are getting some intermittent failures related to GitHub access.
+<span style="color:orange">3/3/21 mid morning - Autotester is processing PRs. We are getting some intermittent failures related to GitHub access.</span>
 
 ## Related sites for Trilinos information:
 
