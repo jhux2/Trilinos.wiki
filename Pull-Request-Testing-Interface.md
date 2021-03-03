@@ -20,6 +20,7 @@ The Autotester schedules Jenkins jobs to confirm the submitted code will configu
   * OpenMP = ON
   * Tpetra INTA Serial = ON
   * Build Shared Libs = OFF
+  * C++17
 * GCC 7.2.0 Serial (no MPI) and pthreads
   * Fortran disabled
   * Complex double support
