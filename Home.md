@@ -6,7 +6,7 @@ If you're a user, a good place to start is the Trilinos [README](https://github.
 
 **WARNING:** If you don't seem to be getting all of your notification emails from GitHub for updated Issues, etc., then have a look at the [GitHub Notification](GitHub-Notifications) page to see what you can do about that.
 
-## Recent Infrastructure events:
+## Recent Infrastructure Events:
 
 3/3/21 - Autotester is processing PRs. We are getting some intermittent failures related to GitHub access.
 
