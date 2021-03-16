@@ -6,6 +6,14 @@
 * [Removal of DynamicProfile construction for CrsGraph and CrsMatrix](Deprecation2)  
 * [**Trilinos v12 Deprecated Code Document**](Trilinos_v12_code_deprecation.pdf)
 
+## Performance
+* [Tpetra vs Epetra](https://github.com/trilinos/Trilinos/wiki/Tpetra-vs-Epetra)
+* Tpetra performance testing  
+** [Vortex](https://jenkins-son.sandia.gov/job/Trilinos-atdm-ats2-cuda-performance-mirror/performanceReports/?path=ROOT&page=0)    
+** [Vortex CUDA_LAUNCH_BLOCKING=0](https://jenkins-son.sandia.gov/job/Trilinos-atdm-ats2-cuda-no-blocking-performance-mirror/performanceReports/)  
+** [Vanguard](https://jenkins-son.sandia.gov/job/Trilinos-atdm-van1-tx2-performance-mirror/performanceReports/)  
+** [Eclipse](https://jenkins-son.sandia.gov/job/Trilinos-atdm-cts1-performance-mirror/performanceReports/)  
+
 ## Tpetra Development Plans
 [FY18](Tpetra-FY18-Plan)
 
@@ -23,12 +31,4 @@
 * [Getting an upper bound on the number of entries per row of a CrsGraph or CrsMatrix resulting from an Export](Tpetra-row-count-post-Export)
 * [CUDA UVM transfer profiling using Caliper](https://github.com/trilinos/Trilinos/wiki/Profiling-CUDA-UVM-host-device-memory-transfers-using-Caliper)
 
-## Performance
-* [Tpetra vs Epetra](https://github.com/trilinos/Trilinos/wiki/Tpetra-vs-Epetra)
-* Tpetra performance testing  
-** [Vortex](https://jenkins-son.sandia.gov/job/Trilinos-atdm-ats2-cuda-performance-mirror/performanceReports/?path=ROOT&page=0)    
-** [Vortex CUDA_LAUNCH_BLOCKING=0](https://jenkins-son.sandia.gov/job/Trilinos-atdm-ats2-cuda-no-blocking-performance-mirror/performanceReports/)  
-** [Vanguard](https://jenkins-son.sandia.gov/job/Trilinos-atdm-van1-tx2-performance-mirror/performanceReports/)  
-** [Eclipse](https://jenkins-son.sandia.gov/job/Trilinos-atdm-cts1-performance-mirror/performanceReports/)  
  
-* [Tpetra matrix assembly]
