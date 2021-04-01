@@ -10,7 +10,7 @@ If you're a user, a good place to start is the Trilinos [README](https://github.
 
 3/3/21 mid morning - Autotester is processing PRs. We are getting some intermittent failures related to GitHub access.
 
-## Related sites for Trilinos information:
+## Related sites for Trilinos:
 
 [Trilinos Home Page](https://trilinos.github.io/)
 * Software description, downloads, doxygen, etc.
@@ -23,16 +23,13 @@ If you're a user, a good place to start is the Trilinos [README](https://github.
 [Trilinos Developers Site](https://github.com/trilinos/Trilinos/wiki)
 * Site for information that Trilinos developers need to know.
 
+## Related sites for Trilinos (access limited to Sandia staff):
+
 [Sandia Trilinos Help Desk](https://trilinos-help.sandia.gov)
 * Site to submit questions and requests.
-* Access limited to Sandia staff.
 
 [Sandia Trilinos Portal](https://snl-wiki.sandia.gov/display/TRIL/Trilinos+Portal)
 * Site containing Sandia specific information related to Trilinos.
-* Access limited to Sandia staff.
 
 [Sandia Trilinos Strategy Planning](https://sems-atlassian-srn.sandia.gov/projects/TRILINOS/summary)
 * Sandia Jira site for Trilinos strategy epics and tasks.
-* Access limited to Sandia staff.
-
-
