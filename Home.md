@@ -23,7 +23,7 @@ If you're a user, a good place to start is the Trilinos [README](https://github.
 [Trilinos Developers Site](https://github.com/trilinos/Trilinos/wiki)
 * Site for information that Trilinos developers need to know.
 
-## Related sites for Trilinos (access limited to Sandia staff):
+## Related Sandia sites for Trilinos (access limited to Sandia staff):
 
 [Sandia Trilinos Help Desk](https://trilinos-help.sandia.gov)
 * Site to submit questions and requests.
