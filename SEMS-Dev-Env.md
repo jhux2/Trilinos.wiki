@@ -27,7 +27,7 @@ Once a SEMS Dev Env has been loaded, then one can configure, build, and test as 
 
 ```
 $ cmake \
-  -C $TRILINOS_DIR/cmake/std/sems/SEMSDevEnv.cmake
+  -C $TRILINOS_DIR/cmake/std/sems/SEMSDevEnv.cmake \
   -DBUILD_SHARED_LIBS=ON \
   -DCMAKE_BUILD_TYPE=DEBUG \
   -DTPL_ENABLE_MPI=ON \
