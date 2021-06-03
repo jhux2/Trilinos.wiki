@@ -30,6 +30,7 @@ The Autotester schedules Jenkins jobs to confirm the submitted code will configu
   * Warnings as errors flag set
 * Intel 17.0.1 with MPICH 3.2 and pthreads
   * `Tpetra_INST_INT_INT=ON` set
+  * SuperLU_Dist enabled
 * CUDA 9.2
   * Some packages and tests disabled
 * Clang 10.0.0
