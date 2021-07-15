@@ -93,7 +93,7 @@ Note that the CDash entry you are looking in the [Pull Request Group](https://te
           <br/>
         </sup>
       </th>
-      <th colspan="1">CUDA 10.1.105 UVM *<sup>1</sup>
+      <th colspan="1">CUDA 10.1.105 UVM OFF*<sup>1</sup>
       </th>
       <th colspan="1">Clang 7.0.1</th>
       <th colspan="1">Clang 9.0.0</th>
@@ -115,7 +115,7 @@ Note that the CDash entry you are looking in the [Pull Request Group](https://te
         <br/>
       </td>
       <td colspan="1" style="text-align: center;">X</td>
-      <td colspan="1">
+      <td colspan="1">X</td>
         <br/>
       </td>
       <td colspan="1" style="text-align: center;">
@@ -536,7 +536,7 @@ Note that the CDash entry you are looking in the [Pull Request Group](https://te
         <a href="https://github.com/trilinos/Trilinos/blob/develop/cmake/std/PullRequestLinuxCuda10.1.105TestingSettings.cmake">CUDA 10.1.105</a>
       </li>
       <li>
-        <a href="https://github.com/trilinos/Trilinos/blob/develop/cmake/std/PullRequestLinuxCuda10.1.105uvmTestingSettings.cmake">CUDA 10.1.105 UVM [off]</a>
+        <a href="https://github.com/trilinos/Trilinos/blob/develop/cmake/std/PullRequestLinuxCuda10.1.105uvmOffTestingSettings.cmake">CUDA 10.1.105 UVM OFF</a>
       </li>
       <li>
         <a href="https://github.com/trilinos/Trilinos/blob/develop/cmake/std/PullRequestLinuxClang7.0.1TestingSettings.cmake">Clang 7.0.1</a>
