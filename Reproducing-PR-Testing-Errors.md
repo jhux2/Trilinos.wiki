@@ -54,3 +54,8 @@ Configuring Trilinos build directory
 ```
 The lines `-- Setting Trilinos_ENABLE_* = ON` contain the enabled packages for the testing and provide you the list of what packages should be enabled in Section 2.
 
+## FAQs
+
+* I'm getting the error `ImportError: No module named site`
+
+  * try unloading the SEMS python modules: `module unload sems-python`
