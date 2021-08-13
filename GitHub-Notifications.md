@@ -18,4 +18,6 @@ If you suspect that you are not receiving all notifications:
 
 Issues can also be monitored directly from a browser from the [Notifications page](https://github.com/notifications), where you can see a summary of updates. You can stop receiving notifications for any issue by unsubscribing from it by clicking the volume sound symbol (similar to 🔊).
 
-The Chrome browser extension [Notifier for Github](https://chrome.google.com/webstore/detail/notifier-for-github) accesses the [Notifications](https://github.com/notifications) page to show desktop alerts when there are updates to issues that you are monitoring.
+There are a number of browser extensions that show browser and/or desktop alerts when there are updates to issues that you are monitoring.
+  * Notifier for Github: https://github.com/sindresorhus/notifier-for-github
+  * Advanced Github Notifier:  https://github.com/freaktechnik/advanced-github-notifier
