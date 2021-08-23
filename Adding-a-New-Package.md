@@ -27,3 +27,5 @@ To propose adding a new package to the Trilinos repository, please complete the 
 
  
 1.  Who is going to maintain this package? If no-one can pledge long term support for the package, then when the package is released it should be made clear that the Trilinos community will not be providing long term support for the package.
+
+1.  What is the licensing plan for the package? Has the copyright and licensing process already been completed? Trilinos has a strong preference for a 3-clause BSD license.
