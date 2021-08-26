@@ -12,7 +12,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[New Issue Quick Ref](New-Issue-Cheat-Sheet)<BR/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Handling Stale Issues and Pull Requests](Handling-Stale-Issues-and-Pull-Requests)<BR/>
 &nbsp;&nbsp;&nbsp;&nbsp;[Software Quality Plan](Software-Quality-Plan)<BR/>
-&nbsp;&nbsp;&nbsp;&nbsp;[Proposing a New Package](Adding-a-New-Package)
+&nbsp;&nbsp;&nbsp;&nbsp;[Proposing a New Package](Adding-a-New-Package)<BR/>
 [Tools](TOOLS)  
 &nbsp;&nbsp;&nbsp;&nbsp;[git](Tools--%7C-Git)  
 &nbsp;&nbsp;&nbsp;&nbsp;[CMake](Tools-%7C--CMake)  
