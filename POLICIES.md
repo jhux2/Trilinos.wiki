@@ -19,7 +19,7 @@ Below are some of the policies used by the Trilinos Project.
 
 + How to ask questions about the CMake build system or the CTest test driver
 
-+ [Adding a new Trilinos package](https://software.sandia.gov//trilinos/developer/policies/adding_new_package.html)
++ [Adding a new Trilinos package](https://github.com/trilinos/Trilinos/wiki/Adding-a-New-Package)
 
 + [Backlog management](https://software.sandia.gov//trilinos/developer/policies/framework_backlog.html)
 
