@@ -25,7 +25,7 @@ If you're a user, a good place to start is the Trilinos [README](https://github.
 
 ## Related Sandia sites for Trilinos (access limited to Sandia staff):
 
-[Sandia Trilinos Help Desk](https://sems-atlassian-son.sandia.gov/jira/servicedesk/customer/portal/7)
+[Sandia Trilinos Help Desk](https://trilinos-help.sandia.gov)
 * Primary site to submit questions and requests.
 * Link to the [SRN Trilinos Help Desk](https://sems-atlassian-srn.sandia.gov/servicedesk/customer/portal/10).
 
