@@ -25,11 +25,13 @@ If you're a user, a good place to start is the Trilinos [README](https://github.
 
 ## Related Sandia sites for Trilinos (access limited to Sandia staff):
 
-[Sandia Trilinos Help Desk](https://trilinos-help.sandia.gov)
-* Site to submit questions and requests.
+[Sandia Trilinos Help Desk](https://sems-atlassian-son.sandia.gov/jira/servicedesk/customer/portal/7)
+* Primary site to submit questions and requests.
+* Link to the [SRN Trilinos Help Desk](https://sems-atlassian-srn.sandia.gov/servicedesk/customer/portal/10).
 
-[Sandia Trilinos Portal](https://snl-wiki.sandia.gov/display/TRIL/Trilinos+Portal)
-* Site containing Sandia specific information related to Trilinos.
+[Sandia Trilinos Portal](https://sems-atlassian-son.sandia.gov/confluence/display/trilinos/Trilinos+Portal)
+* Primary site containing Sandia specific information related to Trilinos.
+* Link to the [SRN Trilinos Portal](https://snl-wiki.sandia.gov/display/TRIL/Trilinos+Portal)
 
-[Sandia Trilinos Strategy Planning](https://sems-atlassian-srn.sandia.gov/projects/TRILINOS/summary)
+[Sandia Trilinos Strategy Planning](https://sems-atlassian-son.sandia.gov/jira/projects/TRILINOS/summary)
 * Sandia Jira site for Trilinos strategy epics and tasks.
