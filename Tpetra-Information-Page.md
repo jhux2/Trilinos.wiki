@@ -1,5 +1,7 @@
 ## UVM Removal:  interface changes and deprecation  FY21
-* [**Tpetra MultiVector and BlockMultiVector**](Tpetra_Multivector_NoUVM.pdf) (revised March 23, 2021)
+* [**2021 TUG Talk:  Using Tpetra without UVM**](2021_TUG_Tpetra.pdf) (November 30, 2021)
+* [Tpetra MultiVector and BlockMultiVector](Tpetra_Multivector_NoUVM.pdf) (revised March 23, 2021)
+* [Tpetra CrsMatrix and CrsGraph](Tpetra_CRS_NoUVM.pdf) (revised November 23, 2021)
 * [Building without UVM](https://github.com/trilinos/Trilinos/wiki/Build-without-UVM)
 
 ## Interface changes and Deprecation FY20
