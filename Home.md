@@ -8,7 +8,7 @@ If you're a user, a good place to start is the Trilinos [README](https://github.
 
 ## Recent Infrastructure Events:
 
-6/14/21 - Autotester is experiencing proxy problems. The issue is being worked.
+1/26/22 - Autotester is experiencing problems. One machine is partially down and not providing sufficient capacity.
 
 ## Related sites for Trilinos:
 
