@@ -11,14 +11,15 @@ $ source $TRILINOS_DIR/cmake/load_sems_dev_env.sh
 
 ```
 $ module list
-Currently Loaded Modulefiles:
-  1) sems-env                       8) sems-yaml_cpp/0.5.3/base
-  2) sems-python/2.7.9              9) sems-zlib/1.2.8/base
-  3) sems-cmake/3.5.2              10) sems-hdf5/1.8.12/parallel
-  4) sems-git/2.10.1               11) sems-netcdf/4.3.2/parallel
-  5) sems-gcc/4.8.4                12) sems-parmetis/4.0.3/parallel
-  6) sems-openmpi/1.6.5            13) sems-superlu/4.3/base
-  7) sems-boost/1.63.0/base
+
+Currently Loaded Modules:
+  1) sems-archive-env                   8) sems-archive-boost/1.63.0/base
+  2) sems-archive-python/2.7.9          9) sems-archive-zlib/1.2.8/base
+  3) sems-archive-cmake/3.17.1         10) sems-archive-hdf5/1.10.6/parallel
+  4) sems-archive-ninja_fortran/1.8.2  11) sems-archive-netcdf/4.7.3/parallel
+  5) sems-archive-git/2.10.1           12) sems-archive-parmetis/4.0.3/parallel
+  6) sems-archive-gcc/7.2.0            13) sems-archive-scotch/6.0.3/nopthread_64bit_parallel
+  7) sems-archive-openmpi/1.10.1       14) sems-archive-superlu/4.3/base
 ```
 
 (NOTE: Actual modules and versions may be different for the current version of Trilinos.)
@@ -50,7 +51,7 @@ The search paths for all of the TPLs supported by the loaded SEMS Dev Env will a
 
 ```
 $ source $TRILINOS_DIR/cmake/load_sems_dev_env.sh \
-   sems-gcc/5.3.0  sems-openmpi/1.10.1  sems-cmake/3.12.2
+   sems-archive-gcc/8.3.0  sems-archive-openmpi/1.10.1  sems-archive-cmake/3.19.1
 ```
 
 Different compilers (GCC, Clang, Intel) and several versions of each can be selected.  Different versions of OpenMPI and CMake can also be selected (see modules starting with `sems-` from `module avail`).  See the default versions for each of these and more documentation in the script [load_sems_dev_env.sh](https://github.com/trilinos/Trilinos/blob/develop/cmake/load_sems_dev_env.sh) itself.  The defaults for GCC, OpenMPI, and CMake are selected match the standard CI build for Trilinos (see [checkin-test-sems.sh](Policies-%7C-Safe-Checkin-Testing) and the [post-push CI build](Policies--%7C-Testing#post_push_ci_testing)).
@@ -64,3 +65,5 @@ NOTES:
 * To unload a loaded dev env and get back to no loaded modules, source the script [unload_sems_dev_env.sh](https://github.com/trilinos/Trilinos/blob/develop/cmake/unload_sems_dev_env.sh).  This will do `module purge`.
 
 * On Mac OSX, this script will load an env but it loads a different env from Linux and Trilinos currently does not build with that env.  This script can really only be used for Linux machines with the SEMS env and `sh` compatible shells (e.g. `bash`, sorry no `(t)csh` versions are currently available).
+
+* This script currently uses the `sems-archive-*` modules instead of the new `sems-*` modules.  But one can mix in the new `sems-*` modules for independent tools like `sems-cmake/x.y.z`, `sems-ninja/x.y.z`, etc., as these do not conflict with the compiler, MPI, or the related TPLs.
