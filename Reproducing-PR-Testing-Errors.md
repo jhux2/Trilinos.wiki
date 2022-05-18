@@ -107,4 +107,4 @@ The lines `-- Setting Trilinos_ENABLE_* = ON` contain the enabled packages for t
 
 * I'm getting the error `ImportError: No module named site`
 
-  * try unloading the SEMS python modules: `module unload sems-python` or `module unload sems-archive-python`
+  * Try unloading the SEMS python modules: `module unload sems-python` or `module unload sems-archive-python` **after** sourcing the `PullRequest*TestingEnv.sh` script
