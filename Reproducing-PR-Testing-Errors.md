@@ -8,7 +8,8 @@ For pull request builds not running GenConfig, please see https://github.com/tri
 1. Identify the first build which failed by navigating to the most recent CDash link posted by the AutoTester:
    
 ![PullRequestComment](./PullRequestComment.png)
-2. On CDash identify the build of interest and navigate to the files uploaded within the build by clicking the tan box:
+
+2. On CDash, identify the build of interest and navigate to the files uploaded within the build by clicking the tan box:
 
 ![PullRequestFiles](./PullRequestFiles.png)
 
@@ -52,6 +53,7 @@ cmake -C packageEnables.cmake /path/to/Trilinos
 
 ### Build the binaries and reproduce the test failures
 9. Build and test trilinos.
+
 *Important*: If approriate, follow the system instructions (typically in `/opt/*_INTRO`) for acquiring a compute node before running `make` and `ctest`.
 ```
 make -j<X>
