@@ -27,6 +27,7 @@ cd /path/to/Trilinos
 git checkout <BRANCH>
 ```
 where `<BRANCH>` is the source branch of your GitHub PR.
+
 *Important*: Ensure that your source branch is up-to-date via `git pull`.
 
 6. Fetch GenConfig
@@ -40,7 +41,7 @@ cd /path/to/Trilinos
 7. Setup the environment and configuration:
 ```
 cd /path/to/Trilinos/build-PR_<NUM>
-source /path/to/Trilinos/packages/framework/pr_tools/GenConfig/gen-config.sh <BUILD_NAME> /path/to/Trilinos`
+source /path/to/Trilinos/packages/framework/pr_tools/GenConfig/gen-config.sh <BUILD_NAME> /path/to/Trilinos
 ```
 where `<BUILD_NAM>` is the build name from the cdash page in step 2 above.
 
