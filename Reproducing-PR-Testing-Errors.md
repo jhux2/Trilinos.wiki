@@ -35,6 +35,9 @@ where `<BRANCH>` is the source branch of your GitHub PR.
 *Important*: Ensure your SSH public key is added to gitlab-ex.sandia.gov before running `get_dependencies.sh`.
 ```
 cd /path/to/Trilinos
+module load git
+git --version
+git version 2.29.0
 ./packages/framework/get_dependencies.sh
 ```
 
