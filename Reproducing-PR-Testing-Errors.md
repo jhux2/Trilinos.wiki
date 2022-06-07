@@ -30,7 +30,7 @@ where `<BRANCH>` is the source branch of your GitHub PR.
 
 *Important*: Ensure that your source branch is up-to-date via `git pull`.
 
-6. Fetch GenConfig
+6. Fetch GenConfig and ini files
 
 *Important*: Ensure your SSH public key is added to gitlab-ex.sandia.gov before running `get_dependencies.sh`.
 ```
@@ -38,6 +38,20 @@ cd /path/to/Trilinos
 module load git
 git --version
 git version 2.29.0
+```
+
+To use SRN ini files in `/path/to/Trilinos/packages/framework/srn-ini-files`:
+```
+./packages/framework/get_dependencies.sh --srn
+```
+
+To use SON ini files in `/path/to/Trilinos/packages/framework/son-ini-files`:
+```
+./packages/framework/get_dependencies.sh --son
+```
+
+To use public ini files in `/path/to/Trilinos/packages/framework/ini-files`:
+```
 ./packages/framework/get_dependencies.sh
 ```
 
