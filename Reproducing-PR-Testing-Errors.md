@@ -44,7 +44,7 @@ git version 2.29.0
 7. Setup the environment and configuration:
 ```
 cd /path/to/Trilinos/build-PR_<NUM>
-source /path/to/Trilinos/packages/framework/pr_tools/GenConfig/gen-config.sh <BUILD_NAME> /path/to/Trilinos
+source /path/to/Trilinos/packages/framework/GenConfig/gen-config.sh <BUILD_NAME> /path/to/Trilinos
 ```
 where `<BUILD_NAM>` is the build name from the cdash page in step 2 above.
 
