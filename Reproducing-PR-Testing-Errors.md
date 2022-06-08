@@ -78,6 +78,7 @@ make NP=<X>
 ctest -R <TEST_NAME>
 ```
 where `<X>` is the number of threads and `<TEST_NAME>` is a regular expression capturing the tests you're interested in reproducing.
+
 10. Verify that the test is failing the same way as reported via CDash.
 
 ### Update the Trilinos source code
