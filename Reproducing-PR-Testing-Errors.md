@@ -74,7 +74,7 @@ cmake -C packageEnables.cmake /path/to/Trilinos
 
 *Important*: If approriate, follow the system instructions (typically in `/opt/*_INTRO`) for acquiring a compute node before running `make` and `ctest`.
 ```
-make -j<X>
+make NP=<X>
 ctest -R <TEST_NAME>
 ```
 where `<X>` is the number of threads and `<TEST_NAME>` is a regular expression capturing the tests you're interested in reproducing.
