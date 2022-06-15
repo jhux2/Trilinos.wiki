@@ -6,6 +6,9 @@ Tests: YYYY
 Stakeholder Feedback: ZZZ
 ```
 
+If you're a code reviewer, be sure to either add that information or get the PR author to do so.
+
+
 ### Issue
 Make sure there's a Trilinos Issue associated with your PR.  Ideally, this will explain what the PR is supposed to do.  Link to the issue in the PR description on the "issue" line.
 
