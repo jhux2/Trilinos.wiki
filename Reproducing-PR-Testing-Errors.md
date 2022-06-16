@@ -32,7 +32,7 @@ where `<BRANCH>` is the source branch of your GitHub PR.
 
 6. Fetch GenConfig and ini files
 
-*Important*: Ensure your SSH public key is added to gitlab-ex.sandia.gov before running `get_dependencies.sh`.
+*Important*: Ensure your SSH public key is added to gitlab-ex.sandia.gov and cee-gitlab.sandia.gov before running `get_dependencies.sh`.
 ```
 cd /path/to/Trilinos
 module load git
