@@ -83,28 +83,5 @@ where `<X>` is the number of threads and `<TEST_NAME>` is a regular expression c
 
 ### Update the Trilinos source code
 11. Update the Trilinos source code and repeat step 8 (or step 7 if you're encountering a configuration failure) until you're satisfied with the results.
-12. Commit your changes and push them to `<BRANCH>` so the AutoTester can confirm that you have fixed the pull request build. (NOTE: Be careful not to commit the submodule changes!  See below.)
-
-### Revert local changes to the GenConfig submodules
-
-**NOTE:** This may put the submodules in the local Trilinos Gits repo into a modified state and ``git status`` may show something like:
-
-```
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-  (commit or discard the untracked or modified content in submodules)
-        modified:   packages/framework/GenConfig (modified content)
-        modified:   packages/framework/son-ini-files (new commits)
-        modified:   packages/framework/srn-ini-files (new commits)
-
-no changes added to commit (use "git add" and/or "git commit -a")
-```
-
-One easy way to revert all of these changes in your local Trilinos Git repo after you are finished reproducing a Trilinos build is to run:
-
-```
-$ git submodule deinit -f .
-$ git submodule update --init --recursive
-```
+12. Commit your changes and push them to `<BRANCH>` so the AutoTester can confirm that you have fixed the pull request build.
 
