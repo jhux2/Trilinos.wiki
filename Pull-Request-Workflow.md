@@ -25,7 +25,7 @@ Create a personal fork of Trilinos on GitHub. Go to [the Trilinos repository pag
 <p>
 
 * git fetch upstream
-* git checkout develop
+* git checkout --track origin/develop
 * git pull upstream develop
 * git push
 
