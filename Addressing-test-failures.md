@@ -1,0 +1,32 @@
+Through various mechanisms, test failures (and rarely build failures) may pop up in the Trilinos Pull Request builds that are present on the 'develop' branch and are breaking many PR builds trying to test against 'develop'.  These test failures must be addressed ASAP in order to allow innocent unrelated PRs to pass their builds and merge.  (By not identifying and addressing these failures quickly, the PRs will get backed up and create a logjam that will take a long time and a lot of effort to get out of.)
+
+In all cases, the first step is to **create a Trilinos GitHub Issue that lists the full names for the failing tests and what builds they are occurring in** (e.g. [Issue #10847](https://github.com/trilinos/Trilinos/issues/10847)).  (This allows any Trilinos developer to search the GitHub issues to see if an issue already exists for the failure.)
+
+Once the Trilinos GitHub issue has been created, the test failures can be addressed by one of following processes:
+
+* **Fix the failure** (if the defect can be fixed quickly):
+  * The package team or some other Trilinos developer will fix the problem.
+  * Example: [Issue #2247](https://github.com/trilinos/Trilinos/issues/2247)
+
+* **Temporarily disable the failing code or test** (if the defect is not critical or if it is a defective test):
+  * Add test disables `<FullTestName>_DISABLE=ON` to the Trilinos file `packages/framework/ini-files/config-specs.ini` under the appropriate section (e.g. [PR #10871](https://github.com/trilinos/Trilinos/pull/10871/commits/6e315322afc121092fe14062c34f9c28fa5c9a7c))
+  * Verify that the tests are properly disabled with a local configure on the targeted builds and machines (see [Reproducing PR Testing Errors](https://github.com/trilinos/Trilinos/wiki/Reproducing-PR-Testing-Errors)).
+  * [Create a Trilinos GitHub PR](https://github.com/trilinos/Trilinos/wiki/Submitting-a-Trilinos-Pull-Request) referencing the Trilinos GitHub Issue ID) for the new commits and get PR reviewed and merged (e.g. e.g. [PR #10871](https://github.com/trilinos/Trilinos/pull/10871)).
+  * Add a comment to the associated Trilinos GitHub issue about the test(s) being disabled and reference the Trilinos GitHub PR ID that disables the tests.
+  * After the PR disabling the test(s) has been merged, add the GitHub label "Disabled Tests" to the associated Trilinos GitHub Issue.
+  * Do **NOT** close the issue!
+  * Someone offline reproduces and fixes the failing test by configuring the impacted PR builds with `-D<FullTestName>_DISABLE=OFF`.
+  * After the test(s) are fixed, create a PR to remove cache var `<FullTestName>_DISABLE=ON` so the test will run again in PR builds
+  * Remove the "Disabled Tests" label from the GitHub Issue
+  * Verify over a long enough time that that the test is passing in future PR builds
+  * Close the PR Issue
+  * Example:  [Trilinos GitHub #2410](https://github.com/trilinos/Trilinos/issues/2410)
+
+* **Back out the merge commit that caused the failures** (if it is a build failure or some other critical defect)
+  * Confirm this is a significant failure that can't be fixed quickly or where a temporary disable of some tests will not address the problem in the short term.
+  * Figure out which merge commit(s) caused the new failures.
+  * Add a comment to the Trilinos GitHub Issue about the need to back out the merge commit and `@mention` the package team.
+  * Create a new branch, create revert commit(s) and test locally.
+  * Create a new Trilinos GitHub PR (referencing the Trilinos GitHub Issue ID) with new revert commits and get the PR reviewed and merged.
+  * Do **NOT** close the issue.
+  * Example: [Trilinos GitHub #2650](https://github.com/trilinos/Trilinos/issues/2650) and [PR #2653](https://github.com/trilinos/Trilinos/issues/2653)
