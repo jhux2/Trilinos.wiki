@@ -12,7 +12,7 @@ Once the Trilinos GitHub issue has been created, the test failures can be addres
   * Add test disables `<FullTestName>_DISABLE=ON` to the Trilinos file `packages/framework/ini-files/config-specs.ini` under the appropriate section (e.g. [PR #10871](https://github.com/trilinos/Trilinos/pull/10871/commits/6e315322afc121092fe14062c34f9c28fa5c9a7c))
   * Verify that the tests are properly disabled with a local configure on the targeted builds and machines (see [Reproducing PR Testing Errors](https://github.com/trilinos/Trilinos/wiki/Reproducing-PR-Testing-Errors)).
   * [Create a Trilinos GitHub PR](https://github.com/trilinos/Trilinos/wiki/Submitting-a-Trilinos-Pull-Request) referencing the Trilinos GitHub Issue ID) for the new commits and get PR reviewed and merged (e.g. e.g. [PR #10871](https://github.com/trilinos/Trilinos/pull/10871)).
-  * Add a comment to the associated Trilinos GitHub issue about the test(s) being disabled and reference the Trilinos GitHub PR ID that disables the tests.
+  * Add a comment to the associated Trilinos GitHub issue about the test(s) being disabled and reference the Trilinos GitHub PR ID that disables the tests (e.g. commit [6e315322af](https://github.com/trilinos/Trilinos/pull/10871/commits/6e315322afc121092fe14062c34f9c28fa5c9a7c) from [PR #10871](https://github.com/trilinos/Trilinos/pull/10871)).
   * After the PR disabling the test(s) has been merged, add the GitHub label "Disabled Tests" to the associated Trilinos GitHub Issue.
   * Do **NOT** close the issue!
   * Someone offline reproduces and fixes the failing test by configuring the impacted PR builds with `-D<FullTestName>_DISABLE=OFF`.
