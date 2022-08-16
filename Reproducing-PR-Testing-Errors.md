@@ -1,6 +1,4 @@
-*Important*: AutoTester comments listing Jenkins project names that begin in `Trilinos_PR_` are using GenConfig.
-
-For pull request builds not running GenConfig, please see https://github.com/trilinos/Trilinos/wiki/Legacy-Reproducing-PR-Testing-Errors.
+**Note: these steps assume that the system you will be running on has been setup with the proper modules, meets the hardware requirements, and has access to the various git repositories needed for configuration.**
 
 ## Steps to reproduce a `Trilinos_PR_*` Pull Request Build
 
@@ -20,7 +18,8 @@ For pull request builds not running GenConfig, please see https://github.com/tri
 *Note*: there is a hostname listed at "Site: " at the top of the cdash `viewFiles.php` page.
 
 ### Set up the build environment
-4. ssh to the machine and move `packageEnables.cmake` to `/path/to/Trilinos/build-PR_<NUM>` where `<NUM>` is the PR number from your GitHub PR.
+4. mkdir `/path/to/Trilinos/build`
+4. ssh to the machine and move `packageEnables.cmake` to `/path/to/Trilinos/build`.
 5. Checkout the correct commit of Trilinos:
 ```
 cd /path/to/Trilinos
@@ -57,27 +56,29 @@ To use public ini files in `/path/to/Trilinos/packages/framework/ini-files`:
 
 7. Setup the environment and configuration:
 ```
-cd /path/to/Trilinos/build-PR_<NUM>
-source /path/to/Trilinos/packages/framework/GenConfig/gen-config.sh <BUILD_NAME> /path/to/Trilinos
+cd /path/to/Trilinos/build
+source /path/to/Trilinos/packages/framework/GenConfig/gen-config.sh <BUILD_NAME> ..
 ```
-where `<BUILD_NAM>` is the build name from the cdash page in step 2 above.
+where `<BUILD_NAME>` is the build name from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface.
 
 *Important*: If you're encountering a configuration failure, please go to step 11 below.
 
 8. Enable the correct trilinos packages:
 ```
-cmake -C packageEnables.cmake /path/to/Trilinos
+cmake -C packageEnables.cmake ..
 ```
 
 ### Build the binaries and reproduce the test failures
 9. Build and test trilinos.
 
-*Important*: If approriate, follow the system instructions (typically in `/opt/*_INTRO`) for acquiring a compute node before running `make` and `ctest`.
+*Important*: If appropriate, follow the system instructions (typically in `/opt/*_INTRO`) for acquiring a compute node before running `make` and `ctest`.
 ```
 make NP=<X>
 ctest -R <TEST_NAME>
 ```
-where `<X>` is the number of threads and `<TEST_NAME>` is a regular expression capturing the tests you're interested in reproducing.
+where `<X>` is the number of threads and `<TEST_NAME>` is a regular expression capturing the tests you're interested in reproducing. 
+
+**_Note: please respect multi-tenant systems and ensure X does not oversubscribe the system._**
 
 10. Verify that the test is failing the same way as reported via CDash.
 
