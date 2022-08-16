@@ -19,8 +19,8 @@
 
 ### Set up the build environment
 4. mkdir `/path/to/Trilinos/build`
-4. ssh to the machine and move `packageEnables.cmake` to `/path/to/Trilinos/build`.
-5. Checkout the correct commit of Trilinos:
+5. ssh to the machine and move `packageEnables.cmake` to `/path/to/Trilinos/build`.
+6. Checkout the correct commit of Trilinos:
 ```
 cd /path/to/Trilinos
 git checkout <BRANCH>
@@ -29,7 +29,12 @@ where `<BRANCH>` is the source branch of your GitHub PR.
 
 *Important*: Ensure that your source branch is up-to-date via `git pull`.
 
-6. Fetch GenConfig and ini files
+7. Merge the tip of `develop` into your source branch
+```
+git merge upstream/develop
+```
+
+8. Fetch GenConfig and ini files
 
 *Important*: Ensure your SSH public key is added to gitlab-ex.sandia.gov and cee-gitlab.sandia.gov before running `get_dependencies.sh`.
 ```
@@ -54,7 +59,7 @@ To use public ini files in `/path/to/Trilinos/packages/framework/ini-files`:
 ./packages/framework/get_dependencies.sh
 ```
 
-7. Setup the environment and configuration:
+9. Setup the environment and configuration:
 ```
 cd /path/to/Trilinos/build
 source /path/to/Trilinos/packages/framework/GenConfig/gen-config.sh <BUILD_NAME> ..
@@ -63,13 +68,13 @@ where `<BUILD_NAME>` is the build name from https://github.com/trilinos/Trilinos
 
 *Important*: If you're encountering a configuration failure, please go to step 11 below.
 
-8. Enable the correct trilinos packages:
+10. Enable the correct trilinos packages:
 ```
 cmake -C packageEnables.cmake ..
 ```
 
 ### Build the binaries and reproduce the test failures
-9. Build and test trilinos.
+11. Build and test trilinos.
 
 *Important*: If appropriate, follow the system instructions (typically in `/opt/*_INTRO`) for acquiring a compute node before running `make` and `ctest`.
 ```
@@ -80,9 +85,9 @@ where `<X>` is the number of threads and `<TEST_NAME>` is a regular expression c
 
 **_Note: please respect multi-tenant systems and ensure X does not oversubscribe the system._**
 
-10. Verify that the test is failing the same way as reported via CDash.
+12. Verify that the test is failing the same way as reported via CDash.
 
 ### Update the Trilinos source code
-11. Update the Trilinos source code and repeat step 8 (or step 7 if you're encountering a configuration failure) until you're satisfied with the results.
-12. Commit your changes and push them to `<BRANCH>` so the AutoTester can confirm that you have fixed the pull request build.
+13. Update the Trilinos source code and repeat step 10 (or step 9 if you're encountering a configuration failure) until you're satisfied with the results.
+14. Commit your changes and push them to `<BRANCH>` so the AutoTester can confirm that you have fixed the pull request build.
 
