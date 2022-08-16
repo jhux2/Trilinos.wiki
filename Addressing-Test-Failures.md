@@ -23,7 +23,7 @@ Once the Trilinos GitHub issue has been created, the test failures can be addres
 1. Remove the "Disabled Tests" label from the GitHub Issue
 1. Verify over a long enough time that that the test is passing in future PR builds
 1. Close the PR Issue
-1. Example:  [Trilinos GitHub #2410](https://github.com/trilinos/Trilinos/issues/2410)
+1. Examples:  [Trilinos GitHub #2410](https://github.com/trilinos/Trilinos/issues/2410), [Trilinos GitHub #10847](https://github.com/trilinos/Trilinos/issues/10847)
 
 **C) Back out the merge commit that caused the failures** (if it is a build failure or some other critical defect)
 
