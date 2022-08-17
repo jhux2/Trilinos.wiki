@@ -62,7 +62,7 @@ To use public ini files in `/path/to/Trilinos/packages/framework/ini-files`:
 9. Setup the environment and configuration:
 ```
 cd /path/to/Trilinos/build
-source /path/to/Trilinos/packages/framework/GenConfig/gen-config.sh <BUILD_NAME> ..
+source /path/to/Trilinos/packages/framework/GenConfig/gen-config.sh --cmake-fragment gen-config.cmake <BUILD_NAME> ..
 ```
 where `<BUILD_NAME>` is the build name from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface.
 
@@ -70,8 +70,10 @@ where `<BUILD_NAME>` is the build name from https://github.com/trilinos/Trilinos
 
 10. Enable the correct trilinos packages:
 ```
-cmake -C packageEnables.cmake ..
+rm -rf CMake* && cmake -C packageEnables.cmake -C gen-config.cmake ..
 ```
+
+*NOTE:* See step 3 above for how to acquire `packageEnables.cmake`
 
 ### Build the binaries and reproduce the test failures
 11. Build and test trilinos.
