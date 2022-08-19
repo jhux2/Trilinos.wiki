@@ -70,7 +70,7 @@ where `<BUILD_NAME>` is the build name from https://github.com/trilinos/Trilinos
 
 10. Enable the correct trilinos packages:
 ```
-rm -rf CMake* && cmake -C packageEnables.cmake -C gen-config.cmake ..
+rm -rf CMake* && cmake -G Ninja -C packageEnables.cmake -C gen-config.cmake ..
 ```
 
 *NOTE:* See step 3 above for how to acquire `packageEnables.cmake`
