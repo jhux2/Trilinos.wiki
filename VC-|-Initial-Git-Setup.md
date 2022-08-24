@@ -30,7 +30,6 @@ These scripts make using git easier, but are not required.
 ```
 git clone -b develop git@github.com:trilinos/Trilinos.git
 cd Trilinos/
-git remote set-url --push origin git@github.com:<username>/Trilinos.git
 ```
 
 (see [feature-branch/develop/master workflow](VC-%7C-'develop'-'master'-workflow))
