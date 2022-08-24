@@ -18,6 +18,7 @@
 ### Set up the build environment
 
   For the remaining steps, `$TRILINOS_BUILD` denotes the *absolute* path to your local Trilinos build directory, and `$TRILINOS_SRC` denotes the *absolute* path to your local Trilinos source directory.
+  **git 2.29.0 or later is required**.
 
 3. `mkdir $TRILINOS_BUILD`
 
@@ -41,18 +42,15 @@
 
    *Important*: Ensure your SSH public key is added to gitlab-ex.sandia.gov and cee-gitlab.sandia.gov before running `get_dependencies.sh`.
    ```
-   cd /path/to/Trilinos
-   module load git
-   git --version
-   git version 2.29.0
+   cd $TRILINOS_SRC
    ```
 
-   - To use SRN ini files in `$TRILINOS_SRC/packages/framework/srn-ini-files`:
+   - To test on an SRN machine:
      ```
      ./packages/framework/get_dependencies.sh --srn
      ```
 
-   - To use SON ini files in `$TRILINOS_SRC/packages/framework/son-ini-files`:
+   - To test on an SON machine:
      ```
      ./packages/framework/get_dependencies.sh --son
      ```
