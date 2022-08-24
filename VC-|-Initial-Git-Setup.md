@@ -25,11 +25,6 @@ PS1='[\u@\h \W$(__git_ps1 " (%s)")]\$ '
 
 These scripts make using git easier, but are not required.
 
-**3) Clone Trilinos and get on 'develop' branch:**
+**3) [Pull request workflow for developers](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Workflow)**
 
-```
-git clone -b develop git@github.com:trilinos/Trilinos.git
-cd Trilinos/
-```
-
-(see [feature-branch/develop/master workflow](VC-%7C-'develop'-'master'-workflow))
+(also see [feature-branch/develop/master workflow](VC-%7C-'develop'-'master'-workflow))
