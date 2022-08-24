@@ -82,14 +82,11 @@
 ### Build the binaries and reproduce the test failures
 10. Build and test Trilinos.
 
-    *Important*: If appropriate, follow the system instructions (typically in `/opt/*_INTRO`) for acquiring a compute node before running `make` and `ctest`.
     ```
     make NP=<X>
     ctest -R <TEST_NAME>
     ```
     where `<X>` is the number of threads and `<TEST_NAME>` is a regular expression capturing the tests you're interested in reproducing. 
-
-    **_Note: please respect multi-tenant systems and ensure X does not oversubscribe the system._**
 
 11. Verify that the test is failing the same way as reported via CDash.
 
