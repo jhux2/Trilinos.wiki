@@ -18,11 +18,16 @@
 *Note*: there is a hostname listed at "Site: " at the top of the cdash `viewFiles.php` page.
 
 ### Set up the build environment
-4. mkdir `/path/to/Trilinos/build`
-5. ssh to the machine and move `packageEnables.cmake` to `/path/to/Trilinos/build`.
+
+`$TRILINOS_BUILD` denotes the *absolute* path to your local Trilinos build directory.
+
+`$TRILINOS_SRC` denotes the *absolute* path to your local Trilinos source directory.
+
+4. `mkdir $TRILINOS_BUILD`
+5. Copy `packageEnables.cmake` from Step 3 to `$TRILINOS_BUILD`.
 6. Checkout the correct commit of Trilinos:
 ```
-cd /path/to/Trilinos
+cd $TRILINOS_SRC
 git checkout <BRANCH>
 ```
 where `<BRANCH>` is the source branch of your GitHub PR.
@@ -38,45 +43,46 @@ git merge upstream/develop
 
 *Important*: Ensure your SSH public key is added to gitlab-ex.sandia.gov and cee-gitlab.sandia.gov before running `get_dependencies.sh`.
 ```
-cd /path/to/Trilinos
+cd $TRILINOS_SRC
 module load git
 git --version
 git version 2.29.0
 ```
 
-To use SRN ini files in `/path/to/Trilinos/packages/framework/srn-ini-files`:
+To use SRN ini files in `$TRILINOS_SRC/packages/framework/srn-ini-files`:
 ```
 ./packages/framework/get_dependencies.sh --srn
 ```
 
-To use SON ini files in `/path/to/Trilinos/packages/framework/son-ini-files`:
+To use SON ini files in `$TRILINOS_SRC/packages/framework/son-ini-files`:
 ```
 ./packages/framework/get_dependencies.sh --son
 ```
 
-To use public ini files in `/path/to/Trilinos/packages/framework/ini-files`:
+To use public ini files in `$TRILINOS_SRC/packages/framework/ini-files`:
 ```
 ./packages/framework/get_dependencies.sh
 ```
 
 9. Setup the environment and configuration:
 ```
-cd /path/to/Trilinos/build
-source /path/to/Trilinos/packages/framework/GenConfig/gen-config.sh --cmake-fragment gen-config.cmake <BUILD_NAME> /path/to/Trilinos
+cd $TRILINOS_BUILD
+source $TRILINOS_SRC/packages/framework/GenConfig/gen-config.sh --cmake-fragment gen-config.cmake <BUILD_NAME> $TRILINOS_SRC
 ```
 where `<BUILD_NAME>` is the build name from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface.
 
 *Important*: If you're encountering a configuration failure, please go to step 11 below.
 
-10. Enable the correct trilinos packages.  From the build directory:
+10. Enable the correct Trilinos packages:
 ```
-rm -rf CMake* && cmake -G Ninja -C packageEnables.cmake -C gen-config.cmake /path/to/Trilinos
+cd $TRILINOS_BUILD
+rm -rf CMake* && cmake -G Ninja -C packageEnables.cmake -C gen-config.cmake $TRILINOS_SRC
 ```
 
 *NOTE:* See step 3 above for how to acquire `packageEnables.cmake`
 
 ### Build the binaries and reproduce the test failures
-11. Build and test trilinos.
+11. Build and test Trilinos.
 
 *Important*: If appropriate, follow the system instructions (typically in `/opt/*_INTRO`) for acquiring a compute node before running `make` and `ctest`.
 ```
