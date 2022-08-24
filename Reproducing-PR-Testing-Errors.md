@@ -39,30 +39,30 @@ where `<BRANCH>` is the source branch of your GitHub PR.
 git merge upstream/develop
 ```
 
-8. Fetch GenConfig and ini files
+8. Fetch GenConfig and ini files.
 
-*Important*: Ensure your SSH public key is added to gitlab-ex.sandia.gov and cee-gitlab.sandia.gov before running `get_dependencies.sh`.
-```
-cd $TRILINOS_SRC
-module load git
-git --version
-git version 2.29.0
-```
+   *Important*: Ensure your SSH public key is added to gitlab-ex.sandia.gov and cee-gitlab.sandia.gov before running `get_dependencies.sh`.
+   ```
+   cd /path/to/Trilinos
+   module load git
+   git --version
+   git version 2.29.0
+   ```
 
-To use SRN ini files in `$TRILINOS_SRC/packages/framework/srn-ini-files`:
-```
-./packages/framework/get_dependencies.sh --srn
-```
+   - To use SRN ini files in `$TRILINOS_SRC/packages/framework/srn-ini-files`:
+     ```
+     ./packages/framework/get_dependencies.sh --srn
+     ```
 
-To use SON ini files in `$TRILINOS_SRC/packages/framework/son-ini-files`:
-```
-./packages/framework/get_dependencies.sh --son
-```
+   - To use SON ini files in `$TRILINOS_SRC/packages/framework/son-ini-files`:
+     ```
+     ./packages/framework/get_dependencies.sh --son
+     ```
 
-To use public ini files in `$TRILINOS_SRC/packages/framework/ini-files`:
-```
-./packages/framework/get_dependencies.sh
-```
+   - To use public ini files in `$TRILINOS_SRC/packages/framework/ini-files`:
+     ```
+     ./packages/framework/get_dependencies.sh
+     ```
 
 9. Setup the environment and configuration:
 ```
