@@ -13,18 +13,15 @@
 
 *Important*: If you do not have access to CDash, please ask someone with access to gather the information you need.
 
-3. Download `packageEnables.cmake` and copy it to a suitable machine.
-
-   *Note*: there is a hostname listed at "Site: " at the top of the cdash `viewFiles.php` page.
-
 ### Set up the build environment
 
   For the remaining steps, `$TRILINOS_BUILD` denotes the *absolute* path to your local Trilinos build directory, and `$TRILINOS_SRC` denotes the *absolute* path to your local Trilinos source directory.
 
+3. `mkdir $TRILINOS_BUILD`
 
-4. `mkdir $TRILINOS_BUILD`
-5. Copy `packageEnables.cmake` from Step 3 to `$TRILINOS_BUILD`.
-6. Checkout the correct commit of Trilinos:
+4. Download `packageEnables.cmake` (identified in step 2) to $TRILINOS_BUILD
+
+5. Checkout the correct commit of Trilinos:
    ```
    cd $TRILINOS_SRC
    git checkout <BRANCH>
@@ -33,12 +30,12 @@
 
    *Important*: Ensure that your source branch is up-to-date via `git pull`.
 
-7. Merge the tip of `develop` into your source branch
+6. Merge the tip of `develop` into your source branch
    ```
    git merge upstream/develop
    ```
 
-8. Fetch GenConfig and ini files.
+7. Fetch GenConfig and ini files.
 
    *Important*: Ensure your SSH public key is added to gitlab-ex.sandia.gov and cee-gitlab.sandia.gov before running `get_dependencies.sh`.
    ```
@@ -63,7 +60,7 @@
      ./packages/framework/get_dependencies.sh
      ```
 
-9. Setup the environment and configuration:
+8. Setup the environment and configuration:
    ```
    cd $TRILINOS_BUILD
    source $TRILINOS_SRC/packages/framework/GenConfig/gen-config.sh --cmake-fragment gen-config.cmake <BUILD_NAME> $TRILINOS_SRC
@@ -72,16 +69,16 @@
 
    *Important*: If you're encountering a configuration failure, please go to step 11 below.
 
-10. Enable the correct Trilinos packages:
-    ```
-    cd $TRILINOS_BUILD
-    rm -rf CMake* && cmake -G Ninja -C packageEnables.cmake -C gen-config.cmake $TRILINOS_SRC
-    ```
+9. Enable the correct Trilinos packages:
+   ```
+   cd $TRILINOS_BUILD
+   rm -rf CMake* && cmake -G Ninja -C packageEnables.cmake -C gen-config.cmake $TRILINOS_SRC
+   ```
 
-    *NOTE:* See step 3 above for how to acquire `packageEnables.cmake`
+   *NOTE:* See step 3 above for how to acquire `packageEnables.cmake`
 
 ### Build the binaries and reproduce the test failures
-11. Build and test Trilinos.
+10. Build and test Trilinos.
 
     *Important*: If appropriate, follow the system instructions (typically in `/opt/*_INTRO`) for acquiring a compute node before running `make` and `ctest`.
     ```
@@ -92,9 +89,9 @@
 
     **_Note: please respect multi-tenant systems and ensure X does not oversubscribe the system._**
 
-12. Verify that the test is failing the same way as reported via CDash.
+11. Verify that the test is failing the same way as reported via CDash.
 
 ### Update the Trilinos source code
-13. Update the Trilinos source code and repeat step 10 (or step 9 if you're encountering a configuration failure) until you're satisfied with the results.
-14. Commit your changes and push them to `<BRANCH>` so the AutoTester can confirm that you have fixed the pull request build.
+12. Update the Trilinos source code and repeat step 10 (or step 9 if you're encountering a configuration failure) until you're satisfied with the results.
+13. Commit your changes and push them to `<BRANCH>` so the AutoTester can confirm that you have fixed the pull request build.
 
