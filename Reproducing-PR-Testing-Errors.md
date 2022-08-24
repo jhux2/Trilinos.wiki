@@ -69,7 +69,7 @@
    ```
    where `<BUILD_NAME>` is the build name from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface.
 
-   *Important*: If you're encountering a configuration failure, please go to step 11 below.
+   *Important*: If you're encountering a configuration failure, please go to step 12 below.
 
 9. Enable the correct Trilinos packages:
    ```
@@ -91,6 +91,6 @@
 11. Verify that the test is failing the same way as reported via CDash.
 
 ### Update the Trilinos source code
-12. Update the Trilinos source code and repeat step 10 (or step 9 if you're encountering a configuration failure) until you're satisfied with the results.
+12. Update the Trilinos source code and repeat step 9 (or step 8 if you're encountering a configuration failure) until you're satisfied with the results.
 13. Commit your changes and push them to `<BRANCH>` so the AutoTester can confirm that you have fixed the pull request build.
 
