@@ -75,7 +75,7 @@
    rm -rf CMake* && cmake -G Ninja -C packageEnables.cmake -C gen-config.cmake $TRILINOS_SRC
    ```
 
-   *NOTE:* See step 3 above for how to acquire `packageEnables.cmake`
+   *NOTE:* See step 4 above for how to acquire `packageEnables.cmake`
 
 ### Build the binaries and reproduce the test failures
 10. Build and test Trilinos.
