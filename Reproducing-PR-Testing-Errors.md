@@ -5,13 +5,15 @@
 ### Gather the necessary information
 1. Identify the first build which failed by navigating to the most recent CDash link posted by the AutoTester:
    
-![PullRequestComment](./PullRequestComment.png)
+   ![PullRequestComment](./PullRequestComment.png)
 
 2. On CDash, identify the build of interest and navigate to the files uploaded within the build by clicking the tan box:
 
-![PullRequestFiles](./PullRequestFiles.png)
+   ![PullRequestFiles](./PullRequestFiles.png)
 
-*Important*: If you do not have access to CDash, please ask someone with access to gather the information you need.
+   In particular, later on you'll need `packageEnables.cmake`.
+
+   *Important*: If you do not have access to CDash, please ask someone with access to gather the information you need.
 
 ### Set up the build environment
 
