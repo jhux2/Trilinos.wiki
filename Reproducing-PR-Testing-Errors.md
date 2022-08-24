@@ -19,9 +19,8 @@
 
 ### Set up the build environment
 
-`$TRILINOS_BUILD` denotes the *absolute* path to your local Trilinos build directory.
+  For the remaining steps, `$TRILINOS_BUILD` denotes the *absolute* path to your local Trilinos build directory, and `$TRILINOS_SRC` denotes the *absolute* path to your local Trilinos source directory.
 
-`$TRILINOS_SRC` denotes the *absolute* path to your local Trilinos source directory.
 
 4. `mkdir $TRILINOS_BUILD`
 5. Copy `packageEnables.cmake` from Step 3 to `$TRILINOS_BUILD`.
