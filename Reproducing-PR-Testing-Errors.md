@@ -41,22 +41,22 @@
 7. Fetch GenConfig and ini files.
 
    *Important*: Ensure your SSH public key is added to gitlab-ex.sandia.gov and cee-gitlab.sandia.gov before running `get_dependencies.sh`.
-   ```
-   cd $TRILINOS_SRC
-   ```
 
    - To test on an SRN machine:
      ```
+     cd $TRILINOS_SRC
      ./packages/framework/get_dependencies.sh --srn
      ```
 
    - To test on an SON machine:
      ```
+     cd $TRILINOS_SRC
      ./packages/framework/get_dependencies.sh --son
      ```
 
    - To use public ini files in `$TRILINOS_SRC/packages/framework/ini-files`:
      ```
+     cd $TRILINOS_SRC
      ./packages/framework/get_dependencies.sh
      ```
 
