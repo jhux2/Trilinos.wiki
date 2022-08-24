@@ -4,6 +4,8 @@ Before getting started using git with Trilinos (or any other project that uses g
 
 **1) Set up minimal Git settings for your account**, including “user.name,” “user.email,” “color.ui,” “push.default,” and “rerere.enabled”:
 
+_Note that if you are working on multiple projects with different Git settings, you can omit the `--global` flag from the following commands to keep them local to Trilinos_
+
 ```
 git config --global user.name "First M. Last"
 git config --global user.email "youremail@someurl.com"
