@@ -14,11 +14,12 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[Software Quality Plan](Software-Quality-Plan)<BR/>
 &nbsp;&nbsp;&nbsp;&nbsp;[Proposing a New Package](Adding-a-New-Package)<BR/>
 [Tools](TOOLS)  
-&nbsp;&nbsp;&nbsp;&nbsp;[git](Tools--%7C-Git)  
 &nbsp;&nbsp;&nbsp;&nbsp;[CMake](Tools-%7C--CMake)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Doxygen](Tools-%7C-Doxygen)  
-&nbsp;&nbsp;&nbsp;&nbsp;[Mail lists](Tools-%7C-Mail-Lists)  
+&nbsp;&nbsp;&nbsp;&nbsp;[git](Tools--%7C-Git)  
 &nbsp;&nbsp;&nbsp;&nbsp;[GitHub Notifications](GitHub-Notifications)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Jenkins](Jenkins)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Mail lists](Tools-%7C-Mail-Lists)  
 [Version Control](VC-(VERSION-CONTROL))  
 &nbsp;&nbsp;&nbsp;&nbsp;[Initial git setup](VC-%7C-Initial-Git-Setup)  
 &nbsp;&nbsp;&nbsp;&nbsp;['feature'/'develop'/'master'](VC-%7C-'develop'-'master'-workflow) ([cheatsheet](VC-|-'develop'-'master'-workfow-cheat-sheet))  
