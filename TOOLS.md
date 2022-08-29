@@ -16,7 +16,7 @@
 
 + [Trilinos Test Harness](Testing) - Test results Dashboard and test categories
 
-+ [Jenkins] - Automated CI/CD and testing server
++ [Jenkins](https://www.jenkins.io/) - Automated CI/CD and testing server
 
 ### Issue and Bug Tracking
 
