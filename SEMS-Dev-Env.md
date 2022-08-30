@@ -34,6 +34,7 @@ $ cmake \
   -DTPL_ENABLE_MPI=ON \
   -DTrilinos_ENABLE_<PKG0>=ON \
   -DTrilinos_ENABLE_<PKG1>=ON \
+  -DTrilinos_ENABLE_TESTS=ON \
   $TRILNOS_DIR
 $ make -j10
 $ ctest -j10
