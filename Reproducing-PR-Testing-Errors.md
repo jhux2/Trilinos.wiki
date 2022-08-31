@@ -7,7 +7,15 @@
    
    ![PullRequestComment](./PullRequestComment.png)
 
-2. On CDash, identify the build of interest and navigate to the files uploaded within the build by clicking the tan box:
+2. Record the build name, either from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface or from the pull down menu in the failing PR:
+
+   
+    <img width="1005" alt="how-to-find-build-name" src="https://user-images.githubusercontent.com/12970120/187792640-e78d6c07-c48f-4571-829f-9366b45d15d1.png">
+
+    This will be needed in step 8 below.
+
+
+3. On CDash, identify the build of interest and navigate to the files uploaded within the build by clicking the tan box:
 
    ![PullRequestFiles](./PullRequestFiles.png)
 
@@ -20,11 +28,11 @@
   For the remaining steps, `$TRILINOS_BUILD` denotes the *absolute* path to your local Trilinos build directory, and `$TRILINOS_SRC` denotes the *absolute* path to your local Trilinos source directory.
   **git 2.29.0 or later is required**.
 
-3. `mkdir $TRILINOS_BUILD`
+4. `mkdir $TRILINOS_BUILD`
 
-4. Download `packageEnables.cmake` (identified in step 2) to $TRILINOS_BUILD
+5. Download `packageEnables.cmake` (identified in step 2) to $TRILINOS_BUILD
 
-5. Checkout the correct commit of Trilinos:
+6. Checkout the correct commit of Trilinos:
    ```
    cd $TRILINOS_SRC
    git checkout --track origin/<BRANCH>
@@ -34,7 +42,7 @@
    where `<BRANCH>` is the source branch of your GitHub PR.
 
 
-6. Fetch GenConfig and ini files.
+7. Fetch GenConfig and ini files.
 
    *Important*: Ensure your SSH public key is added to gitlab-ex.sandia.gov and cee-gitlab.sandia.gov before running `get_dependencies.sh`.
 
@@ -56,16 +64,16 @@
      ./packages/framework/get_dependencies.sh
      ```
 
-7. Setup the environment and configuration:
+8. Setup the environment and configuration:
    ```
    cd $TRILINOS_BUILD
    source $TRILINOS_SRC/packages/framework/GenConfig/gen-config.sh --cmake-fragment gen-config.cmake <BUILD_NAME> $TRILINOS_SRC
    ```
-   where `<BUILD_NAME>` is the build name from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface.
+   where `<BUILD_NAME>` is the build name from Step 2 above.
 
-   *Important*: If you're encountering a configuration failure, please go to step 11 below.
+   *Important*: If you're encountering a configuration failure, please go to step 12 below.
 
-8. Enable the correct Trilinos packages:
+9. Enable the correct Trilinos packages:
    ```
    cd $TRILINOS_BUILD
    rm -rf CMake* && cmake -G Ninja -C packageEnables.cmake -C gen-config.cmake $TRILINOS_SRC
@@ -74,17 +82,17 @@
    *NOTE:* See step 4 above for how to acquire `packageEnables.cmake`
 
 ### Build the binaries and reproduce the test failures
-9. Build and test Trilinos.
+10. Build and test Trilinos.
 
-   ```
-   ninja -j <X>
-   ctest -R <TEST_NAME>
-   ```
-   where `<X>` is the number of threads and `<TEST_NAME>` is a regular expression capturing the tests you're interested in reproducing. 
+    ```
+    ninja -j <X>
+    ctest -R <TEST_NAME>
+    ```
+    where `<X>` is the number of threads and `<TEST_NAME>` is a regular expression capturing the tests you're interested in reproducing. 
 
-10. Verify that the test is failing the same way as reported via CDash.
+11. Verify that the test is failing the same way as reported via CDash.
 
 ### Update the Trilinos source code
-11. Update the Trilinos source code and repeat step 8 (or step 7 if you're encountering a configuration failure) until you're satisfied with the results.
-12. Commit your changes and push them to `<BRANCH>` so the AutoTester can confirm that you have fixed the pull request build.
+12. Update the Trilinos source code and repeat step 9 (or step 8 if you're encountering a configuration failure) until you're satisfied with the results.
+13. Commit your changes and push them to `<BRANCH>` so the AutoTester can confirm that you have fixed the pull request build.
 
