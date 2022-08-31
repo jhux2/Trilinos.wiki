@@ -3,19 +3,21 @@
 ## Steps to reproduce a `Trilinos_PR_*` Pull Request Build
 
 ### Gather the necessary information
-1. Identify the first build which failed by navigating to the most recent CDash link posted by the AutoTester:
-   
-    <img width="750" alt="PullRequestComment" src="https://user-images.githubusercontent.com/12970120/187793880-41fcaf39-9637-4844-bd46-5659307cfd17.png">
 
-2. Record the build name, either from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface or from the pull down menu in the failing PR:
+
+1. Record the failing build name, either from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface or from the pull down menu in the failing PR:
 
    
     <img width="750" alt="how-to-find-build-name" src="https://user-images.githubusercontent.com/12970120/187792640-e78d6c07-c48f-4571-829f-9366b45d15d1.png">
 
     This will be needed in step 8 below.
 
+2. Navigate to the most recent CDash link posted by the AutoTester:
+   
+    <img width="750" alt="PullRequestComment" src="https://user-images.githubusercontent.com/12970120/187793880-41fcaf39-9637-4844-bd46-5659307cfd17.png">
 
-3. On CDash, identify the build of interest and navigate to the files uploaded within the build by clicking the tan box:
+
+3. On CDash, find the build identified in Step 1 and navigate to the files uploaded within the build by clicking the tan box:
 
    ![PullRequestFiles](./PullRequestFiles.png)
 
