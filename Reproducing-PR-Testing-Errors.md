@@ -5,8 +5,7 @@
 ### Gather the necessary information
 1. Identify the first build which failed by navigating to the most recent CDash link posted by the AutoTester:
    
-   ![PullRequestComment](https://user-images.githubusercontent.com/12970120/187793880-41fcaf39-9637-4844-bd46-5659307cfd17.png)
-
+    <img width="750" alt="PullRequestComment" src="https://user-images.githubusercontent.com/12970120/187793880-41fcaf39-9637-4844-bd46-5659307cfd17.png">
 
 2. Record the build name, either from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface or from the pull down menu in the failing PR:
 
