@@ -10,7 +10,7 @@
 2. Record the build name, either from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface or from the pull down menu in the failing PR:
 
    
-    <img width="1005" alt="how-to-find-build-name" src="https://user-images.githubusercontent.com/12970120/187792640-e78d6c07-c48f-4571-829f-9366b45d15d1.png">
+    <img width="750" alt="how-to-find-build-name" src="https://user-images.githubusercontent.com/12970120/187792640-e78d6c07-c48f-4571-829f-9366b45d15d1.png">
 
     This will be needed in step 8 below.
 
