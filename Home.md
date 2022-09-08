@@ -7,7 +7,7 @@ If you're a user, a good place to start is the Trilinos [README](https://github.
 **WARNING:** If you don't seem to be getting all of your notification emails from GitHub for updated Issues, etc., then have a look at the [GitHub Notification](GitHub-Notifications) page to see what you can do about that.
 
 ## Recent Infrastructure Events:
-
+<!-- start -->
 
 # Trilinos Status Table
 |   Date    |    PR Status     |                                                               Number of PRs Merged                                                                |                                                                        Number of Failed PRs                                                                         |                                                                     Number of PRs Waiting for Build & Test                                                                     |Total Numbr of Open PRs|    MM Status     |                                                        Number of Successful Master Merges                                                        |                                                                                                                   Jira Ticket #                                                                                                                    |
@@ -21,6 +21,7 @@ If you're a user, a good place to start is the Trilinos [README](https://github.
 |23 Aug 2022|:warning:         |[1](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+merged%3A2022-08-22T12%3A00%3A00-07%3A00..2022-08-23T12%3A00%3A00-07%3A00+base%3Adevelop) |[0](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+updated%3A2022-08-22T12%3A00%3A00-07%3A00..2022-08-23T12%3A00%3A00-07%3A00+base%3Adevelop+status%3Afailure) |[1](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Aopen+updated%3A2022-08-22T12%3A00%3A00-07%3A00..2022-08-23T12%3A00%3A00-07%3A00+base%3Adevelop+status%3Apending+) |                     64|:white_check_mark:|[0](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+merged%3A2022-08-22T12%3A00%3A00-07%3A00..2022-08-23T12%3A00%3A00-07%3A00+base%3Amaster+)|[TRILFRAME-423](https://sems-atlassian-son.sandia.gov/jira/browse/TRILFRAME-423)             
 
 1/26/22 - Autotester is experiencing problems. One machine is partially down and not providing sufficient capacity.
+<!-- end -->
 
 ## Related sites for Trilinos:
 
