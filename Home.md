@@ -10,7 +10,7 @@ If you're a user, a good place to start is the Trilinos [README](https://github.
 
 # Trilinos Status Table
 
-*NOTE* - The metrics in the table below are a snapshot of the Pull Request's in the given state (See Column heading) as of noon on the date noted in the associated row. 
+*NOTE* - The metrics in the table below are a snapshot of the Pull Requests state as of 12:00pm (noon) for each row.  Links provide the current state of that search, which may differ from the 12:00pm (noon) search. 
 
 
 |   Date   |    PR Status     |                                                               Number of PRs Merged                                                               |                                                                        Number of Failed PRs                                                                         |                                                                    Number of PRs Waiting for Build & Test                                                                     |Total Numbr of Open PRs|    MM Status     |                                                        Number of Successful Master Merges                                                        |                                 Jira Ticket #                                  |
