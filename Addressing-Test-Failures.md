@@ -15,12 +15,12 @@ Once the Trilinos GitHub issue has been created, the test failures can be addres
 1. Verify that the tests are properly disabled with a local configure on the targeted builds and machines (see [Reproducing PR Testing Errors](https://github.com/trilinos/Trilinos/wiki/Reproducing-PR-Testing-Errors)).
 1. [Create a Trilinos GitHub PR](https://github.com/trilinos/Trilinos/wiki/Submitting-a-Trilinos-Pull-Request) referencing the Trilinos GitHub Issue ID) for the new commits and get PR reviewed and merged (e.g. e.g. [PR #10871](https://github.com/trilinos/Trilinos/pull/10871)).
 1. Add a comment to the associated Trilinos GitHub issue about the test(s) being disabled and reference the Trilinos GitHub PR ID that disables the tests (e.g. commit [6e315322af](https://github.com/trilinos/Trilinos/pull/10871/commits/6e315322afc121092fe14062c34f9c28fa5c9a7c) from [PR #10871](https://github.com/trilinos/Trilinos/pull/10871)).
-1. After the PR disabling the test(s) has been merged, add the GitHub label "Disabled Tests" to the associated Trilinos GitHub Issue.
+1. After the PR disabling the test(s) has been merged, add the GitHub label `Disabled Tests` to the associated Trilinos GitHub Issue.
 1. Do **NOT** close the issue!
 1. Someone offline reproduces and fixes the failing test(s) by configuring the impacted PR builds with `-D<FullTestName>_DISABLE=OFF`.
 1. One or more PRs are created to fix the failing test(s)
 1. After the test(s) are fixed, create a PR to remove cache var `<FullTestName>_DISABLE=ON` so the test will run again in PR builds
-1. Remove the "Disabled Tests" label from the GitHub Issue
+1. Remove the `Disabled Tests` label from the GitHub Issue
 1. Verify over a long enough time that that the test is passing in future PR builds
 1. Close the PR Issue
 1. Examples:  [Trilinos GitHub #2410](https://github.com/trilinos/Trilinos/issues/2410), [Trilinos GitHub #10847](https://github.com/trilinos/Trilinos/issues/10847)
