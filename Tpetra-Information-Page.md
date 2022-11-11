@@ -12,10 +12,10 @@
 ## Performance
 * [Tpetra vs Epetra](https://github.com/trilinos/Trilinos/wiki/Tpetra-vs-Epetra)
 * Tpetra performance testing  
-** [Vortex](https://jenkins-son.sandia.gov/view/Trilinos/job/Trilinos-atdm-ats2-cuda-perf-mirror/performanceReports/)
-** [Vortex CUDA_LAUNCH_BLOCKING=0](https://jenkins-son.sandia.gov/view/Trilinos/job/Trilinos-atdm-ats2-cuda-no-launch-blocking-perf-mirror/performanceReports/)
-** [Vanguard](https://jenkins-son.sandia.gov/view/Trilinos/job/Trilinos-atdm-van1-tx2-serial-perf-mirror/performanceReports/?path=root&page=1)
-** [Eclipse](https://jenkins-son.sandia.gov/view/Trilinos/job/Trilinos-atdm-cts1-serial-perf-mirror/performanceReports/)
+  - [Vortex](https://jenkins-son.sandia.gov/view/Trilinos/job/Trilinos-atdm-ats2-cuda-perf-mirror/performanceReports/)
+  - [Vortex CUDA_LAUNCH_BLOCKING=0](https://jenkins-son.sandia.gov/view/Trilinos/job/Trilinos-atdm-ats2-cuda-no-launch-blocking-perf-mirror/performanceReports/)
+  - [Vanguard](https://jenkins-son.sandia.gov/view/Trilinos/job/Trilinos-atdm-van1-tx2-serial-perf-mirror/performanceReports/?path=root&page=1)
+  - [Eclipse](https://jenkins-son.sandia.gov/view/Trilinos/job/Trilinos-atdm-cts1-serial-perf-mirror/performanceReports/)
 
 ## Tpetra Development Plans
 [FY18](Tpetra-FY18-Plan)
