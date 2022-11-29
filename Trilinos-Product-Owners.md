@@ -36,22 +36,23 @@ Here is a list of Trilinos packages and relevant product owners. Please use this
   - piro @ikalash
   - pliris
   - rol @dridzal
-  - rtop
-  - rythmos
+  - rtop @bartlettroscoe
+  - rythmos @ccober6
   - sacado @etphipp 
-  - seacas
-  - shards
-  - shylu
-  - stk
+  - seacas @gsjaardema
+  - shards @mrperego
+  - shylu @srajama1
+  - stk @alanw0
   - stokhos @etphipp
-  - stratimikos
+  - stratimikos @jhux2
   - teko @cgcgcg
-  - tempus
-  - teuchos 
-  - thyra
+  - tempus @rppawlo
+  - teuchos @bartlettroscoe
+  - thyra @bartlettroscoe
   - tpetra @csiefer2
+  - tribits @bartlettroscoe
   - trilinoscouplings
   - triutils
   - xpetra @jhux2
-  - zoltan 
-  - zoltan2
+  - zoltan @srajama1
+  - zoltan2 @srajama1
