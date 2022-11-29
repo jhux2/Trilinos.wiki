@@ -16,8 +16,8 @@ Here is a list of Trilinos packages and relevant product owners. Please use this
   - galeri @jhux2
   - ifpack @jhux2
   - ifpack2 @jhux2
-  - intrepid @mrperego
-  - intrepid2 @mrperego
+  - intrepid @mperego
+  - intrepid2 @mperego
   - isorropia @egboman
   - kokkos-kernels (see https://github.com/kokkos/kokkos-kernels)
   - kokkos (see https://github.com/kokkos/kokkos/)
@@ -40,7 +40,7 @@ Here is a list of Trilinos packages and relevant product owners. Please use this
   - rythmos @ccober6
   - sacado @etphipp 
   - seacas @gsjaardema
-  - shards @mrperego
+  - shards @mperego
   - shylu @srajama1
   - stk @alanw0
   - stokhos @etphipp
