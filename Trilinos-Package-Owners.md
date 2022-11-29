@@ -14,17 +14,17 @@ Here is a list of Trilinos packages and relevant product owners. Please use this
   - fei @alanw0
   - framework @jwillenbring
   - galeri @jhux2
-  - ifpack @jhux2
-  - ifpack2 @jhux2
+  - ifpack @srajama1
+  - ifpack2 @jhux2 @csiefer2
   - intrepid @mperego
   - intrepid2 @mperego
   - isorropia @egboman
   - kokkos-kernels (see https://github.com/kokkos/kokkos-kernels)
   - kokkos (see https://github.com/kokkos/kokkos/)
   - komplex
-  - krino
-  - minitensor
-  - ml @jhux2
+  - krino @drnobleabq
+  - minitensor @lxmota
+  - ml @jhux2 @rstumin
   - moertel
   - muelu @jhux2
   - nox @rppawlo
@@ -32,9 +32,9 @@ Here is a list of Trilinos packages and relevant product owners. Please use this
   - panzer @rppawlo
   - percept @rppawlo
   - phalanx @rppawlo
-  - pike
+  - pike @rppawlo
   - piro @ikalash
-  - pliris
+  - pliris@jdkotul
   - rol @dridzal
   - rtop @bartlettroscoe
   - rythmos @ccober6
