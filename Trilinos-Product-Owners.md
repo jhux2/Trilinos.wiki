@@ -1,0 +1,60 @@
+Here is a list of Trilinos packages and relevant product owners. Please use this list as a reference for points of contact when opening issues, as Github does not allow external users to notify internal teams:
+  - PyTrilinos
+  - TriKota
+  - TrilinosInstallTests
+  - adelus
+  - amesos
+  - amesos2
+  - anasazi
+  - aztecoo
+  - belos
+  - common
+  - compadre @kuberry
+  - domi
+  - epetra
+  - epetraext
+  - fei
+  - framework
+  - galeri
+  - ifpack
+  - ifpack2
+  - intrepid @mrperego
+  - intrepid2 @mrperego
+  - isorropia
+  - kokkos-kernels (see https://github.com/kokkos/kokkos-kernels)
+  - kokkos (see https://github.com/kokkos/kokkos/)
+  - komplex
+  - krino
+  - minitensor
+  - ml
+  - moertel
+  - muelu @jhux2
+  - new_package
+  - nox
+  - pamgen
+  - panzer
+  - percept
+  - phalanx
+  - pike
+  - piro
+  - pliris
+  - rol
+  - rtop
+  - rythmos
+  - sacado
+  - seacas
+  - shards
+  - shylu
+  - stk
+  - stokhos
+  - stratimikos
+  - teko
+  - tempus
+  - teuchos
+  - thyra
+  - tpetra
+  - trilinoscouplings
+  - triutils
+  - xpetra @jhux2
+  - zoltan
+  - zoltan2
