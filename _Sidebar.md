@@ -1,6 +1,7 @@
 <!-- NOTE: This sidebar is using two spaces after each line to force a newline.  Then we use four HTML spaces to indent.  This allows us to avoid using list bullets which take up valuable horizontal space.  The end result is a very compact sidebar. -->
 
 [Trilinos Developer Home](https://github.com/trilinos/Trilinos/wiki)  
+[Trilinos Package Owners](https://github.com/trilinos/Trilinos/wiki/Trilinos-Package-Owners)  
 [Policies](POLICIES)  
 &nbsp;&nbsp;&nbsp;&nbsp;[New Developers](New-Trilinos-Developers)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Trilinos PR/CR](Committing-Changes-to-the-Trilinos-Repository)  
