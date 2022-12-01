@@ -24,7 +24,7 @@ Here is a list of Trilinos packages and relevant product owners. Please use this
   - komplex
   - krino @drnobleabq
   - minitensor @lxmota
-  - ml @jhux2 @rstumin
+  - ml @rstumin @jhux2
   - moertel
   - muelu @jhux2
   - nox @rppawlo
