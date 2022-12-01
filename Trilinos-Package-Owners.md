@@ -34,7 +34,7 @@ Here is a list of Trilinos packages and relevant product owners. Please use this
   - phalanx @rppawlo
   - pike @rppawlo
   - piro @ikalash
-  - pliris@jdkotul
+  - pliris @jdkotul
   - rol @dridzal
   - rtop @bartlettroscoe
   - rythmos @ccober6
@@ -46,7 +46,7 @@ Here is a list of Trilinos packages and relevant product owners. Please use this
   - stokhos @etphipp
   - stratimikos @jhux2
   - teko @cgcgcg
-  - tempus @rppawlo
+  - tempus @ccober6
   - teuchos @bartlettroscoe
   - thyra @bartlettroscoe
   - tpetra @csiefer2
@@ -54,5 +54,5 @@ Here is a list of Trilinos packages and relevant product owners. Please use this
   - trilinoscouplings
   - triutils
   - xpetra @jhux2
-  - zoltan @srajama1
-  - zoltan2 @srajama1
+  - zoltan @egboman
+  - zoltan2 @egboman
