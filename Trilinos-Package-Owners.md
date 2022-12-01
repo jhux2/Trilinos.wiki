@@ -9,10 +9,10 @@ Here is a list of Trilinos packages and relevant product owners. Please use this
   - belos @srajama1
   - compadre @kuberry
   - domi
-  - epetra @jwillenbring
-  - epetraext
+  - epetra @ccober6
+  - epetraext @ccober6
   - fei @alanw0
-  - framework @jwillenbring
+  - framework @sebrowne
   - galeri @jhux2
   - ifpack @srajama1
   - ifpack2 @jhux2 @csiefer2
@@ -51,7 +51,7 @@ Here is a list of Trilinos packages and relevant product owners. Please use this
   - thyra @bartlettroscoe
   - tpetra @csiefer2
   - tribits @bartlettroscoe
-  - trilinoscouplings
+  - trilinoscouplings @csiefer2 @jhux2 
   - triutils
   - xpetra @jhux2
   - zoltan @egboman
