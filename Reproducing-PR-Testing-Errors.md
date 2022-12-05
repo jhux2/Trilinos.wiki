@@ -58,7 +58,11 @@
      ./packages/framework/get_dependencies.sh
      ```
 
-7. Setup the environment and configuration:
+7. Pull in the SEMS V2 modules.
+
+   [See the JIRA docs for how to do this.](https://sems-atlassian-son.sandia.gov/confluence/display/trilinos/Non-public+Reproducing-PR-Testing-Errors+Documentation)
+
+8. Setup the environment and configuration:
    ```
    cd $TRILINOS_BUILD
    source $TRILINOS_SRC/packages/framework/GenConfig/gen-config.sh --cmake-fragment gen-config.cmake <BUILD_NAME> $TRILINOS_SRC
@@ -70,7 +74,7 @@
 
    *Important*: If you're encountering a configuration failure, please go to step 11 below.
 
-8. Enable the correct Trilinos packages:
+9. Enable the correct Trilinos packages:
    ```
    cd $TRILINOS_BUILD
    rm -rf CMake* && cmake -G Ninja -C packageEnables.cmake -C gen-config.cmake $TRILINOS_SRC
@@ -79,7 +83,7 @@
    *NOTE:* See step 4 above for how to acquire `packageEnables.cmake`
 
 ### Build the binaries and reproduce the test failures
-9. Build and test Trilinos.
+10. Build and test Trilinos.
 
    ```
    ninja -j <X>
@@ -87,9 +91,9 @@
    ```
    where `<X>` is the number of threads and `<TEST_NAME>` is a regular expression capturing the tests you're interested in reproducing. 
 
-10. Verify that the test is failing the same way as reported via CDash.
+11. Verify that the test is failing the same way as reported via CDash.
 
 ### Update the Trilinos source code
-11. Update the Trilinos source code and repeat step 8 (or step 7 if you're encountering a configuration failure) until you're satisfied with the results.
-12. Commit your changes and push them to `<BRANCH>` so the AutoTester can confirm that you have fixed the pull request build.
+12. Update the Trilinos source code and repeat step 8 (or step 7 if you're encountering a configuration failure) until you're satisfied with the results.
+13. Commit your changes and push them to `<BRANCH>` so the AutoTester can confirm that you have fixed the pull request build.
 
