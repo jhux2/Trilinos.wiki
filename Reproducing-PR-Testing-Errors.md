@@ -59,6 +59,9 @@
      ```
 
 7. Pull in the SEMS V2 modules.
+   ```
+      source /projects/sems/modulefiles/utils/sems-modules-init.sh
+   ```
 
    [See the JIRA docs for how to do this.](https://sems-atlassian-son.sandia.gov/confluence/display/trilinos/Non-public+Reproducing-PR-Testing-Errors+Documentation)
 
