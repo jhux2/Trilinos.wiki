@@ -75,7 +75,7 @@
    
     <img width="750" alt="how-to-find-build-name" src="https://user-images.githubusercontent.com/12970120/187792640-e78d6c07-c48f-4571-829f-9366b45d15d1.png">
 
-   *Important*: If you're encountering a configuration failure, please go to step 11 below.
+   *Important*: If you're encountering a configuration failure, please go to step 12 below.
 
 9. Enable the correct Trilinos packages:
    ```
