@@ -44,7 +44,7 @@ Create a personal fork of Trilinos on GitHub. Go to [the Trilinos repository pag
 </p>
 </details>
 
-<summary>5. Make, commit, and test changes to new branch</summary>
+<details><summary>5. Make, commit, and test changes to new branch</summary></details>
 
 <details><summary>6. Bring in the most recent changes from develop</summary>
 
@@ -64,7 +64,7 @@ or
 </p>
 </details>
 
-<summary>7. Test with most recent changes from develop</summary>
+<details><summary>7. Test with most recent changes from develop</summary></details>
 
 <details><summary>8. Push branch to GitHub fork</summary>
 
