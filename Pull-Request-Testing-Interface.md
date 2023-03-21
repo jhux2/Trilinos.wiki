@@ -12,7 +12,9 @@ or
 
 There is also a ***pre-merge inspection***. This inspection can only be satisfied through a member of the Trilinos GitHub organization approving the pull request (with no other members requesting changes), or through special exception.
 
-The AutoTester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations and implements the ***Pull Request AutoTester*** inspection. The current set of builds performed on each pull request includes:
+The AutoTester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations and implements the ***Pull Request AutoTester*** inspection.
+
+# Pull Request (xBranchName -> develop) Tested Configurations
 
 | PR Build | Build Name | CDash Results | C++ Standard |
 | :------- | :--------- | :-----------: | :----------- |
@@ -23,6 +25,8 @@ The AutoTester schedules Jenkins jobs to confirm the submitted code will configu
 | Python 3 | `rhel7_sems-gnu-7.2.0-anaconda3-serial_debug_shared_no-kokkos-arch_no-asan_no-complex_no-fpic_no-mpi_no-pt_no-rdc_no-uvm_deprecated-on_pr-framework` | [CDash](https://trilinos-cdash.sandia.gov/index.php?project=Trilinos&display=project&filtercount=2&showfilters=1&filtercombine=and&field1=buildname&compare1=63&value1=rhel7_sems-gnu-7.2.0-anaconda3-serial_debug_shared_no-kokkos-arch_no-asan_no-complex_no-fpic_no-mpi_no-pt_no-rdc_no-uvm_deprecated-on_pr-framework&field2=groupname&compare2=61&value2=Pull%20Request) | N/A |
 | CUDA 11 uvm=off | `rhel7_sems-cuda-11.4.2-sems-gnu-10.1.0-sems-openmpi-4.0.5_release_static_Volta70_no-asan_complex_no-fpic_mpi_pt_no-rdc_no-uvm_deprecated-on_no-package-enables` | [CDash](https://trilinos-cdash.sandia.gov/index.php?project=Trilinos&display=project&filtercount=2&showfilters=1&filtercombine=and&field1=buildname&compare1=63&value1=rhel7_sems-cuda-11.4.2-sems-gnu-10.1.0-sems-openmpi-4.0.5_release_static_Volta70_no-asan_complex_no-fpic_mpi_pt_no-rdc_no-uvm_deprecated-on_no-package-enables&field2=groupname&compare2=61&value2=Pull%20Request) | C++17 |
 | Intel 2021.3.0 (classic) | `rhel7_sems-intel-2021.3-sems-openmpi-4.0.5_release-debug_shared_no-kokkos-arch_no-asan_no-complex_fpic_mpi_no-pt_no-rdc_no-uvm_deprecated-on_no-package-enables` | [CDash](https://trilinos-cdash.sandia.gov/index.php?project=Trilinos&display=project&filtercount=2&showfilters=1&filtercombine=and&field1=buildname&compare1=63&value1=rhel7_sems-intel-2021.3-sems-openmpi-4.0.5_release-debug_shared_no-kokkos-arch_no-asan_no-complex_fpic_mpi_no-pt_no-rdc_no-uvm_deprecated-on_no-package-enables&field2=groupname&compare2=61&value2=Pull%20Request) | C++17 |
+
+# Master Merge (develop -> master) Tested Configurations
 
 | Dev2Master Build | Build Name | CDash Results | C++ Standard |
 | :------- | :--------- | :-----------: | :----------- |
