@@ -14,7 +14,7 @@ There is also a ***pre-merge inspection***. This inspection can only be satisfie
 
 The AutoTester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations and implements the ***Pull Request AutoTester*** inspection.
 
-# Pull Request (xBranchName -> develop) Tested Configurations
+# Pull Request (${myBranch} -> develop) Tested Configurations
 
 | PR Build | Build Name | CDash Results | C++ Standard |
 | :------- | :--------- | :-----------: | :----------- |
