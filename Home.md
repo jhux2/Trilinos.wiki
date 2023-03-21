@@ -40,6 +40,9 @@ Welcome to the Trilinos Developer Website!
 [Trilinos Developers Site](https://github.com/trilinos/Trilinos/wiki)
 * Site for information that Trilinos developers need to know.
 
+[Current dashboard results](https://trilinos-cdash.sandia.gov/index.php?project=Trilinos)
+* Nightly test results (access from outside of Sandia may be limited)
+
 ## Related Sandia sites for Trilinos (access limited to Sandia staff):
 
 [Sandia Trilinos Help Desk](https://trilinos-help.sandia.gov)
