@@ -97,6 +97,6 @@
 11. Verify that the test is failing the same way as reported via CDash.
 
 ### Update the Trilinos source code
-12. Update the Trilinos source code and repeat step 8 (or step 7 if you're encountering a configuration failure) until you're satisfied with the results.
+12. Update the Trilinos source code and repeat step 9 (or step 8 if you're encountering a configuration failure) until you're satisfied with the results.
 13. Commit your changes and push them to `<BRANCH>` so the AutoTester can confirm that you have fixed the pull request build.
 
