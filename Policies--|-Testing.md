@@ -151,13 +151,24 @@ Note that coverage results are reported to a separate dashboard. Developers requ
 
 <a name="memory_testing"/>
 
-**Memory Testing**: Most Secondary Tested Code [ [Current Memory testing Results](https://testing.sandia.gov/cdash/index.php?project=Trilinos&display=project&filtercount=2&showfilters=1&filtercombine=and&field1=buildname/string&compare1=66&value1=_MEMCHECK&field2=buildstarttime/date&compare2=83&value2=1%20days%20ago&collapse=0)]
+**Valgrind Memory Testing**: Most Secondary Tested Code [ [Current Memory testing Results](https://testing.sandia.gov/cdash/index.php?project=Trilinos&display=project&filtercount=2&showfilters=1&filtercombine=and&field1=buildname/string&compare1=66&value1=_MEMCHECK&field2=buildstarttime/date&compare2=83&value2=1%20days%20ago&collapse=0)]
 
-!!! **NOTE: REGULAR MEMORY/VALGRIND TESTING IS CURRENTLY DISABLED** !!!
+!!! **NOTE: REGULAR VALGRIND TESTING IS CURRENTLY DISABLED** !!!
 
 Every day a subset of Trilinos packages and tests are run through Valgrind and posed to CDash to find some forms of memory issues. Note that the memory checking tests can be quite long which is the reason why only a portion of memory issues are being checked currently.
 
 Currently the test category used for Memory testing is `Trilinos_TEST_CATEGORIES=NIGHTLY` which matches to the `CATEGORIES` options `BASIC` or` NIGHTLY` passed into [`TRIBITS_ADD_TEST()`](https://tribits.org/doc/TribitsDevelopersGuide.html#tribits-add-test) and [`TRIBITS_ADD_ADVANCED_TEST()`](https://tribits.org/doc/TribitsDevelopersGuide.html#tribits-add-advanced-test) in the test CMakeLists.txt files.
+
+**Clang Address/Leak Sanitizer Memory Testing**: Most Secondary Tested Code [ [Current Memory testing Results](https://trilinos-cdash.sandia.gov/index.php?project=Trilinos#!#DynamicAnalysis)]
+
+Every day a subset of Trilinos packages and tests are run through Clang AddressSanitizer and posed to CDash to find some forms of memory issues.
+
+Currently all tests are run in for this testing. There are suppressions available at packages/framework/asan_assets/lsan.supp. This helps to suppress leak notifications for things like MPI over which Trilinos have no control. In addition, one needs to set LD_PRELOAD to contain the file packages/framework/asan_assets/dummy_dlclose.so (see https://github.com/google/sanitizers/issues/89).
+
+The current way to reproduce Clang ASan errors is to use the correct GenConfig build name containing 'asan' (see the nightly dashboard).  Once the build is complete, run the tests as follows:
+`export LSAN_OPTIONS=suppressions=${PATH_TO_YOUR_TRILINOS_SOURCE_CODE}/packages/framework/asan_assets/lsan.supp`
+`LD_PRELOAD=${PATH_TO_YOUR_TRILINOS_SOURCE_CODE}/packages/framework/asan_assets/dummy_dlclose.so ctest`
+The reason for using this syntax is to ensure that LD_PRELOAD is only set as a part of the ctest process, since it is likely that setting this particular variable in this way is undesirable for other processes that you will run in the same shell.  The LSAN_OPTIONS one is much safer, and can thus be set in a persistent manner.  Also note that the supplied 'dummy_dlclose.so' was built for x86_64 architecture, and will likely not work on others (e.g. aarch64, ppc64le).
 
 <a name="scalability_testing"/>
 
