@@ -59,13 +59,13 @@ These different categories of testing are described in more detail below.
 
 <a name="pull_request_testing"/>
 
-**Pull-request testing**: All packages [[Pull Request Builds](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercount=3&showfilters=1&filtercombine=and&field1=groupname&compare1=61&value1=Pull%20Request&field2=buildstarttime&compare2=84&value2=now&field3=buildstarttime&compare3=83&value3=4%20weeks%20ago)]
+### Pull-request testing: All packages [[Pull Request Builds](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercount=3&showfilters=1&filtercombine=and&field1=groupname&compare1=61&value1=Pull%20Request&field2=buildstarttime&compare2=84&value2=now&field3=buildstarttime&compare3=83&value3=4%20weeks%20ago)]
 
 When a new pull request is issued to the trilinos/Trilinos repository [Trilinos/pulls](https://github.com/trilinos/Trilinos/pulls/) this system will create jobs on a set of Sandia machines to build and test. The build results for the builds are summarized in the GitHub issue, and are also reported in more detail to CDash in the "Pull Request" group. More detailed information on pull-request testing can be found [here](https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface).
 
 <a name="pre_push_ci_testing"/>
 
-**Deprecated : Pre-push Continuous Integration Testing**: Primary Tested Code [[Checkin test mailing list](https://software.sandia.gov/pipermail/trilinos-checkin-tests/)]
+### Deprecated : Pre-push Continuous Integration Testing: Primary Tested Code [[Checkin test mailing list](https://software.sandia.gov/pipermail/trilinos-checkin-tests/)]
 
 Previously, before every push to the global Trilinos git repository 'develop' branch, the Trilinos [checkin-test-sems.sh](Policies-%7C-Safe-Checkin-Testing) script would be used to test all affected [Primary Tested (PT) Code](http://trac.trilinos.org/wiki/TribitsLifecycleModelOverview#test_categories). The pull request testing system is replacing this functionality as it tests more platorms and can be readily expanded as needed. The purpose for this type of testing is to a) do a basic smoke test to make sure nothing significant has been broken, and b) provide a consistent basis of comparison across all developers to determine if it is safe to push.
 
@@ -77,7 +77,7 @@ The default test category set by the Trilinos checkin-test-sems.sh script is `Tr
 
 <a name="post_push_ci_testing"/>
 
-**Post-push Continuous Integration Testing**: Primary Tested Code [[Continuous Integration Build](https://testing.sandia.gov/cdash/index.php?project=Trilinos&begin=4%20weeks%20ago&end=now&filtercount=2&showfilters=1&filtercombine=and&field1=buildname&compare1=61&value1=Linux-GCC-4.8.4-MPI_RELEASE_DEBUG_SHARED_PT_OPENMP_CI&field2=groupname&compare2=61&value2=Continuous)]
+### Post-push Continuous Integration Testing: Primary Tested Code [[Continuous Integration Build](https://testing.sandia.gov/cdash/index.php?project=Trilinos&begin=4%20weeks%20ago&end=now&filtercount=2&showfilters=1&filtercombine=and&field1=buildname&compare1=61&value1=Linux-GCC-4.8.4-MPI_RELEASE_DEBUG_SHARED_PT_OPENMP_CI&field2=groupname&compare2=61&value2=Continuous)]
 
 A Continuous Integration (CI) server is set up that run the build [Linux-GCC-4.8.4-MPI_RELEASE_DEBUG_SHARED_PT_OPENMP_CI](https://testing.sandia.gov/cdash/index.php?project=Trilinos&begin=4%20weeks%20ago&end=now&filtercount=2&showfilters=1&filtercombine=and&field1=buildname&compare1=61&value1=Linux-GCC-4.8.4-MPI_RELEASE_DEBUG_SHARED_PT_OPENMP_CI&field2=groupname&compare2=61&value2=Continuous) in a continuous loop looking for updates to the global repository and when it finds them, it enables the affected packages and runs the builds and tests.  This build is an exact duplicate of the default build `MPI_RELEASE_DEBUG_SHARED_PT_OPENMP_CI` which is run by the checkin-test-sems.sh script.
 
@@ -87,7 +87,7 @@ The main purposes for having a post-push CI server running in addition to pre-pu
 
 <a name="dev_master_testing"/>
 
-**Dev-Master Testing**: All packages [[Pull Request Builds](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercount=3&showfilters=1&filtercombine=and&field1=groupname&compare1=61&value1=Pull%20Request&field2=buildstarttime&compare2=84&value2=now&field3=buildstarttime&compare3=83&value3=4%20weeks%20ago)]
+### Dev-Master Testing: All packages [[Pull Request Builds](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercount=3&showfilters=1&filtercombine=and&field1=groupname&compare1=61&value1=Pull%20Request&field2=buildstarttime&compare2=84&value2=now&field3=buildstarttime&compare3=83&value3=4%20weeks%20ago)]
 
 The purpose of the dev->master branch testing is to provide additional stability checks beyond pull-request testing for users of the master branch. 
 
@@ -95,7 +95,7 @@ The dev->master testing process creates a temporary branch from the develop bran
 
 <a name="nightly_regression_testing"/>
 
-**Nightly Regression Testing**: Secondary Tested Code [[Nightly Regression Dashboard](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercount=1&showfilters=1&field1=groupname&compare1=61&value1=Nightly)]
+### Nightly Regression Testing: Secondary Tested Code [[Nightly Regression Dashboard](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercount=1&showfilters=1&field1=groupname&compare1=61&value1=Nightly)]
 
 Each night starting at 12 Midnight MST/MDT, a wide range of configurations of Trilinos are tested on a variety of different platforms for [Secondary Tested (PT) Code](http://trac.trilinos.org/wiki/TribitsLifecycleModelOverview#test_categories). MPI and SERIAL are varied along with DEBUG and RELEASE. Different compilers are used. Builds are performed with shared or static libraries.
 
@@ -103,7 +103,7 @@ The test category set for nightly testing is `Trilinos_TEST_CATEGORIES=NIGHTLY` 
 
 <a name="performance_testing"/>
 
-**Performance Testing**: Secondary Tested Code [[Nightly Performance Dashboard](https://testing.sandia.gov/cdash/index.php?project=Trilinos&display=project&filtercount=2&showfilters=1&filtercombine=and&field1=buildname/string&compare1=63&value1=PERF&field2=groupname/string&compare2=61&value2=Nightly)]
+### Performance Testing: Secondary Tested Code [[Nightly Performance Dashboard](https://testing.sandia.gov/cdash/index.php?project=Trilinos&display=project&filtercount=2&showfilters=1&filtercombine=and&field1=buildname/string&compare1=63&value1=PERF&field2=groupname/string&compare2=61&value2=Nightly)]
 
 !!! **NOTE: PERFORMANCE TESTING IS CURRENTLY DISABLED** !!!
 
@@ -113,7 +113,7 @@ The test category set for performance testing is `Trilinos_TEST_CATEGORIES=PERFO
 
 <a name="installation_testing"/>
 
-**Installation Testing**: Primary Tested Code
+### Installation Testing: Primary Tested Code
 
 !!! **NOTE: INSTALLATION TESTING IS CURRENTLY DISABLED** !!!
 
@@ -127,7 +127,7 @@ The first build can be based directly on a git clone, rather than a release-like
 
 <a name="experimental_testing"/>
 
-**Experimental Testing**: Experimental Code [[Experimental Dashboard](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercount=1&showfilters=1&field1=groupname&compare1=61&value1=Experimental)]
+### Experimental Testing: Experimental Code [[Experimental Dashboard](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercount=1&showfilters=1&field1=groupname&compare1=61&value1=Experimental)]
 
 The experimental dashboard contains a host of experimental builds where no emails are sent out for failed builds. Some of these experimental builds are run by cron jobs every night. Regularly scheduled builds that are run as experimental builds usually have some issues that result in several failed package builds or test failures and are not ready for "prime time" yet. The goal is to get these builds to a state where they can be moved over to regular "Nightly" builds where emails will be sent out reporting failures.
 
@@ -137,7 +137,7 @@ By default, the test category set for experimental testing is `Trilinos_TEST_CAT
 
 <a name="coverage_testing"/>
 
-**Coverage Testing**: Secondary Tested Code [[Current coverage results](https://testing.sandia.gov/extended/cdash/index.php?project=Trilinos&display=project&filtercount=2&showfilters=1&filtercombine=and&field1=buildstarttime/date&compare1=83&value1=7%20days%20ago&field2=buildname/string&compare2=66&value2=_COV) (as of last Saturday)]
+### Coverage Testing: Secondary Tested Code [[Current coverage results](https://testing.sandia.gov/extended/cdash/index.php?project=Trilinos&display=project&filtercount=2&showfilters=1&filtercombine=and&field1=buildstarttime/date&compare1=83&value1=7%20days%20ago&field2=buildname/string&compare2=66&value2=_COV) (as of last Saturday)]
 
 !!!**NOTE: REGULAR COVERAGE TESTING IS CURRENTLY DISABLED** !!!
 
@@ -151,7 +151,7 @@ Note that coverage results are reported to a separate dashboard. Developers requ
 
 <a name="memory_testing"/>
 
-**Valgrind Memory Testing**: Most Secondary Tested Code [ [Current Memory testing Results](https://testing.sandia.gov/cdash/index.php?project=Trilinos&display=project&filtercount=2&showfilters=1&filtercombine=and&field1=buildname/string&compare1=66&value1=_MEMCHECK&field2=buildstarttime/date&compare2=83&value2=1%20days%20ago&collapse=0)]
+### Valgrind Memory Testing: Most Secondary Tested Code [ [Current Memory Testing Results](https://testing.sandia.gov/cdash/index.php?project=Trilinos&display=project&filtercount=2&showfilters=1&filtercombine=and&field1=buildname/string&compare1=66&value1=_MEMCHECK&field2=buildstarttime/date&compare2=83&value2=1%20days%20ago&collapse=0)]
 
 !!! **NOTE: REGULAR VALGRIND TESTING IS CURRENTLY DISABLED** !!!
 
@@ -159,7 +159,7 @@ Every day a subset of Trilinos packages and tests are run through Valgrind and p
 
 Currently the test category used for Memory testing is `Trilinos_TEST_CATEGORIES=NIGHTLY` which matches to the `CATEGORIES` options `BASIC` or` NIGHTLY` passed into [`TRIBITS_ADD_TEST()`](https://tribits.org/doc/TribitsDevelopersGuide.html#tribits-add-test) and [`TRIBITS_ADD_ADVANCED_TEST()`](https://tribits.org/doc/TribitsDevelopersGuide.html#tribits-add-advanced-test) in the test CMakeLists.txt files.
 
-**Clang Address/Leak Sanitizer Memory Testing**: Most Secondary Tested Code [ [Current Memory testing Results](https://trilinos-cdash.sandia.gov/index.php?project=Trilinos#!#DynamicAnalysis)]
+### Clang Address/Leak Sanitizer Memory Testing: Most Secondary Tested Code [ [Current Memory Testing Results](https://trilinos-cdash.sandia.gov/index.php?project=Trilinos#!#DynamicAnalysis)]
 
 Every day a subset of Trilinos packages and tests are run through Clang AddressSanitizer and posed to CDash to find some forms of memory issues.
 
