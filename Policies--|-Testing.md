@@ -166,8 +166,8 @@ Every day a subset of Trilinos packages and tests are run through Clang AddressS
 Currently all tests are run in for this testing. There are suppressions available at packages/framework/asan_assets/lsan.supp. This helps to suppress leak notifications for things like MPI over which Trilinos have no control. In addition, one needs to set LD_PRELOAD to contain the file packages/framework/asan_assets/dummy_dlclose.so (see https://github.com/google/sanitizers/issues/89).
 
 The current way to reproduce Clang ASan errors is to use the correct GenConfig build name containing 'asan' (see the nightly dashboard).  Once the build is complete, run the tests as follows:  
-`export LSAN_OPTIONS=suppressions=${PATH_TO_YOUR_TRILINOS_SOURCE_CODE}/packages/framework/asan_assets/lsan.supp`  
-`LD_PRELOAD=${PATH_TO_YOUR_TRILINOS_SOURCE_CODE}/packages/framework/asan_assets/dummy_dlclose.so ctest`  
+`export LSAN_OPTIONS=suppressions=${PATH_TO_TRILINOS}/packages/framework/asan_assets/lsan.supp`  
+`LD_PRELOAD=${PATH_TO_TRILINOS}/packages/framework/asan_assets/dummy_dlclose.so ctest`  
 The reason for using this syntax is to ensure that LD_PRELOAD is only set as a part of the ctest process, since it is likely that setting this particular variable in this way is undesirable for other processes that you will run in the same shell.  The LSAN_OPTIONS one is much safer, and can thus be set in a persistent manner.  Also note that the supplied 'dummy_dlclose.so' was built for x86_64 architecture, and will likely not work on others (e.g. aarch64, ppc64le).
 
 <a name="scalability_testing"/>
