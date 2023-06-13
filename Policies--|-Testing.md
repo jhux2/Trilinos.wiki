@@ -172,7 +172,7 @@ The reason for using this syntax is to ensure that LD_PRELOAD is only set as a p
 
 <a name="scalability_testing"/>
 
-**Scalability Testing**: Secondary Tested Code
+### Scalability Testing: Secondary Tested Code
 
 !!! **NOT DEFINED YET** !!! There is currently no support for automated scalability testing in the Trilinos CMake/CTest/CDash system.
 
