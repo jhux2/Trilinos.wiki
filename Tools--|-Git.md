@@ -8,8 +8,4 @@
 
 [IDEAS Project Git Tutorial and Reference Collection](https://ideas-productivity.org/resources/howtos/git-tutorial-and-reference-collection/)
 
-[Pro Git book](http://progit.org/book)
-
-[The Git Community book](https://software.sandia.gov/trilinos/developer/git.html)
-
 If you have issues, comments, concerns please send them to the Trilinos Framework list (trilinos-framework@software.sandia.gov).
