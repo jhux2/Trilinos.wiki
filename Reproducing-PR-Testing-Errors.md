@@ -85,6 +85,14 @@
 
    *NOTE:* See step 4 above for how to acquire `packageEnables.cmake`
 
+
+   In some cases, we pass the CMake fragement file with `-DTrilinos_CONFIGURE_OPTIONS_FILE` instead of `-C`.  This is to enable testing of the 'reduced tarball' generation capability in Trilinos.  See https://github.com/trilinos/Trilinos/issues/12024 for more details.  Whether to use `-C` or `-DTrilinos_CONFIGURE_OPTIONS_FILE` can be viewed in the 'Configure Command' that is reported to CDash for the specific build in question.
+
+   ```
+   cd $TRILINOS_BUILD
+   rm -rf CMake* && cmake -G Ninja -C packageEnables.cmake -D Trilinos_CONFIGURE_OPTIONS_FILE=gen-config.cmake $TRILINOS_SRC
+   ```
+
 ### Build the binaries and reproduce the test failures
 10. Build and test Trilinos.
 
