@@ -12,6 +12,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[Managing Issues](Managing-Trilinos-Project-Issues)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[New Issue Quick Ref](New-Issue-Cheat-Sheet)<BR/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Handling Stale Issues and Pull Requests](Handling-Stale-Issues-and-Pull-Requests)<BR/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Release Notes](Release-Notes)<BR/>
 &nbsp;&nbsp;&nbsp;&nbsp;[Software Quality Plan](Software-Quality-Plan)<BR/>
 &nbsp;&nbsp;&nbsp;&nbsp;[Proposing a New Package](Adding-a-New-Package)<BR/>
 [Tools](TOOLS)  
