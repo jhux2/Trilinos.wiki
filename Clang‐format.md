@@ -1,5 +1,15 @@
 This page contains some notes for working with clang-format.
 
+# clang-format configuration
+The clang format file for the MueLu package can be found at https://github.com/trilinos/Trilinos/blob/master/packages/muelu/.clang-format .
+
+# clang-format github action
+
+PRs that contain code changes to `packages/muelu/` are checked using the action at
+https://github.com/trilinos/Trilinos/blob/master/.github/workflows/muelu_clang_format.yml
+
+In order for other packages to be checked, add them under `source`.
+
 # clang-format script
 
 TODO
