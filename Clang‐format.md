@@ -10,11 +10,8 @@ https://github.com/trilinos/Trilinos/blob/master/.github/workflows/muelu_clang_f
 
 In order for other packages to be checked, add them under `source`.
 
-# clang-format script
-
-TODO
-
 # git pre-commit hooks
+https://pre-commit.com allows to run clang-format locally.
 Create a file `.pre-commit-config.yaml` in the root of the Trilinos source tree:
 ```yaml
 files: "packages/muelu/.*pp"
