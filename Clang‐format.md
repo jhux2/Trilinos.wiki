@@ -1,14 +1,12 @@
 This page contains some notes for working with clang-format.
 
 # clang-format configuration
-The clang format file for the MueLu package can be found at https://github.com/trilinos/Trilinos/blob/master/packages/muelu/.clang-format .
+The clang format configuration file for the MueLu package can be found at https://github.com/trilinos/Trilinos/blob/master/packages/muelu/.clang-format .
 
 # clang-format github action
 
 PRs that contain code changes to `packages/muelu/` are checked using the action at
 https://github.com/trilinos/Trilinos/blob/master/.github/workflows/muelu_clang_format.yml
-
-In order for other packages to be checked, add them under `source`.
 
 # git pre-commit hooks
 https://pre-commit.com allows to run clang-format locally.
@@ -34,3 +32,10 @@ The first run of clang-format can make a lot of changes. In order to not spoil `
 ```shell
 git config blame.ignoreRevsFile .git-blame-ignore-revs
 ```
+
+# Enabling clang-format for a new package
+1. Create a configuration file `.clang-format` under `packages/myPackage`. See https://github.com/trilinos/Trilinos/blob/master/packages/muelu/.clang-format for an example.
+2. Run `clang-format` for the first time. Please make sure you are using a clang-format version 14 as the output can differ between versions. One simple way to achieve this is to use pre-commit via `pre-commit run --all-files`. Just make sure that `packages/myPackage` is listed in the pre-commit configuration.
+3. Commit the changes.
+4. Add the SHA for the previous commit to https://github.com/trilinos/Trilinos/blob/master/.git-blame-ignore-revs so that the formatting changes are ignored by git-blame.
+5. Add `./packages/myPackage` to the `source` field in https://github.com/trilinos/Trilinos/blob/master/.github/workflows/muelu_clang_format.yml
