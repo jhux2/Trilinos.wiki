@@ -1,6 +1,8 @@
 This page contains some notes for working with clang-format.
 
 # clang-format configuration
+Clang-format has a large number of options to tune the formatting: https://clang.llvm.org/docs/ClangFormatStyleOptions.html
+
 The clang format configuration file for the MueLu package can be found at https://github.com/trilinos/Trilinos/blob/master/packages/muelu/.clang-format .
 
 # clang-format github action
