@@ -13,6 +13,7 @@ https://pre-commit.com allows to run clang-format locally.
 Create a file `.pre-commit-config.yaml` in the root of the Trilinos source tree:
 ```yaml
 files: "packages/(muelu|tempus)/.*pp"
+exclude: "packages/tempus/examples/.*"
 repos:
 -   repo: https://github.com/pre-commit/mirrors-clang-format
     rev: v14.0.1
