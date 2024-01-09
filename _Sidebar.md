@@ -21,7 +21,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[git](Tools--%7C-Git)  
 &nbsp;&nbsp;&nbsp;&nbsp;[GitHub Notifications](GitHub-Notifications)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Mail lists](Tools-%7C-Mail-Lists)  
-&nbsp;&nbsp;&nbsp;&nbsp;[Clang-format](Clang-format)
+&nbsp;&nbsp;&nbsp;&nbsp;[Clang-format](Clang-format)  
 [Version Control](VC-(VERSION-CONTROL))  
 &nbsp;&nbsp;&nbsp;&nbsp;[Initial git setup](VC-%7C-Initial-Git-Setup)  
 &nbsp;&nbsp;&nbsp;&nbsp;['feature'/'develop'/'master'](VC-%7C-'develop'-'master'-workflow) ([cheatsheet](VC-|-'develop'-'master'-workfow-cheat-sheet))  
