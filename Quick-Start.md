@@ -1,5 +1,3 @@
-# Quick Start
-
 #### Assumptions
 
 * You are sitting on a machine with a container engine installed
