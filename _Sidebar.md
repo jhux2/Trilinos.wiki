@@ -30,6 +30,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[SEMS Dev Env](SEMS-Dev-Env)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Mac OS X](Building-on-Mac-OS-X)  
 &nbsp;&nbsp;&nbsp;&nbsp;[ATDM Platforms](ATDM-Trilinos-Builds)  
+[Containers](Containers)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Quick Start](Quick Start)  
 [Testing](Testing)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Test Harness](Policies--%7C-Testing)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Pull Request Testing](Pull-Request-Testing-Interface)  
