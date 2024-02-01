@@ -14,7 +14,7 @@
 docker pull registry-ex.sandia.gov/trilinos-project/trilinos-containers/dev_ubi8_intel2023_intelmpi2021:latest
 
 # Start a container from the image, with your code project mounted
-docker run --rm -it --mount type=bind,src=${HOME}/Trilinos,dst=/root/Trilinos dev_ubi8_intel2023_intelmpi2021:latest
+docker run --rm -it --mount type=bind,src=${HOME}/Trilinos,dst=/root/Trilinos registry-ex.sandia.gov/trilinos-project/trilinos-containers/dev_ubi8_intel2023_intelmpi2021:latest
 
 # Build and test Trilinos however you'd like.  Below are instructions if you wish to use GenConfig
 cd ~
