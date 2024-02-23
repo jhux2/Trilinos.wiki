@@ -13,8 +13,10 @@
 
    ![PullRequestFiles](./PullRequestFiles.png)
 
-   In particular, later on you'll need `packageEnables.cmake`.
-
+   In particular, later on you'll need:
+   * `packageEnables.cmake`
+   * the GenConfig build name string stored in `genconfig-build-name.txt`
+ 
    *Important*: If you do not have access to CDash, please ask someone with access to gather the information you need.
 
 ### Set up the build environment
@@ -71,7 +73,7 @@
    source $TRILINOS_SRC/packages/framework/GenConfig/gen-config.sh --cmake-fragment gen-config.cmake <BUILD_NAME> $TRILINOS_SRC
    ```
    
-   `<BUILD_NAME>` can be found either from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface or from the pull down menu in the failing PR:
+   `<BUILD_NAME>` is the GenConfig string gathered earlier from step 2. It also can be found from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface or from the pull down menu in the failing PR:
    
     <img width="750" alt="how-to-find-build-name" src="https://user-images.githubusercontent.com/12970120/187792640-e78d6c07-c48f-4571-829f-9366b45d15d1.png">
 
