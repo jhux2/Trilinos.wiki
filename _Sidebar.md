@@ -32,7 +32,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[ATDM Platforms](ATDM-Trilinos-Builds)  
 [Containers](Containers)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Development Tips](Development-Within-Containers)  
-&nbsp;&nbsp;&nbsp;&nbsp;[Automated Workflows with Trilinos Containers](Automated-Workflows)  
+&nbsp;&nbsp;&nbsp;&nbsp;[Automated Workflows](Automated-Workflows)  
 [Testing](Testing)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Test Harness](Policies--%7C-Testing)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Pull Request Testing](Pull-Request-Testing-Interface)  
