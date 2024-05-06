@@ -2,7 +2,7 @@
 
 #### Assumptions
 
-* You are sitting on a machine with a container engine installed
+* You are sitting on a machine with a container engine installed (usually Docker or Podman)
 * You have a local clone of Trilinos located at ${HOME}/Trilinos
 * You have run `cd ${HOME}/Trilinos/package/framework && ./get_dependencies.sh --container`
   * This step is only necessary if you will be using GenConfig
@@ -25,6 +25,7 @@ ninja
 ctest
 ```
 
+> For more information about developing with persistent data in containers, [read here](./Development-within-Containers).
 # Getting Started
 [Docker Getting Started guide](https://docs.docker.com/get-started/)
 
