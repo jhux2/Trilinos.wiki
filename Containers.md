@@ -4,7 +4,7 @@
 
 * You are sitting on a machine with a container engine installed
 * You have a local clone of Trilinos located at ${HOME}/Trilinos
-* You have run `cd ${HOME}/Trilinos/package/framework && ./get_dependencies.sh`
+* You have run `cd ${HOME}/Trilinos/package/framework && ./get_dependencies.sh --container`
   * This step is only necessary if you will be using GenConfig
 
 #### Commands
