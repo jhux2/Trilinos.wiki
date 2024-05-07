@@ -16,7 +16,7 @@ Launching rootless containers via an automated workflow system like [GitHub Acti
 
 With Trilinos provided containers, `root` is the default user, however, included is a rootless user named `runner`. 
 
->*NOTE*: Depending on the container orchestration tool or how the Trilinos container will be launched in your automated workflow, this `runner` user will need to be specified somewhere in order to have the container launch with a rootless user.
+>*NOTE*: Depending on the container orchestration tool or how the Trilinos container will be launched in your automated workflow, this `runner` user will need to be specified in order to have the container launch with a rootless user.
 
 Example of launching the rootless container with Podman via CLI:
 ```
