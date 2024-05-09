@@ -1,10 +1,9 @@
 This page will mainly contain information about using Trilinos' provided containers with Automated Workflow systems like [GitHub Actions](https://docs.github.com/en/actions).
 
-# Overview
+# Container Engines
 
 Before diving further, it should be noted that throughout other container documentation pages in this wiki, container engines like Podman and Docker are used interchangeably when it comes to the commands and argument names used. This is a design decision by those container engines to help users more easily get started with their containers.
 
-# Container Engines
 
 When it comes to differences between container engines, those differences are usually within the architecture of the engines themselves. For a more detailed explanation on the architectures between container engines like Docker and Podman, you can read [this blog here](https://www.imaginarycloud.com/blog/podman-vs-docker/).
 
