@@ -1,2 +1,2 @@
 Copyright © Trilinos a Series of LF Projects, LLC
-For web site terms of use, trademark policy and other project policies please see [https://lfprojects.org](https://gcc02.safelinks.protection.outlook.com/?url=https%3A%2F%2Flfprojects.org%2F&data=05%7C02%7Cccober%40sandia.gov%7Cf4e03b295b8f42b44ea708dc85a7dc25%7C7ccb5a20a303498cb0c129007381b574%7C1%7C0%7C638532203729816888%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C0%7C%7C%7C&sdata=zz2hbxkDevXHdA2O1fgU1oJiUIk0bQi8Xdib9eg5rEY%3D&reserved=0).
+For web site terms of use, trademark policy and other project policies please see [https://lfprojects.org](https://lfprojects.org).
