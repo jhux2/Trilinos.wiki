@@ -65,7 +65,8 @@
       source /projects/sems/modulefiles/utils/sems-modules-init.sh
    ```
 
-   **NOTE: If you want to reproduce a RHEL7 Configuration on a RHEL8 machine, you will have to load the RHEL7 SEMS TPL modules**
+   **NOTE: If you want to reproduce a RHEL7 Configuration on a RHEL8 machine, you will have to load the RHEL7 SEMS TPL modules**.
+
    To do so, make a copy of `/projects/sems/modulefiles/utils/sems-modules-init.sh`, add the hostname of the rhel8 machine to the bottom of the script, and then source that version of the script. This is a temporary solution and will be removed once all RHEL8 configurations are ready, see [#13022](https://github.com/trilinos/Trilinos/issues/13022).
 
    [See the JIRA docs for how to do this.](https://sems-atlassian-son.sandia.gov/confluence/display/trilinos/Non-public+Reproducing-PR-Testing-Errors+Documentation)
