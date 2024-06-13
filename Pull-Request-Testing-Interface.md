@@ -28,9 +28,16 @@ When the three status tests listed above (pre-test inspection, AutoTester inspec
 
 ## Finding the errors from a Pull Request Build
 
-The Jenkins builds from the AutoTester report to the CDash page under the [Pull Request Group](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercount=2&showfilters=1&filtercombine=and&field1=groupname&compare1=61&value1=Pull%20Request&field2=buildstarttime&compare2=84&value2=now).  These builds have names of the form `PR-<pr-id>-test-Trilinos_pullrequest_<build-name>-<build-num>`, where `<pr-id>` and `<build-num>` are shown in the PR comments created by the AutoTester when testing is started and when testing is completed.
+The Jenkins builds from the AutoTester report to the CDash page under the [Pull Request Group](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercount=2&showfilters=1&filtercombine=and&field1=groupname&compare1=61&value1=Pull%20Request&field2=buildstarttime&compare2=84&value2=now).
 
 Note that the CDash entry you are looking in the [Pull Request Group](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercount=2&showfilters=1&filtercombine=and&field1=groupname&compare1=61&value1=Pull%20Request) for may not be on the current date. A full query can be constructed using the PR number and all dates before today similar to [this query](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercombine=and&filtercount=2&showfilters=1&filtercombine=and&field1=buildname&compare1=63&value1=PR-99999&field2=buildstarttime&compare2=84&value2=NOW) - just replace the 99999 (the `<pr-id>`) with your PR number.
+
+### CDash Build Name Format
+#### Old
+`PR-<pr-id>-test-Trilinos_pullrequest_<build-name>-<build-num>`, where `<pr-id>` and `<build-num>` are shown in the PR comments created by the AutoTester when testing is started and when testing is completed.
+
+#### New (transition in progress)
+`PR-<pr-id>-<toolchain>-<buildType>-<specialNameValues>-<build-num>` where `<toolchain>` is the compiler/MPI (and possibly device compiler), `<buildType>` is roughly analagous to the `CMAKE_BUILD_TYPE` (e.g. release, debug), and `<specialNameValues>` is anything human-readable that indicates specialty about the given build (e.g. C++20 standard, UVM for CUDA, OpenMP, etc.).
 
 ## Steps to reproduce a pull request build
 
