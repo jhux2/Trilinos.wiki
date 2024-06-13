@@ -18,7 +18,8 @@ Welcome to the Trilinos Developer Website!
 * [PRs with Approved Review](https://github.com/trilinos/Trilinos/pulls?q=+is%3Apr+is%3Aopen+base%3Adevelop+review%3Aapproved+-status%3Afailure+-label%3A%22AT%3A+WIP%22)
 * [Failed PRs](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Aopen+base%3Adevelop+review%3Aapproved+status%3Afailure+-label%3A%22AT%3A+WIP%22)
 * [Merged PRs](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Amerged+base%3Adevelop+)
-* [Completed Master Merges (MMs)](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Amerged+base%3Amaster+)
+* [Open Master Merges (MMs)](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Aopen+base%3Amaster)
+* [Completed MMs](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Amerged+base%3Amaster+)
 
 
 *NOTE* - The metrics in the table below are a snapshot of the Pull Requests state as of 12:00pm (noon) for each row.  Links provide the current state of that search, which may differ from the 12:00pm (noon) search. 
