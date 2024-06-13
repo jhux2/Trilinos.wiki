@@ -11,13 +11,13 @@ Welcome to the Trilinos Developer Website!
 # Trilinos Quick Status
 
 * **Develop**
-* [Open Pull Requests (PRs)](https://github.com/trilinos/Trilinos/pulls)
-* [PRs that are Work in Progress (WIP)](https://github.com/trilinos/Trilinos/pulls?q=+is%3Apr+is%3Aopen+base%3Adevelop+label%3A%22AT%3A+WIP%22)
-* [PRs Requiring Review](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Aopen+base%3Adevelop+review%3Arequired+-label%3A%22AT%3A+WIP%22)
-* [PRs with Requested Changes](https://github.com/trilinos/Trilinos/pulls?q=+is%3Apr+is%3Aopen+base%3Adevelop+review%3Achanges-requested+-label%3A%22AT%3A+WIP%22)
-* [PRs with Approved Review](https://github.com/trilinos/Trilinos/pulls?q=+is%3Apr+is%3Aopen+base%3Adevelop+review%3Aapproved+-status%3Afailure+-label%3A%22AT%3A+WIP%22)
-* [Failed PRs](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Aopen+base%3Adevelop+review%3Aapproved+status%3Afailure+-label%3A%22AT%3A+WIP%22)
-* [Merged PRs](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Amerged+base%3Adevelop+)
+  * [Open Pull Requests (PRs)](https://github.com/trilinos/Trilinos/pulls)
+  * [PRs that are Work in Progress (WIP)](https://github.com/trilinos/Trilinos/pulls?q=+is%3Apr+is%3Aopen+base%3Adevelop+label%3A%22AT%3A+WIP%22)
+  * [PRs Requiring Review](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Aopen+base%3Adevelop+review%3Arequired+-label%3A%22AT%3A+WIP%22)
+  * [PRs with Requested Changes](https://github.com/trilinos/Trilinos/pulls?q=+is%3Apr+is%3Aopen+base%3Adevelop+review%3Achanges-requested+-label%3A%22AT%3A+WIP%22)
+  * [PRs with Approved Review](https://github.com/trilinos/Trilinos/pulls?q=+is%3Apr+is%3Aopen+base%3Adevelop+review%3Aapproved+-status%3Afailure+-label%3A%22AT%3A+WIP%22)
+  * [Failed PRs](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Aopen+base%3Adevelop+review%3Aapproved+status%3Afailure+-label%3A%22AT%3A+WIP%22)
+  * [Merged PRs](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Amerged+base%3Adevelop+)
 * **Master**
   * [Open Master Merges (MMs)](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Aopen+base%3Amaster)
   * [Failed MMs](https://github.com/trilinos/Trilinos/pulls?q=is%3Apr+is%3Aopen+base%3Amaster+status%3Afailure)
