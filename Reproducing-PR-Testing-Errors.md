@@ -2,6 +2,11 @@
 
 ## Steps to reproduce a `Trilinos_PR_*` Pull Request Build
 
+### Prerequisites
+
+You must have an account on cee-gitlab.sandia.gov.
+These instructions are only valid for SRN users.
+
 ### Gather the necessary information
 
 1. Navigate to the most recent CDash link posted by the AutoTester:
@@ -46,18 +51,6 @@
      ```
      cd $TRILINOS_SRC
      ./packages/framework/get_dependencies.sh --srn
-     ```
-
-   - To test on an SON machine:
-     ```
-     cd $TRILINOS_SRC
-     ./packages/framework/get_dependencies.sh --son
-     ```
-
-   - To use public ini files in `$TRILINOS_SRC/packages/framework/ini-files`:
-     ```
-     cd $TRILINOS_SRC
-     ./packages/framework/get_dependencies.sh
      ```
 
 7. Pull in the SEMS V2 modules.
