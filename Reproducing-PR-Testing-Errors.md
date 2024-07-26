@@ -45,7 +45,7 @@ These instructions are only valid for SRN users.
 
 6. Fetch GenConfig and ini files.
 
-   *Important*: Ensure your SSH public key is added to gitlab-ex.sandia.gov and cee-gitlab.sandia.gov before running `get_dependencies.sh`.
+   *Important*: Ensure your SSH public key is added to cee-gitlab.sandia.gov before running `get_dependencies.sh`.
 
    - To test on an SRN machine:
      ```
