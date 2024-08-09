@@ -69,7 +69,9 @@ These instructions are only valid for SRN users.
    cd $TRILINOS_BUILD
    source $TRILINOS_SRC/packages/framework/GenConfig/gen-config.sh --cmake-fragment gen-config.cmake <BUILD_NAME> $TRILINOS_SRC
    ```
-   
+
+   **Note**: If you encounter an error similar to `ERROR:  Hostname 'ascicgpu032' matched to system 'rhel7'`, add the option `--force` for `gen-config.sh` in the line above.   
+
    `<BUILD_NAME>` is the GenConfig string gathered earlier from step 2. It also can be found from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface or from the pull down menu in the failing PR:
    
     <img width="750" alt="how-to-find-build-name" src="https://user-images.githubusercontent.com/12970120/187792640-e78d6c07-c48f-4571-829f-9366b45d15d1.png">
