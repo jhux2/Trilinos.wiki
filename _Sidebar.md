@@ -15,6 +15,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Release Notes](Release-Notes)<BR/>
 &nbsp;&nbsp;&nbsp;&nbsp;[Software Quality Plan](Software-Quality-Plan)<BR/>
 &nbsp;&nbsp;&nbsp;&nbsp;[Proposing a New Package](Adding-a-New-Package)<BR/>
+&nbsp;&nbsp;&nbsp;&nbsp;[Guidance on Copyrights and Licenses](Guidance on Copyrights and Licenses)<BR/>
 [Tools](TOOLS)  
 &nbsp;&nbsp;&nbsp;&nbsp;[CMake](Tools-%7C--CMake)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Doxygen](Tools-%7C-Doxygen)  
