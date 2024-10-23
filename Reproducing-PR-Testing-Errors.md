@@ -56,11 +56,7 @@ These instructions are only valid for SRN users.
 7. Pull in the SEMS V2 modules.
    ```
       source /projects/sems/modulefiles/utils/sems-modules-init.sh
-   ```
-
-   **NOTE: If you want to reproduce a RHEL7 Configuration on a RHEL8 machine, you will have to load the RHEL7 SEMS TPL modules. Most PR test configurations have been upgraded to a RHEL8 configurations. If you still need to use a RHEL7 configuration on a RHEL8 machine, please contact a Trilinos Framework member**.
-
-   
+   ```   
 
    [See the JIRA docs for how to do this.](https://sems-atlassian-son.sandia.gov/confluence/display/trilinos/Non-public+Reproducing-PR-Testing-Errors+Documentation)
 
