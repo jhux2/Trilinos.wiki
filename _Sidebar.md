@@ -14,6 +14,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Handling Stale Issues and Pull Requests](Handling-Stale-Issues-and-Pull-Requests)<BR/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Release Notes](Release-Notes)<BR/>
 &nbsp;&nbsp;&nbsp;&nbsp;[Software Quality Plan](Software-Quality-Plan)<BR/>
+&nbsp;&nbsp;&nbsp;&nbsp;[Compiler Warnings/Errors](Compiler-Warnings/Errors)<BR/>
 &nbsp;&nbsp;&nbsp;&nbsp;[Proposing a New Package](Adding-a-New-Package)<BR/>
 &nbsp;&nbsp;&nbsp;&nbsp;[Guidance on Copyrights and Licenses](Guidance-on-Copyrights-and-Licenses)<BR/>
 [Tools](TOOLS)  
