@@ -18,7 +18,7 @@ The current list of `upcoming` and `promoted` warnings can be seen in [this file
 There are several ways to configure/build Trilinos packages such that these warnings/errors are engaged or not, depending on user preference.  They are controlled via the `Trilinos_WARNINGS_MODE` CMake variable, which can have the following values:
 1. `WARN`
 
-    If the value is set to `WARN`, then `upcoming` warnings will be turned on as WARNINGS via the `-W<warning>` option.  `promoted` warnings will be turned on as ERRORS via the `-Werror=<warning>` option.
+    If the value is set to `WARN`, then `upcoming` warnings will be turned on as WARNINGS via the `-W<warning> -Wno-error=<warning>` options.  `promoted` warnings will be turned on as ERRORS via the `-Werror=<warning>` option.
 2.  `ERROR`
 
     If the value is set to `ERROR`, then both `upcoming` and `promoted` warnings will be turned on as ERRORS via the `-Werror=<warning>` option.
