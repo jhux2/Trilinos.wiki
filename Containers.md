@@ -5,6 +5,13 @@
 * You are sitting on a machine with a container engine installed (usually Docker or Podman)
 * You have a local clone of Trilinos located at ${HOME}/Trilinos
 
+#### Repo Containing Dockerfiles
+
+https://github.com/trilinos/containers
+
+Our various containers are built from `Dockerfile`s located in this repository.
+The resulting images continue to reside at registry-ex.sandia.gov.
+
 #### Commands
 
 ```plaintext
