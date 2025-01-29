@@ -24,7 +24,7 @@ docker run --rm -it --mount type=bind,src=${HOME}/Trilinos,dst=/root/Trilinos re
 # Build and test Trilinos however you'd like.  Below are instructions if you wish to use GenConfig
 
 cd ~
-source ./Trilinos/packages/framework/get_dependencies.sh
+Trilinos/packages/framework/get_dependencies.sh
 mkdir build
 cd build
 source ../Trilinos/packages/framework/GenConfig/gen-config.sh --force rhel8_gcc-openmpi_debug_shared_no-kokkos-arch_no-asan_complex_no-fpic_mpi_no-pt_no-rdc_no-uvm_deprecated-on_all /root/Trilinos
