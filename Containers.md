@@ -21,7 +21,9 @@ docker pull registry-ex.sandia.gov/trilinos-project/trilinos-containers/producti
 # Start a container from the image, with your code project mounted
 docker run --rm -it --mount type=bind,src=${HOME}/Trilinos,dst=/root/Trilinos registry-ex.sandia.gov/trilinos-project/trilinos-containers/ubi8-gcc-10.3.0-openmpi-4.1.6:latest
 
-# Build and test Trilinos however you'd like.  Below are instructions if you wish to use GenConfig
+# Build and test Trilinos however you'd like.  The environment is already active with all dependencies.
+
+# Below are instructions if you wish to use GenConfig
 
 cd ~
 Trilinos/packages/framework/get_dependencies.sh
