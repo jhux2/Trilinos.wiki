@@ -16,7 +16,7 @@ The resulting images continue to reside at registry-ex.sandia.gov.
 
 ```plaintext
 # Pull image from registry
-docker pull registry-ex.sandia.gov/trilinos-project/trilinos-containers/dev_ubi8_intel2023_intelmpi2021:latest
+docker pull registry-ex.sandia.gov/trilinos-project/trilinos-containers/production/ubi8-gcc-10.3.0-openmpi-4.1.6:latest
 
 # Start a container from the image, with your code project mounted
 docker run --rm -it --mount type=bind,src=${HOME}/Trilinos,dst=/root/Trilinos registry-ex.sandia.gov/trilinos-project/trilinos-containers/dev_ubi8_intel2023_intelmpi2021:latest
@@ -27,7 +27,7 @@ cd ~
 source ./Trilinos/packages/framework/get_dependencies.sh
 mkdir build
 cd build
-source ../Trilinos/packages/framework/GenConfig/gen-config.sh --force rhel8_oneapi-intelmpi_release-debug_shared_no-kokkos-arch_no-asan_no-complex_fpic_mpi_no-pt_no-rdc_no-uvm_deprecated-on_all /root/Trilinos
+source ../Trilinos/packages/framework/GenConfig/gen-config.sh --force rhel8_gcc-openmpi_debug_shared_no-kokkos-arch_no-asan_complex_no-fpic_mpi_no-pt_no-rdc_no-uvm_deprecated-on_all /root/Trilinos
 ninja
 ctest
 ```
