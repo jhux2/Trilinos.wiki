@@ -1,107 +1,53 @@
-**Note: these steps assume that the system you will be running on has been setup with the proper modules, meets the hardware requirements, and has access to the various git repositories needed for configuration.**
+## AutoTester1 (Legacy) vs. AutoTester2 (GitHub Actions)
+If the failure you are seeing shows up in the "checks" section of your Pull Request under AT2 (e.g. check name is `AT2/gcc10-openmpi4`), you are on the correct page.
 
-## Steps to reproduce a `Trilinos_PR_*` Pull Request Build
+If the failure shows up in a comment on the Pull Request, you will need to see [this page](https://github.com/trilinos/Trilinos/wiki/Reproducing-Pull-Request-Testing-Errors-%E2%80%90%E2%80%90-AutoTester1-(Legacy)) instead, as that build runs through the legacy testing system (AutoTester1).
 
-### Prerequisites
+<br>
 
-You must have an account on cee-gitlab.sandia.gov.
-These instructions are only valid for SRN users.
+### Gathering information
+Information about the job runs is located in the artifacts for a given action:
 
-### Gather the necessary information
+![Screenshot 2025-03-27 at 3 34 40 PM](https://github.com/user-attachments/assets/175ab58f-994a-4339-8558-8b0b7a07299a)
 
-1. Navigate to the most recent CDash link posted by the AutoTester:
-   
-    <img width="750" alt="PullRequestComment" src="https://user-images.githubusercontent.com/12970120/187793880-41fcaf39-9637-4844-bd46-5659307cfd17.png">
+<br>
 
+![Screenshot 2025-03-27 at 3 35 06 PM](https://github.com/user-attachments/assets/00b11158-6a77-4c46-8822-75094033fc67)
 
-2. On CDash, find the failing build and navigate to the files uploaded within the build by clicking the tan box:
+<br>
+<br>
 
-   ![PullRequestFiles](./PullRequestFiles.png)
+### Setting up the environment
+Build environments are managed using container images. You can see the image ID used for a check in the summary page of that check, and in the console output of that check.
 
-   In particular, later on you'll need:
-   * `packageEnables.cmake`
-   * the GenConfig build name string stored in `genconfig-build-name.txt`
- 
-   *Important*: If you do not have access to CDash, please ask someone with access to gather the information you need.
+![Screenshot 2025-03-27 at 3 51 50 PM](https://github.com/user-attachments/assets/c69e60cf-e1dd-4a56-8156-6576ec1d43bb)
 
-### Set up the build environment
+<br>
 
-  For the remaining steps, `$TRILINOS_BUILD` denotes the *absolute* path to your local Trilinos build directory, and `$TRILINOS_SRC` denotes the *absolute* path to your local Trilinos source directory.
-  **git 2.29.0 or later is required**.
+Once the container is running, the `GenConfig` tool and its associated subcomponents are used to finalize any last environment settings.  `GenConfig` requires a key to know what values to load, which is stored in a file in the job artifacts called `genconfig_build_name.txt`. It is also visible in the job console output, as well as the job summary.
 
-3. `mkdir $TRILINOS_BUILD`
+#### Quick Start
+```
+# This assumes that you have a clone of Trilinos at ~/Trilinos and that it is checked out to the correct git revision
+podman run --rm -it --mount type=bind,src=~/Trilinos,dst=/root/Trilinos <registry-image>
+cd /root/Trilinos
+./packages/framework/get_dependencies.sh
+mkdir build
+cd build
+source ../packages/framework/GenConfig/gen-config.sh --force --cmake-fragment pr.cmake <genconfig-build-id> ..
+```
 
-4. Download `packageEnables.cmake` (identified in step 2) to $TRILINOS_BUILD
+### Configuring, building, and testing
+The `GenConfig` tool populates an initial CMake cache file that contains most of the settings used for a build of Trilinos. It uses an input file `packages/framework/ini-files/config-specs.ini`, where you can see the input directives that correspond to all settings (e.g. which tests are disabled for which builds). The cache file (`pr.cmake` here) can also be viewed to see all of the settings that will be ingested by CMake, and can be easier to read because it is "flat" (no inheritance as there would be in `configs-specs.ini`).
 
-5. Checkout the correct commit of Trilinos:
-   ```
-   cd $TRILINOS_SRC
-   git checkout --track origin/<BRANCH>
-   git pull
-   git merge origin/develop
-   ```
-   where `<BRANCH>` is the source branch of your GitHub PR.
+The other piece of information needed is the Trilinos packages to enable, which is automatically determined based off of which files in the repository have changed. That information is available in a file located in the job artifacts, entitled `packageEnables.cmake`.
 
+There are sometimes other settings that are specific to the user's machine (e.g. the number of GPUs to use on a given machine (default 1), or the number of tests to run per GPU (default 8)). These options can be seen in the `configure_command.txt` file in the job artifacts, and can be passed on the command line via the standard CMake syntax depending on your machine configuration.
 
-6. Fetch GenConfig and ini files.
-
-   *Important*: Ensure your SSH public key is added to cee-gitlab.sandia.gov before running `get_dependencies.sh`.
-
-   - To test on an SRN machine:
-     ```
-     cd $TRILINOS_SRC
-     ./packages/framework/get_dependencies.sh --srn
-     ```
-
-7. Pull in the SEMS V2 modules.
-   ```
-      source /projects/sems/modulefiles/utils/sems-modules-init.sh
-   ```   
-
-   [See the JIRA docs for how to do this.](https://sems-atlassian-son.sandia.gov/confluence/display/trilinos/Non-public+Reproducing-PR-Testing-Errors+Documentation)
-
-8. Setup the environment and configuration:
-   ```
-   cd $TRILINOS_BUILD
-   source $TRILINOS_SRC/packages/framework/GenConfig/gen-config.sh --cmake-fragment gen-config.cmake <BUILD_NAME> $TRILINOS_SRC
-   ```
-
-   **Note**: If you encounter an error similar to `ERROR:  Hostname 'ascicgpu032' matched to system 'rhel7'`, add the option `--force` for `gen-config.sh` in the line above.   
-
-   `<BUILD_NAME>` is the GenConfig string gathered earlier from step 2. It also can be found from https://github.com/trilinos/Trilinos/wiki/Pull-Request-Testing-Interface or from the pull down menu in the failing PR:
-   
-    <img width="750" alt="how-to-find-build-name" src="https://user-images.githubusercontent.com/12970120/187792640-e78d6c07-c48f-4571-829f-9366b45d15d1.png">
-
-   *Important*: If you're encountering a configuration failure, please go to step 12 below.
-
-9. Enable the correct Trilinos packages:
-   ```
-   cd $TRILINOS_BUILD
-   rm -rf CMake* && cmake -G Ninja -C packageEnables.cmake -C gen-config.cmake $TRILINOS_SRC
-   ```
-
-   *NOTE:* See step 4 above for how to acquire `packageEnables.cmake`
-
-
-   In some cases, we pass the CMake fragement file with `-DTrilinos_CONFIGURE_OPTIONS_FILE` instead of `-C`.  This is to enable testing of the 'reduced tarball' generation capability in Trilinos.  See https://github.com/trilinos/Trilinos/issues/12024 for more details.  Whether to use `-C` or `-DTrilinos_CONFIGURE_OPTIONS_FILE` can be viewed in the 'Configure Command' that is reported to CDash for the specific build in question.
-
-   ```
-   cd $TRILINOS_BUILD
-   rm -rf CMake* && cmake -G Ninja -C packageEnables.cmake -D Trilinos_CONFIGURE_OPTIONS_FILE=gen-config.cmake $TRILINOS_SRC
-   ```
-
-### Build the binaries and reproduce the test failures
-10. Build and test Trilinos.
-
-   ```
-   ninja -j <X>
-   ctest -R <TEST_NAME>
-   ```
-   where `<X>` is the number of threads and `<TEST_NAME>` is a regular expression capturing the tests you're interested in reproducing. 
-
-11. Verify that the test is failing the same way as reported via CDash.
-
-### Update the Trilinos source code
-12. Update the Trilinos source code and repeat step 9 (or step 8 if you're encountering a configuration failure) until you're satisfied with the results.
-13. Commit your changes and push them to `<BRANCH>` so the AutoTester can confirm that you have fixed the pull request build.
-
+#### Quick Start
+```
+cd /root/Trilinos/build
+cmake -C pr.cmake -C packageEnables.cmake ..
+ninja
+ctest
+```
