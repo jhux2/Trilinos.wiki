@@ -1,24 +1,37 @@
 # Pull Request Testing
 
-Changes to the Trilinos develop branch must be made through [Pull Requests](Submitting-a-Trilinos-Pull-Request). Prior to applying changes to the develop branch, the Trilinos Project supports a pull request testing feature. Pull request testing checks a small number of builds to support basic stability and provide developers with confidence that their changes are not breaking key configurations. Pull request testing is not comprehensive, and is not meant to guarantee broad portability. Also, pull request testing is only supported for pull requests submitted against the <b>develop</b> branch of Trilinos. Pull requests to all other branches are ignored.
+Changes to the Trilinos develop branch must be made through [Pull Requests](Submitting-a-Trilinos-Pull-Request). Prior to applying changes to the develop branch, the Trilinos Project supports a pull request testing feature. Pull request testing checks a small number of builds to support basic stability and provide developers with confidence that their changes are not breaking key configurations. Pull request testing is not comprehensive, and is not meant to guarantee broad portability.
 
-The AutoTester tool that drives pull request testing for Trilinos is scheduled to run every 20 minutes, and does so unless another pull request being tested blocks it from doing so, in which case, the tester will run again after the current test run has completed. The tool has limited ability to run in parallel. Prior to being tested, a pull request must pass ***pre-test inspection***. This inspection can be satisfied by either 
+## GitHub Actions
+Trilinos uses GitHub Actions for continuous-integration style testing.  This can be seen via the "checks" section on a Pull Request.
 
-* the pull request submitter being a member of the Trilinos GitHub organization
+In order for testing to run on a Pull Request, one must either:
+- Be a member of the `trilinos/pretest-inspectors` team
+- Have a member of the `trilinos/pretest-inspectors` team approve the Pull Request _OR_ apply the `AT: PRE-TEST INSPECTED` label, _AND THEN_ a member of said team must run the Actions workflows
+
+If the above is not satisfied, an error about users not being approved to run jobs will appear in the "Set Up Runner" phase of the check
+
+Additionally, if any file in the `.github` directory is modified, a member of the `trilinos/framework` team must apply the `AT2: SpecialApprove` label prior to Checks being allowed to run.
+
+## AutoTester (Legacy)
+
+The AutoTester1 tool that drives legacy pull request testing for Trilinos is scheduled to run every 20 minutes, and does so unless another pull request being tested blocks it from doing so, in which case, the tester will run again after the current test run has completed. The tool has limited ability to run in parallel. Prior to being tested, a pull request must pass ***pre-test inspection***. This inspection can be satisfied by either 
+
+* the pull request submitter being a member of the `trilinos/pretest-inspectors` team
 
 or
 
-* a member of the Trilinos GitHub Developers team applying the `AT: PRE-TEST INSPECTED` label
+* a member of the `trilinos/pretest-inspectors` team applying the `AT: PRE-TEST INSPECTED` label
 
 There is also a ***pre-merge inspection***. This inspection can only be satisfied through a member of the Trilinos GitHub organization approving the pull request (with no other members requesting changes), or through special exception.
 
-The AutoTester schedules Jenkins jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations and implements the ***Pull Request AutoTester*** inspection.
+The AutoTester schedules jobs to confirm the submitted code will configure, build, and test using broad but fairly vanilla configurations and implements the ***Pull Request AutoTester*** inspection.
 
 Note that these are meant to assure that the basic work of other developers can continue, not to replace the fuller SQA cycle represented by the nightly dashboard and release process.
 
 When the three status tests listed above (pre-test inspection, AutoTester inspection, and pre-merge inspection) all pass, and GitHub indicates that the merge can be done without conflict, the merge button will turn green as an indicator the PR is ready to be merged.  Note that having the `AT: WIP` label set will stop the AutoTester from proceeding to this check.
 
-## Understanding and controlling what the AutoTester does
+### Understanding and controlling what the AutoTester does
 
 * **Turn off testing** - Add the `AT: WIP` (Work In Progress) label to the PR or mark the PR as a Draft. No testing will occur until both the `AT: WIP` label and Draft marking are removed.
 * **Retest** - Add the `AT: RETEST` label to the PR. The AutoTester will remove this label when it schedules the next build and test.
@@ -26,7 +39,7 @@ When the three status tests listed above (pre-test inspection, AutoTester inspec
 
 * **Prevent stale PRs from being merged** - If testing passed, but it has been at least 6 days since the PR was tested, the AutoTester will apply the `AT: STALE` label to the PR. This will prevent the PR from being merged until the PR is tested again. Apply the `AT: RETEST` to request that a stale PR be retested.
 
-## Finding the errors from a Pull Request Build
+### Finding the errors from a Pull Request Build
 
 The Jenkins builds from the AutoTester report to the CDash page under the [Pull Request Group](https://testing.sandia.gov/cdash/index.php?project=Trilinos&filtercombine=and&filtercount=2&showfilters=1&filtercombine=and&field1=groupname&compare1=61&value1=Pull%20Request&field2=buildstarttime&compare2=84&value2=now).
 
@@ -37,7 +50,7 @@ Note that the CDash entry you are looking in the [Pull Request Group](https://te
 `PR-<pr-id>-test-Trilinos_pullrequest_<build-name>-<build-num>`, where `<pr-id>` and `<build-num>` are shown in the PR comments created by the AutoTester when testing is started and when testing is completed.
 
 #### New (transition in progress)
-`PR-<pr-id>-<toolchain>-<buildType>-<specialNameValues>-<build-num>` where `<toolchain>` is the compiler/MPI (and possibly device compiler), `<buildType>` is roughly analagous to the `CMAKE_BUILD_TYPE` (e.g. release, debug), and `<specialNameValues>` is anything human-readable that indicates specialty about the given build (e.g. C++20 standard, UVM for CUDA, OpenMP, etc.).
+`PR-<pr-id>-<toolchain/container>-<buildType>-<specialNameValues>-<build-num>` where `<toolchain/container>` is the OS/compiler/MPI (and possibly device compiler), `<buildType>` is roughly analagous to the `CMAKE_BUILD_TYPE` (e.g. release, debug), and `<specialNameValues>` is anything human-readable that indicates specialty about the given build (e.g. C++20 standard, UVM for CUDA, OpenMP, etc.).
 
 ## Steps to reproduce a pull request build
 
