@@ -24,6 +24,25 @@ Build environments are managed using container images. You can see the image ID 
 
 <br>
 
+You can either download and use that image directly or build it yourself using the following instructions.
+
+#### Container Recipes
+The container recipes are stored in the [containers repo](https://github.com/trilinos/containers).
+After cloning that repo, any/all of the various images can be constructed via the python wrapper `deploy.py`:
+
+```
+./deploy.py --skip-login ubi8-gcc-10.3.0-openmpi-4.1.6
+```
+
+The `--skip-login` flag will prevent the script from logging in and potentially modifying any images in the registry.
+Running `deploy.py` with the above arguments will build the `ubi8-gcc-10.3.0-openmpi-4.1.6` configuration; it may take some time to download the spack packages and build the image.
+The resulting image will have a YYYYMMDD timestamp of the last commit from the corresponding Dockerfile e.g., `ubi8-gcc-10.3.0-openmpi-4.1.6:20250130`.
+Upon completion, you should be able to start the container:
+
+```
+podman run --rm -it registry-ex.sandia.gov/trilinos-project/trilinos-containers/production/ubi8-gcc-10.3.0-openmpi-4.1.6:20250121
+```
+
 Once the container is running, the `GenConfig` tool and its associated subcomponents are used to finalize any last environment settings.  `GenConfig` requires a key to know what values to load, which is stored in a file in the job artifacts called `genconfig_build_name.txt`. It is also visible in the job console output, as well as the job summary.
 
 #### Quick Start
