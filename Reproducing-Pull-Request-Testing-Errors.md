@@ -40,7 +40,7 @@ The resulting image will have a YYYYMMDD timestamp of the last commit from the c
 Upon completion, you should be able to start the container:
 
 ```
-podman run --rm -it registry-ex.sandia.gov/trilinos-project/trilinos-containers/production/ubi8-gcc-10.3.0-openmpi-4.1.6:20250121
+podman run --rm -it registry-ex.sandia.gov/trilinos-project/trilinos-containers/production/ubi8-gcc-10.3.0-openmpi-4.1.6:20250130
 ```
 
 Once the container is running, the `GenConfig` tool and its associated subcomponents are used to finalize any last environment settings.  `GenConfig` requires a key to know what values to load, which is stored in a file in the job artifacts called `genconfig_build_name.txt`. It is also visible in the job console output, as well as the job summary.
