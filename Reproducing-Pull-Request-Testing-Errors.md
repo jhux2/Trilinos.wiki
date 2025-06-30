@@ -44,6 +44,7 @@ Once the container is running, the `GenConfig` tool and its associated subcompon
 #### Quick Start
 ```
 # This assumes that you have a clone of Trilinos at ~/Trilinos and that it is checked out to the correct git revision
+# NOTE: for GPU, you may need to add a --device argument. CUDA, for example: --device nvidia.com/gpu=all 
 podman run --rm -it --mount type=bind,src=~/Trilinos,dst=/root/Trilinos <registry-image>
 cd /root/Trilinos
 ./packages/framework/get_dependencies.sh
