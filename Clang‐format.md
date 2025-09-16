@@ -14,14 +14,25 @@ https://github.com/trilinos/Trilinos/blob/master/.github/workflows/muelu_clang_f
 https://pre-commit.com allows to run clang-format locally.
 Create a file `.pre-commit-config.yaml` in the root of the Trilinos source tree:
 ```yaml
-files: "packages/(muelu|tempus)/.*pp"
-exclude: "packages/tempus/examples/.*"
 repos:
--   repo: https://github.com/pre-commit/mirrors-clang-format
-    rev: v14.0.1
-    hooks:
-    - id: clang-format
-      types_or: [c++, c, cuda]
+
+ - repo: https://github.com/pre-commit/mirrors-clang-format
+   rev: v14.0.1
+   hooks:
+   - id: clang-format
+     name: clang-format Ifpack2, MueLu, Tempus, Teko, Tpetra, Xpetra
+     types_or: [c++, c, cuda]
+     files: "packages/(ifpack2|muelu|tempus|teko|tpetra|xpetra)/.*pp"
+     exclude: "packages/tempus/examples/.*"
+
+ - repo: https://github.com/pre-commit/mirrors-clang-format
+   rev: v14.0.1
+   hooks:
+   - id: clang-format
+     name: clang-format Galeri
+     types_or: [c++, c, cuda]
+     files: "packages/galeri/(src-xpetra|example-tpetra|example-xpetra|test)/.*pp"
+
 ```
 Then install pre-commit via
 ```shell
