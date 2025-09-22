@@ -12,38 +12,20 @@ https://github.com/trilinos/Trilinos/blob/master/.github/workflows/muelu_clang_f
 
 # git pre-commit hooks
 https://pre-commit.com allows to run clang-format locally.
-Create a file `.pre-commit-config.yaml` in the root of the Trilinos source tree:
-```yaml
-repos:
-
- - repo: https://github.com/pre-commit/mirrors-clang-format
-   rev: v14.0.1
-   hooks:
-   - id: clang-format
-     name: clang-format Ifpack2, MueLu, Tempus, Teko, Tpetra, Xpetra
-     types_or: [c++, c, cuda]
-     files: "packages/(ifpack2|muelu|tempus|teko|tpetra|xpetra)/.*pp"
-     exclude: "packages/tempus/examples/.*"
-
- - repo: https://github.com/pre-commit/mirrors-clang-format
-   rev: v14.0.1
-   hooks:
-   - id: clang-format
-     name: clang-format Galeri
-     types_or: [c++, c, cuda]
-     files: "packages/galeri/(src-xpetra|example-tpetra|example-xpetra|test)/.*pp"
-
-```
-Then install pre-commit via
+Install pre-commit via
 ```shell
 python3 -m pip install pre-commit
-pre-commit install
-
 ```
 On Mac one can also install pre-commit via
 ```shell
 brew install pre-commit
 ```
+The git hooks can be installed in the Trilinos source directory via
+```shell
+pre-commit install
+```
+The configuration for pre-commit can be found here:
+https://github.com/trilinos/Trilinos/blob/master/.pre-commit-config.yaml
 
 # Ignoring large commits
 The first run of clang-format can make a lot of changes. In order to not spoil `git-blame` we maintain a list of these commits in `.git-blame-ignore-revs`. In order to configure git to ignore them, simply do:
