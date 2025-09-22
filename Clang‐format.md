@@ -45,8 +45,6 @@ On Mac one can also install pre-commit via
 brew install pre-commit
 ```
 
-**NOTE:** Please _**do not**_ commit the file `.pre-commit-config.yaml`.
-
 # Ignoring large commits
 The first run of clang-format can make a lot of changes. In order to not spoil `git-blame` we maintain a list of these commits in `.git-blame-ignore-revs`. In order to configure git to ignore them, simply do:
 ```shell
