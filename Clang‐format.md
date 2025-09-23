@@ -24,9 +24,9 @@ The git hooks can be installed in the Trilinos source directory via
 ```shell
 pre-commit install
 ```
-This step also installs the required clang-format binaries.
-The configuration for pre-commit can be found here:
-https://github.com/trilinos/Trilinos/blob/master/.pre-commit-config.yaml
+
+**NOTE:** The `pre-commit install` command also also installs the required clang-format binaries!
+The configuration for pre-commit can be found here: ???https://github.com/trilinos/Trilinos/blob/master/.pre-commit-config.yaml???
 
 # Ignoring large commits
 The first run of clang-format can make a lot of changes. In order to not spoil `git-blame` we maintain a list of these commits in `.git-blame-ignore-revs`. In order to configure git to ignore them, simply do:
