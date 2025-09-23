@@ -24,6 +24,7 @@ The git hooks can be installed in the Trilinos source directory via
 ```shell
 pre-commit install
 ```
+This step also installs the required clang-format binaries.
 The configuration for pre-commit can be found here:
 https://github.com/trilinos/Trilinos/blob/master/.pre-commit-config.yaml
 
