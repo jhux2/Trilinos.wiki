@@ -38,16 +38,3 @@ Welcome to the Trilinos Developer Website!
 
 [Current dashboard results](https://trilinos-cdash.sandia.gov/index.php?project=Trilinos)
 * Nightly test results (access from outside of Sandia may be limited)
-
-## Related Sandia sites for Trilinos (access limited to Sandia staff):
-
-[Sandia Trilinos Help Desk](https://trilinos-help.sandia.gov)
-* Primary site to submit questions and requests.
-* Link to the [SRN Trilinos Help Desk](https://sems-atlassian-srn.sandia.gov/servicedesk/customer/portal/10).
-
-[Sandia Trilinos Portal](https://sems-atlassian-son.sandia.gov/confluence/display/trilinos/Trilinos+Portal)
-* Primary site containing Sandia specific information related to Trilinos.
-* Link to the [SRN Trilinos Portal](https://snl-wiki.sandia.gov/display/TRIL/Trilinos+Portal)
-
-[Sandia Trilinos Strategy Planning](https://sems-atlassian-son.sandia.gov/jira/projects/TRILINOS/summary)
-* Sandia Jira site for Trilinos strategy epics and tasks.
