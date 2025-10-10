@@ -23,7 +23,7 @@ With most container engines there are two solutions to this problem, creating a 
 For a more in-depth explanation of these two solutions, see the following recommended documentation:
 - [Official Docker documentation on storage volumes](https://docs.docker.com/storage/volumes/)
 - [Official Docker documentation on bind mounts](https://docs.docker.com/storage/bind-mounts/)
-- [Volumes vs. bind mounts](https://www.atatus.com/blog/docker-volumes-vs-bind-mounts/)
+- [Volumes vs. bind mounts](https://www.geeksforgeeks.org/devops/docker-volume-vs-bind-mount/)
 
 In this case, we will recommend bind mounting as it is the more simpler approach. All that is required is an absolute path to a workspace directory on the host machine.
 
