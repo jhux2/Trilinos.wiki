@@ -11,22 +11,36 @@ PRs that contain code changes to `packages/muelu/` are checked using the action 
 https://github.com/trilinos/Trilinos/blob/master/.github/workflows/clang_format.yml
 
 # git pre-commit hooks
+
 https://pre-commit.com allows to run clang-format locally.
+
 Install pre-commit via
+
 ```shell
 python3 -m pip install pre-commit
 ```
+
+(If you don't have sudo, use `python3 -m pip install --user pre-commit`.)
+
 On Mac one can also install pre-commit via
+
 ```shell
 brew install pre-commit
 ```
+
 The git hooks can be installed in the Trilinos source directory via
+
 ```shell
 pre-commit install
 ```
 
-**NOTE:** The `pre-commit install` command also also installs the required clang-format binaries!
-The configuration for pre-commit can be found here: ???https://github.com/trilinos/Trilinos/blob/master/.pre-commit-config.yaml???
+To install the `clang-format` binary, run:
+
+```shell
+pre-commit run --all-files
+```
+
+**NOTE:** The configuration for pre-commit can be found here: https://github.com/trilinos/Trilinos/blob/master/.pre-commit-config.yaml
 
 # Ignoring large commits
 The first run of clang-format can make a lot of changes. In order to not spoil `git-blame` we maintain a list of these commits in `.git-blame-ignore-revs`. In order to configure git to ignore them, simply do:
