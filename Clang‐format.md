@@ -17,11 +17,10 @@ https://pre-commit.com allows to run clang-format locally.
 Install pre-commit via
 
 ```shell
+python3 -m venv venv
+source venv/bin/activate
 python3 -m pip install pre-commit
 ```
-
-(If you don't have sudo, use `python3 -m pip install --user pre-commit`.)
-
 On Mac one can also install pre-commit via
 
 ```shell
@@ -34,7 +33,7 @@ The git hooks can be installed in the Trilinos source directory via
 pre-commit install
 ```
 
-To install the `clang-format` binary, run:
+The `clang-format` binary will be installed the first time pre-commit is run. For example:
 
 ```shell
 pre-commit run --all-files
