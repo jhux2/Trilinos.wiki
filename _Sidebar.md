@@ -45,4 +45,3 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Trilinos Status Table Archive](Trilinos-Status-Table-Archive)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Pre-push (Checkin) Testing](Policies-%7C-Safe-Checkin-Testing)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Remote pull/test/push](Local-development-with-remote-pull,-test,-and-push)  
-[PR Creation & Approval Guidelines for Tpetra, Ifpack2, and MueLu Developers](PR-Creation-&-Approval-Guidelines-for-Tpetra,-Ifpack2,-and-MueLu-Developers)
