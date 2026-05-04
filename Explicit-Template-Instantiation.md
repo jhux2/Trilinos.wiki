@@ -5,7 +5,8 @@ https://stackoverflow.com/questions/2351148/explicit-template-instantiation-when
 The post also has a script that can be used to identify good candidates for applying ETI.
 
 The steps for implementing ETI are as follows. They can be done by hand, but that's pretty tedious.
-  
+
+Starting from name.hpp and name.cpp:
 - Split declarations and definitions into name_decl.hpp and name_def.hpp.
 - Have name.hpp that only includes name_decl.hpp. 
 - Have name.cpp with template instantiations.
