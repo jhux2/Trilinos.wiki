@@ -8,6 +8,14 @@ Welcome to the Trilinos Developer Website!
 
 <!-- start -->
 
+## Contributing to This Wiki
+
+When you create a new page in this wiki, make sure it's discoverable by following one or both of the steps below:
+  1. (PREFERRED) Add the new page to the table of contents on the right, by editing the file "\_SideBar.md".
+  2. Link to the new page from an existing wiki page.
+
+If you don't do one of these steps, the new page will be inaccessible unless someone knows its exact file name.
+
 ## Trilinos Quick Status
 
 * **Develop**
