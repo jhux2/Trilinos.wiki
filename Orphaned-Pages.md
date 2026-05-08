@@ -4,5 +4,4 @@ This page lists all the markdown files that are not currently linked directly/in
 
 ## List of Orphaned Pages
 
-- [Legacy-Reproducing-PR-Testing-Errors](Legacy-Reproducing-PR-Testing-Errors)
-- [Reproducing-Pull-Request-Testing-Errors-‐‐-AutoTester1-(Legacy)](Reproducing-Pull-Request-Testing-Errors-‐‐-AutoTester1-(Legacy))
+e [Legacy-Reproducing-PR-Testing-Errors](Legacy-Reproducing-PR-Testing-Errors)
