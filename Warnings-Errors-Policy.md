@@ -1,1 +1,0 @@
-Placeholder for info on warnings/errors policy
